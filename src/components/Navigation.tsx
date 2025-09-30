@@ -62,14 +62,15 @@ export const Navigation = () => {
               >
                 Sign in
               </Link>
-              <MagneticButton 
-                asChild 
-                size="sm" 
-                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
-                magneticStrength={0.3}
-              >
-                <Link to="/signin">Start demo</Link>
-              </MagneticButton>
+              <Link to="/signin">
+                <MagneticButton 
+                  size="sm" 
+                  className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
+                  magneticStrength={0.3}
+                >
+                  Start demo
+                </MagneticButton>
+              </Link>
             </div>
 
             {/* Mobile Menu Button */}
@@ -116,11 +117,11 @@ export const Navigation = () => {
                   >
                     Sign in
                   </Link>
-                  <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
-                    <Link to="/signin" onClick={() => setMobileMenuOpen(false)}>
+                  <Link to="/signin" onClick={() => setMobileMenuOpen(false)}>
+                    <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
                       Start demo
-                    </Link>
-                  </Button>
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </motion.div>

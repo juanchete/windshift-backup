@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useRef, useState } from "react";
 import { Button, ButtonProps } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 interface MagneticButtonProps extends ButtonProps {
   children: React.ReactNode;
@@ -10,6 +11,7 @@ interface MagneticButtonProps extends ButtonProps {
 export const MagneticButton = ({
   children,
   magneticStrength = 0.3,
+  className,
   ...props
 }: MagneticButtonProps) => {
   const ref = useRef<HTMLButtonElement>(null);
@@ -64,30 +66,17 @@ export const MagneticButton = ({
         y: springY,
         scale,
       }}
+      className="inline-block"
     >
       <Button
         ref={ref}
         onMouseMove={handleMouseMove}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={handleMouseLeave}
-        className="relative overflow-hidden"
+        className={cn("relative overflow-hidden", className)}
         {...props}
       >
-        {/* Ripple effect on hover */}
-        <motion.span
-          className="absolute inset-0 bg-accent/20 rounded-md"
-          initial={{ scale: 0, opacity: 0 }}
-          animate={
-            isHovered
-              ? {
-                  scale: [0, 1.5],
-                  opacity: [0.5, 0],
-                }
-              : { scale: 0, opacity: 0 }
-          }
-          transition={{ duration: 0.6 }}
-        />
-        <span className="relative z-10">{children}</span>
+        {children}
       </Button>
     </motion.div>
   );
