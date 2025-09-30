@@ -38,7 +38,7 @@ export const Problem = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-4xl md:text-6xl text-primary leading-tight">
-              The diligence stack is broken.
+              The diligence stack is <span className="text-destructive">broken</span>.
             </h2>
             
             <div className="space-y-3 text-lg text-muted-foreground">

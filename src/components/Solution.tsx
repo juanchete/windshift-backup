@@ -8,13 +8,8 @@ export const Solution = () => {
   const isInView = useInView(ref, { once: true, amount: 0.3 });
   
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden gradient-blue">
-      {/* Diagonal separator above */}
-      <div className="absolute top-0 left-0 w-full h-24">
-        <svg viewBox="0 0 100 10" className="w-full h-full" preserveAspectRatio="none">
-          <polygon points="0,10 100,0 100,10" fill="hsl(223, 72%, 13%)" />
-        </svg>
-      </div>
+    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden bg-accent py-32">
+      {/* Full-width accent green background */}
       
       <div className="container mx-auto px-6 py-32">
         <div className="max-w-5xl mx-auto text-center space-y-16">
@@ -25,12 +20,12 @@ export const Solution = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-4xl md:text-6xl text-primary leading-tight">
-              One platform. Clear guardrails. Repeatable outcomes.
+            <h2 className="text-4xl md:text-6xl text-primary leading-tight uppercase">
+              One unified workspace
             </h2>
             
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Humans and agents work together. Handoffs and approvals are visible. Every step writes into your Project Knowledge Base.
+            <p className="text-xl text-primary/80 max-w-3xl mx-auto font-medium">
+              Clear guardrails. Repeatable outcomes. Everything in one place.
             </p>
           </motion.div>
           

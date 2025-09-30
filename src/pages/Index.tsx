@@ -5,6 +5,7 @@ import { Solution } from "@/components/Solution";
 import { DayOneValue } from "@/components/DayOneValue";
 import { WhatYouGet } from "@/components/WhatYouGet";
 import { ProofAndCTA } from "@/components/ProofAndCTA";
+import { Footer } from "@/components/Footer";
 
 const Index = () => {
   return (
@@ -18,6 +19,7 @@ const Index = () => {
         <WhatYouGet />
         <ProofAndCTA />
       </main>
+      <Footer />
     </>
   );
 };

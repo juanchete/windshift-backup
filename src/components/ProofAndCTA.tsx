@@ -39,7 +39,7 @@ export const ProofAndCTA = () => {
   }, []);
   
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center gradient-navy overflow-hidden">
+    <section ref={ref} className="relative min-h-screen flex items-center bg-primary overflow-hidden">
       {/* Multiple sail shapes */}
       <div className="absolute -right-32 -top-32 w-[600px] h-[900px]">
         <SailShape className="w-full h-full" opacity={0.12} />
@@ -60,8 +60,8 @@ export const ProofAndCTA = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
           >
-            <h3 className="text-2xl text-neutral font-heading">
-              Trusted by investment teams
+            <h3 className="text-3xl text-white font-heading uppercase tracking-wide">
+              Trusted by decisive teams
             </h3>
             
             {/* Logo grid placeholder */}

@@ -8,28 +8,33 @@ export const Hero = () => {
   const capabilities = ["Data & Docs", "Analysis & Insights", "Expert & Data Network", "Governance & Reporting"];
   
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden gradient-navy">
-      {/* Background diagonal grid */}
-      <div className="absolute inset-0 opacity-5">
-        <svg className="w-full h-full">
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-secondary">
+      {/* Dramatic curved sail shape on right */}
+      <motion.div 
+        className="absolute -right-32 top-0 bottom-0 w-2/5 hidden lg:block"
+        initial={{ x: 200, opacity: 0 }}
+        animate={{ x: 0, opacity: 1 }}
+        transition={{ duration: 1.2, delay: 0.3 }}
+      >
+        <svg viewBox="0 0 600 1200" className="w-full h-full" preserveAspectRatio="none">
           <defs>
-            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-              <path d="M 40 0 L 0 40" stroke="white" strokeWidth="0.5" fill="none" />
-            </pattern>
+            <linearGradient id="heroSailGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="hsl(210, 39%, 85%)" stopOpacity="0.4" />
+              <stop offset="50%" stopColor="hsl(0, 0%, 100%)" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="transparent" stopOpacity="0" />
+            </linearGradient>
           </defs>
-          <rect width="100%" height="100%" fill="url(#grid)" />
+          <path 
+            d="M 0 0 Q 300 600 0 1200 L 600 1200 L 600 0 Z" 
+            fill="url(#heroSailGradient)"
+          />
         </svg>
-      </div>
+      </motion.div>
       
-      {/* Large sail shape on right */}
-      <div className="absolute -right-32 top-0 w-[600px] h-[900px] opacity-10">
-        <SailShape className="w-full h-full" opacity={1} />
-      </div>
-      
-      {/* Content */}
-      <div className="container mx-auto px-6 z-10">
+      {/* Content - Split Layout */}
+      <div className="container mx-auto px-6 z-10 grid lg:grid-cols-2 gap-12 items-center min-h-screen py-20">
         <motion.div
-          className="max-w-4xl mx-auto text-center space-y-8"
+          className="space-y-8"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -38,24 +43,25 @@ export const Hero = () => {
           <motion.img
             src={logoHorizontal}
             alt="WindShift"
-            className="h-16 mx-auto mb-12"
+            className="h-12 mb-8"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
           />
           
           {/* Headline */}
-          <h1 className="text-5xl md:text-7xl text-white leading-tight">
-            Full-scope diligence platform for decisive teams.
+          <h1 className="text-4xl md:text-6xl text-white leading-tight">
+            <span className="uppercase">Full-scope diligence platform</span><br/>
+            <span className="uppercase">for <span className="text-neutral">decisive teams.</span></span>
           </h1>
           
           {/* Subhead */}
-          <p className="text-xl md:text-2xl text-neutral max-w-3xl mx-auto">
+          <p className="text-lg md:text-xl text-neutral/90">
             From intake to IC — one workspace for sourcing, analysis, and board-ready outputs.
           </p>
           
           {/* Capability chips */}
-          <div className="flex flex-wrap justify-center gap-3 pt-4">
+          <div className="flex flex-wrap gap-3 pt-4">
             {capabilities.map((capability, index) => (
               <motion.div
                 key={capability}
@@ -65,7 +71,7 @@ export const Hero = () => {
               >
                 <Badge
                   variant="secondary"
-                  className="px-6 py-3 text-sm bg-white/10 text-white border-white/20 hover:bg-white/20 transition-smooth"
+                  className="px-5 py-2.5 text-sm bg-white/10 text-white border-white/20 hover:bg-white/20 transition-smooth backdrop-blur-sm"
                 >
                   {capability}
                 </Badge>
@@ -75,35 +81,41 @@ export const Hero = () => {
           
           {/* CTAs */}
           <motion.div
-            className="flex flex-col sm:flex-row gap-4 justify-center pt-6"
+            className="flex flex-wrap gap-4 pt-6"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.9 }}
           >
             <Button
               size="lg"
-              className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-lg px-8 py-6"
+              className="bg-white/10 text-white border-2 border-white/20 hover:bg-white/20 backdrop-blur-sm transition-smooth text-base px-8 py-6"
             >
-              Request Demo
+              Request a demo
             </Button>
             <Button
               size="lg"
-              variant="outline"
-              className="border-2 border-white text-white hover:bg-white hover:text-primary transition-smooth text-lg px-8 py-6"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 transition-smooth text-base px-8 py-6"
             >
-              Start Demo
+              Start demo
             </Button>
           </motion.div>
         </motion.div>
+
+        {/* Right side - Platform UI Preview */}
+        <motion.div
+          className="hidden lg:block relative"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.5 }}
+        >
+          <div className="bg-muted/10 backdrop-blur-sm border border-white/20 rounded-lg p-12 shadow-2xl">
+            <div className="text-center space-y-4">
+              <div className="text-6xl font-heading text-white/60 uppercase tracking-wider">Platform UI</div>
+              <div className="text-xl text-white/40 uppercase tracking-wide">Example</div>
+            </div>
+          </div>
+        </motion.div>
       </div>
-      
-      {/* Animated diagonal sweep */}
-      <motion.div
-        className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent"
-        initial={{ x: "-100%", y: "-100%" }}
-        animate={{ x: "100%", y: "100%" }}
-        transition={{ duration: 2, ease: "easeInOut" }}
-      />
     </section>
   );
 };
