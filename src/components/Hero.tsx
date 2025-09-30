@@ -3,7 +3,6 @@ import { Badge } from "@/components/ui/badge";
 import { SailShape } from "./SailShape";
 import { ParticleSystem } from "./ParticleSystem";
 import { MagneticButton } from "./MagneticButton";
-import { TypewriterText } from "./TypewriterText";
 import platformDark from "@/assets/platform-dark.png";
 import platformLight from "@/assets/platform-light.png";
 import { useState, useEffect } from "react";
@@ -68,16 +67,11 @@ export const Hero = () => {
           {/* Logo */}
           
           
-          {/* Headline with Typewriter Effect */}
-          <h1 className="text-4xl md:text-6xl text-primary-foreground leading-tight">
-            <span className="uppercase block">
-              <TypewriterText text="Full-scope diligence platform" delay={0.02} speed={0.002} />
-            </span>
-            <span className="uppercase block">
-              for <span className="text-accent">
-                <TypewriterText text="decisive teams." delay={0.12} speed={0.002} />
-              </span>
-            </span>
+          {/* Headline */}
+          <h1 className="text-4xl md:text-6xl text-primary-foreground leading-tight uppercase">
+            Full-scope diligence platform
+            <br />
+            for <span className="text-accent">decisive teams.</span>
           </h1>
           
           {/* Subhead */}
