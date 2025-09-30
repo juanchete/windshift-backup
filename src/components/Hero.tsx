@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SailShape } from "./SailShape";
-import logoHorizontal from "@/assets/logo-horizontal.svg";
+import { ParticleSystem } from "./ParticleSystem";
+import { MagneticButton } from "./MagneticButton";
+import { TypewriterText } from "./TypewriterText";
 import platformDark from "@/assets/platform-dark.png";
 import platformLight from "@/assets/platform-light.png";
 import { useState, useEffect } from "react";
@@ -17,6 +18,9 @@ export const Hero = () => {
     return () => clearInterval(interval);
   }, []);
   return <section className="relative min-h-screen flex items-center overflow-hidden bg-primary">
+      {/* Particle System Background */}
+      <ParticleSystem count={40} />
+      
       {/* Decorative sail shapes */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         {/* Bottom left sail */}
@@ -64,10 +68,16 @@ export const Hero = () => {
           {/* Logo */}
           
           
-          {/* Headline */}
+          {/* Headline with Typewriter Effect */}
           <h1 className="text-4xl md:text-6xl text-primary-foreground leading-tight">
-            <span className="uppercase">Full-scope diligence platform</span><br />
-            <span className="uppercase">for <span className="text-accent">decisive teams.</span></span>
+            <span className="uppercase block">
+              <TypewriterText text="Full-scope diligence platform" delay={0.3} speed={0.04} />
+            </span>
+            <span className="uppercase block">
+              for <span className="text-accent">
+                <TypewriterText text="decisive teams." delay={2} speed={0.06} />
+              </span>
+            </span>
           </h1>
           
           {/* Subhead */}
@@ -92,7 +102,7 @@ export const Hero = () => {
               </motion.div>)}
           </div>
           
-          {/* CTAs */}
+          {/* CTAs with Magnetic Effect */}
           <motion.div className="flex flex-wrap gap-4 pt-6" initial={{
           opacity: 0
         }} animate={{
@@ -100,12 +110,20 @@ export const Hero = () => {
         }} transition={{
           delay: 0.9
         }}>
-            <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-smooth text-base px-8 py-6">
+            <MagneticButton 
+              size="lg" 
+              className="bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-smooth text-base px-8 py-6"
+              magneticStrength={0.4}
+            >
               Request a demo
-            </Button>
-            <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6">
+            </MagneticButton>
+            <MagneticButton 
+              size="lg" 
+              className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6"
+              magneticStrength={0.4}
+            >
               Start demo
-            </Button>
+            </MagneticButton>
           </motion.div>
         </motion.div>
 

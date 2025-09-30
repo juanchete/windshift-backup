@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { MagneticButton } from "./MagneticButton";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import logoHorizontal from "@/assets/logo-horizontal-white.svg";
@@ -61,9 +62,14 @@ export const Navigation = () => {
               >
                 Sign in
               </Link>
-              <Button asChild size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
+              <MagneticButton 
+                asChild 
+                size="sm" 
+                className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
+                magneticStrength={0.3}
+              >
                 <Link to="/signin">Start demo</Link>
-              </Button>
+              </MagneticButton>
             </div>
 
             {/* Mobile Menu Button */}

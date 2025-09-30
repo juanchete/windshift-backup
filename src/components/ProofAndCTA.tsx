@@ -1,8 +1,9 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
+import { MagneticButton } from "./MagneticButton";
 import { SailShape } from "./SailShape";
+import { ParticleSystem } from "./ParticleSystem";
 
 const testimonials = [
   {
@@ -40,6 +41,9 @@ export const ProofAndCTA = () => {
   
   return (
     <section ref={ref} className="relative min-h-screen flex items-center bg-primary overflow-hidden">
+      {/* Particle System Background */}
+      <ParticleSystem count={35} />
+      
       {/* Multiple sail shapes */}
       <div className="absolute -right-32 -top-32 w-[600px] h-[900px]">
         <SailShape className="w-full h-full" opacity={0.12} />
@@ -133,19 +137,21 @@ export const ProofAndCTA = () => {
             </h2>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
+              <MagneticButton
                 size="lg"
                 className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-lg px-10 py-7 font-semibold"
+                magneticStrength={0.5}
               >
                 Start Demo
-              </Button>
-              <Button
+              </MagneticButton>
+              <MagneticButton
                 size="lg"
                 variant="outline"
                 className="border-2 border-white text-white hover:bg-white hover:text-primary transition-smooth text-lg px-10 py-7 font-semibold"
+                magneticStrength={0.5}
               >
                 Request Demo
-              </Button>
+              </MagneticButton>
             </div>
           </motion.div>
         </div>
