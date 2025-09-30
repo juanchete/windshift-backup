@@ -1,3 +1,4 @@
+import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { Problem } from "@/components/Problem";
 import { Solution } from "@/components/Solution";
@@ -7,14 +8,17 @@ import { ProofAndCTA } from "@/components/ProofAndCTA";
 
 const Index = () => {
   return (
-    <main className="overflow-x-hidden">
-      <Hero />
-      <Problem />
-      <Solution />
-      <DayOneValue />
-      <WhatYouGet />
-      <ProofAndCTA />
-    </main>
+    <>
+      <Navigation />
+      <main className="overflow-x-hidden">
+        <Hero />
+        <Problem />
+        <Solution />
+        <DayOneValue />
+        <WhatYouGet />
+        <ProofAndCTA />
+      </main>
+    </>
   );
 };
 
