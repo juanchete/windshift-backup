@@ -16,29 +16,39 @@ export const Hero = () => {
     }, 4000);
     return () => clearInterval(interval);
   }, []);
-  return <section className="relative min-h-screen flex items-center overflow-hidden bg-secondary">
-      {/* Dramatic curved sail shape on right */}
-      <motion.div className="absolute -right-32 top-0 bottom-0 w-2/5 hidden lg:block" initial={{
-      x: 200,
-      opacity: 0
-    }} animate={{
-      x: 0,
-      opacity: 1
-    }} transition={{
-      duration: 1.2,
-      delay: 0.3
-    }}>
-        <svg viewBox="0 0 600 1200" className="w-full h-full" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="heroSailGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="hsl(210, 39%, 85%)" stopOpacity="0.4" />
-              <stop offset="50%" stopColor="hsl(0, 0%, 100%)" stopOpacity="0.2" />
-              <stop offset="100%" stopColor="transparent" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d="M 0 0 Q 300 600 0 1200 L 600 1200 L 600 0 Z" fill="url(#heroSailGradient)" />
-        </svg>
-      </motion.div>
+  return <section className="relative min-h-screen flex items-center overflow-hidden bg-primary">
+      {/* Decorative sail shapes */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Bottom left sail */}
+        <motion.div 
+          className="absolute -bottom-20 -left-20 w-64 h-64 opacity-30"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 0.3, scale: 1 }}
+          transition={{ duration: 1, delay: 0.2 }}
+        >
+          <SailShape variant="green" opacity={0.3} />
+        </motion.div>
+        
+        {/* Top right sail */}
+        <motion.div 
+          className="absolute -top-32 -right-32 w-96 h-96 opacity-20"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 0.2, scale: 1 }}
+          transition={{ duration: 1, delay: 0.4 }}
+        >
+          <SailShape variant="blue" opacity={0.2} />
+        </motion.div>
+        
+        {/* Small accent sail */}
+        <motion.div 
+          className="absolute top-1/4 right-1/4 w-32 h-32 opacity-25"
+          initial={{ opacity: 0, rotate: -45 }}
+          animate={{ opacity: 0.25, rotate: 0 }}
+          transition={{ duration: 1.2, delay: 0.6 }}
+        >
+          <SailShape variant="default" opacity={0.25} />
+        </motion.div>
+      </div>
       
       {/* Content - Split Layout */}
       <div className="container mx-auto px-6 z-10 grid lg:grid-cols-2 gap-12 items-center min-h-screen py-20">
@@ -55,13 +65,13 @@ export const Hero = () => {
           
           
           {/* Headline */}
-          <h1 className="text-4xl md:text-6xl text-white leading-tight">
+          <h1 className="text-4xl md:text-6xl text-primary-foreground leading-tight">
             <span className="uppercase">Full-scope diligence platform</span><br />
-            <span className="uppercase">for <span className="text-neutral">decisive teams.</span></span>
+            <span className="uppercase">for <span className="text-accent">decisive teams.</span></span>
           </h1>
           
           {/* Subhead */}
-          <p className="text-lg md:text-xl text-neutral/90">
+          <p className="text-lg md:text-xl text-neutral">
             From intake to IC — one workspace for sourcing, analysis, and board-ready outputs.
           </p>
           
@@ -76,7 +86,7 @@ export const Hero = () => {
           }} transition={{
             delay: 0.5 + index * 0.1
           }}>
-                <Badge variant="secondary" className="px-5 py-2.5 text-sm bg-white/10 text-white border-white/20 hover:bg-white/20 transition-smooth backdrop-blur-sm">
+                <Badge variant="secondary" className="px-5 py-2.5 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm">
                   {capability}
                 </Badge>
               </motion.div>)}
@@ -90,10 +100,10 @@ export const Hero = () => {
         }} transition={{
           delay: 0.9
         }}>
-            <Button size="lg" className="bg-white/10 text-white border-2 border-white/20 hover:bg-white/20 backdrop-blur-sm transition-smooth text-base px-8 py-6">
+            <Button size="lg" className="bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-smooth text-base px-8 py-6">
               Request a demo
             </Button>
-            <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 transition-smooth text-base px-8 py-6">
+            <Button size="lg" className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6">
               Start demo
             </Button>
           </motion.div>
@@ -110,7 +120,7 @@ export const Hero = () => {
         duration: 1,
         delay: 0.5
       }}>
-          <div className="relative rounded-lg overflow-hidden shadow-2xl border border-white/20">
+          <div className="relative rounded-lg overflow-hidden shadow-2xl border border-secondary/30">
             {platformImages.map((img, idx) => <motion.img key={idx} src={img} alt={`WindShift Platform ${idx === 0 ? 'Dark' : 'Light'} Mode`} className="w-full h-auto" initial={{
             opacity: 0
           }} animate={{

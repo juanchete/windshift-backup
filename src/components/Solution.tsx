@@ -8,8 +8,40 @@ export const Solution = () => {
   const isInView = useInView(ref, { once: true, amount: 0.3 });
   
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden bg-accent py-32">
-      {/* Full-width accent green background */}
+    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden bg-accent/10 py-32">
+      {/* Sail shapes decoration */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <motion.div 
+          className="absolute top-0 right-0 w-96 h-96 opacity-15"
+          initial={{ x: 100, opacity: 0 }}
+          animate={isInView ? { x: 0, opacity: 0.15 } : {}}
+          transition={{ duration: 1.2 }}
+        >
+          <div className="w-full h-full">
+            <svg viewBox="0 0 200 300" className="w-full h-full">
+              <defs>
+                <linearGradient id="solutionSailGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="hsl(95, 64%, 74%)" />
+                  <stop offset="100%" stopColor="hsl(95, 64%, 90%)" />
+                </linearGradient>
+              </defs>
+              <path d="M 0 0 L 200 0 L 100 300 Z" fill="url(#solutionSailGreen)" />
+            </svg>
+          </div>
+        </motion.div>
+        <motion.div 
+          className="absolute bottom-0 left-0 w-64 h-64 opacity-10"
+          initial={{ x: -100, opacity: 0 }}
+          animate={isInView ? { x: 0, opacity: 0.1 } : {}}
+          transition={{ duration: 1.2, delay: 0.2 }}
+        >
+          <div className="w-full h-full">
+            <svg viewBox="0 0 200 300" className="w-full h-full">
+              <path d="M 0 0 L 200 0 L 100 300 Z" fill="hsl(210, 39%, 85%)" />
+            </svg>
+          </div>
+        </motion.div>
+      </div>
       
       <div className="container mx-auto px-6 py-32">
         <div className="max-w-5xl mx-auto text-center space-y-16">
