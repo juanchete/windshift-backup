@@ -11,25 +11,29 @@ const capabilities = [
     icon: FileText,
     title: "Data & Docs",
     description: "Parse, normalize, retrieve with citations. Investment-grade document intelligence.",
-    badge: "Available now"
+    badge: "Available now",
+    badgeVariant: "success" as const
   },
   {
     icon: TrendingUp,
     title: "Analysis & Insights",
     description: "Profiles, maps, scenarios, exports. Scalable competitive intelligence.",
-    badge: "Available now / Private beta"
+    badge: "Available now / Private beta",
+    badgeVariant: "mixed" as const
   },
   {
     icon: Users,
     title: "Expert & Data Network",
     description: "Source, schedule, pay, extract insight. End-to-end expert workflows.",
-    badge: "Private beta"
+    badge: "Private beta",
+    badgeVariant: "beta" as const
   },
   {
     icon: Shield,
     title: "Governance & Reporting",
     description: "Guardrails, approvals, IC-ready artifacts. Built-in quality control.",
-    badge: "Available now"
+    badge: "Available now",
+    badgeVariant: "success" as const
   }
 ];
 
@@ -105,7 +109,15 @@ export const WhatYouGet = () => {
                       </p>
                       
                       {/* Badge */}
-                      <Badge className="bg-accent text-accent-foreground font-semibold">
+                      <Badge
+                        className={
+                          capability.badgeVariant === "success"
+                            ? "bg-accent text-accent-foreground"
+                            : capability.badgeVariant === "beta"
+                            ? "bg-secondary text-white"
+                            : "bg-gradient-to-r from-accent to-secondary text-white"
+                        }
+                      >
                         {capability.badge}
                       </Badge>
                       
