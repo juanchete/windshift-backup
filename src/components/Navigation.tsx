@@ -28,7 +28,7 @@ export const Navigation = () => {
       </div>
 
       {/* Main Navigation */}
-      <nav className="sticky top-0 z-50 bg-primary/95 backdrop-blur-sm border-b border-secondary/20">
+      <nav className="sticky top-0 z-50 bg-primary backdrop-blur-sm border-b border-neutral/20">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
@@ -45,7 +45,7 @@ export const Navigation = () => {
                   className={`text-sm font-medium transition-colors hover:text-accent ${
                     isActive(link.href)
                       ? "text-accent"
-                      : "text-neutral"
+                      : "text-white/90"
                   }`}
                 >
                   {link.label}
@@ -57,11 +57,11 @@ export const Navigation = () => {
             <div className="hidden md:flex items-center gap-4">
               <Link
                 to="/signin"
-                className="text-sm font-medium text-neutral hover:text-accent transition-colors"
+                className="text-sm font-medium text-white/90 hover:text-accent transition-colors"
               >
                 Sign in
               </Link>
-              <Button asChild size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+              <Button asChild size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
                 <Link to="/signin">Start demo</Link>
               </Button>
             </div>
@@ -69,7 +69,7 @@ export const Navigation = () => {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 text-neutral"
+              className="md:hidden p-2 text-white/90"
               aria-label="Toggle menu"
             >
               {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -85,7 +85,7 @@ export const Navigation = () => {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="md:hidden border-t border-secondary/20 overflow-hidden bg-primary"
+              className="md:hidden border-t border-neutral/20 overflow-hidden bg-primary"
             >
               <div className="container mx-auto px-4 py-4 space-y-4">
                 {navLinks.map((link) => (
@@ -96,7 +96,7 @@ export const Navigation = () => {
                     className={`block py-2 text-sm font-medium transition-colors ${
                       isActive(link.href)
                         ? "text-accent"
-                        : "text-neutral hover:text-accent"
+                        : "text-white/90 hover:text-accent"
                     }`}
                   >
                     {link.label}
@@ -106,11 +106,11 @@ export const Navigation = () => {
                   <Link
                     to="/signin"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block text-sm font-medium text-neutral hover:text-accent transition-colors"
+                    className="block text-sm font-medium text-white/90 hover:text-accent transition-colors"
                   >
                     Sign in
                   </Link>
-                  <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+                  <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
                     <Link to="/signin" onClick={() => setMobileMenuOpen(false)}>
                       Start demo
                     </Link>

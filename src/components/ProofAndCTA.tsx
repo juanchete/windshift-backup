@@ -135,14 +135,14 @@ export const ProofAndCTA = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 size="lg"
-                className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-lg px-10 py-7"
+                className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-lg px-10 py-7 font-semibold"
               >
                 Start Demo
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="border-2 border-white text-white hover:bg-white hover:text-primary transition-smooth text-lg px-10 py-7"
+                className="border-2 border-white text-white hover:bg-white hover:text-primary transition-smooth text-lg px-10 py-7 font-semibold"
               >
                 Request Demo
               </Button>
