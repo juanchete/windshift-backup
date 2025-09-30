@@ -147,7 +147,7 @@ export const ProofAndCTA = () => {
               <MagneticButton
                 size="lg"
                 variant="outline"
-                className="border-2 border-white text-white hover:bg-white hover:text-primary transition-smooth text-lg px-10 py-7 font-semibold"
+                className="border-2 border-white text-white bg-transparent hover:bg-white hover:text-primary transition-smooth text-lg px-10 py-7 font-semibold"
                 magneticStrength={0.5}
               >
                 Request Demo

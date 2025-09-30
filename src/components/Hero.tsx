@@ -71,11 +71,11 @@ export const Hero = () => {
           {/* Headline with Typewriter Effect */}
           <h1 className="text-4xl md:text-6xl text-primary-foreground leading-tight">
             <span className="uppercase block">
-              <TypewriterText text="Full-scope diligence platform" delay={0.05} speed={0.005} />
+              <TypewriterText text="Full-scope diligence platform" delay={0.02} speed={0.002} />
             </span>
             <span className="uppercase block">
               for <span className="text-accent">
-                <TypewriterText text="decisive teams." delay={0.25} speed={0.005} />
+                <TypewriterText text="decisive teams." delay={0.12} speed={0.002} />
               </span>
             </span>
           </h1>
