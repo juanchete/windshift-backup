@@ -52,13 +52,6 @@ export const WhatYouGet = () => {
   
   return (
     <section ref={ref} className="relative min-h-screen flex items-center bg-white overflow-hidden">
-      {/* Diagonal accent line */}
-      <div className="absolute top-32 left-0 w-full h-1">
-        <svg viewBox="0 0 100 1" className="w-full h-full" preserveAspectRatio="none">
-          <line x1="0" y1="0" x2="100" y2="1" stroke="hsl(223, 72%, 13%)" strokeWidth="2" />
-        </svg>
-      </div>
-      
       <div className="container mx-auto px-6 py-32">
         {/* Header */}
         <motion.div
