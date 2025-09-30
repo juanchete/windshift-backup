@@ -3,9 +3,21 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { SailShape } from "./SailShape";
 import logoHorizontal from "@/assets/logo-horizontal.svg";
+import platformDark from "@/assets/platform-dark.png";
+import platformLight from "@/assets/platform-light.png";
+import { useState, useEffect } from "react";
 
 export const Hero = () => {
   const capabilities = ["Data & Docs", "Analysis & Insights", "Expert & Data Network", "Governance & Reporting"];
+  const [currentImage, setCurrentImage] = useState(0);
+  const platformImages = [platformDark, platformLight];
+  
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % platformImages.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
   
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-secondary">
@@ -101,17 +113,47 @@ export const Hero = () => {
           </motion.div>
         </motion.div>
 
-        {/* Right side - Platform UI Preview */}
+        {/* Right side - Platform UI Screenshots */}
         <motion.div
           className="hidden lg:block relative"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.5 }}
         >
-          <div className="bg-muted/10 backdrop-blur-sm border border-white/20 rounded-lg p-12 shadow-2xl">
-            <div className="text-center space-y-4">
-              <div className="text-6xl font-heading text-white/60 uppercase tracking-wider">Platform UI</div>
-              <div className="text-xl text-white/40 uppercase tracking-wide">Example</div>
+          <div className="relative rounded-lg overflow-hidden shadow-2xl border border-white/20">
+            {platformImages.map((img, idx) => (
+              <motion.img
+                key={idx}
+                src={img}
+                alt={`WindShift Platform ${idx === 0 ? 'Dark' : 'Light'} Mode`}
+                className="w-full h-auto"
+                initial={{ opacity: 0 }}
+                animate={{ 
+                  opacity: currentImage === idx ? 1 : 0,
+                  scale: currentImage === idx ? 1 : 1.05
+                }}
+                transition={{ duration: 0.8 }}
+                style={{ 
+                  position: idx === 0 ? 'relative' : 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%'
+                }}
+              />
+            ))}
+            
+            {/* Mode indicator dots */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 bg-black/50 px-3 py-2 rounded-full backdrop-blur-sm">
+              {platformImages.map((_, idx) => (
+                <button
+                  key={idx}
+                  onClick={() => setCurrentImage(idx)}
+                  className={`w-2 h-2 rounded-full transition-all ${
+                    currentImage === idx ? 'bg-white w-6' : 'bg-white/40'
+                  }`}
+                  aria-label={`Show ${idx === 0 ? 'dark' : 'light'} mode`}
+                />
+              ))}
             </div>
           </div>
         </motion.div>
