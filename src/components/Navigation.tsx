@@ -3,7 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import logoHorizontal from "@/assets/logo-horizontal.svg";
+import logoHorizontal from "@/assets/logo-horizontal-white.svg";
 
 const navLinks = [
   { label: "Platform", href: "/platform" },

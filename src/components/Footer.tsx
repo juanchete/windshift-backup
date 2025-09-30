@@ -1,4 +1,4 @@
-import logoHorizontal from "@/assets/logo-horizontal.svg";
+import logoHorizontal from "@/assets/logo-horizontal-white.svg";
 
 export const Footer = () => {
   return (
@@ -10,7 +10,7 @@ export const Footer = () => {
             <img 
               src={logoHorizontal} 
               alt="WindShift" 
-              className="h-8 mb-6 brightness-0 invert"
+              className="h-8 mb-6"
             />
             <p className="text-primary-foreground/80 mb-6 max-w-md">
               Full-scope diligence platform for decisive teams. From intake to IC -- one workspace for sourcing, analysis, and board-ready outputs.
