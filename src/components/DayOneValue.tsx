@@ -18,14 +18,22 @@ export const DayOneValue = () => {
   
   return (
     <section ref={ref} className="relative min-h-screen flex items-center gradient-navy overflow-hidden">
-      {/* Large sail in top-right */}
-      <div className="absolute -right-24 -top-24 w-[500px] h-[750px]">
-        <SailShape className="w-full h-full" opacity={0.15} />
-      </div>
-      
-      {/* Small sail in bottom-left */}
-      <div className="absolute -left-16 bottom-16 w-[300px] h-[450px]">
-        <SailShape variant="blue" opacity={0.2} />
+      {/* Brand-aligned sails with authentic geometry */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Large gradient sail - top right */}
+        <div className="absolute -right-32 -top-32 w-[650px] h-[650px] opacity-20">
+          <SailShape variant="gradient" className="w-full h-full" opacity={0.2} rotation={-18} />
+        </div>
+
+        {/* White accent sail - bottom left */}
+        <div className="absolute -left-20 bottom-10 w-[450px] h-[450px] opacity-15">
+          <SailShape variant="white" opacity={0.15} rotation={25} />
+        </div>
+
+        {/* Small blue sail - center right */}
+        <div className="absolute right-10 top-1/3 w-[300px] h-[300px] opacity-12">
+          <SailShape variant="blue" opacity={0.12} rotation={10} />
+        </div>
       </div>
       
       <div className="container mx-auto px-6 py-20 relative z-10">

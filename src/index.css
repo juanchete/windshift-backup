@@ -8,66 +8,61 @@
 
 @layer base {
   :root {
-    /* Brand Colors */
-    --primary: 223 72% 13%; /* Deep Clarity Navy #0b173b */
+    /* Brand Colors - WindShift Official Palette */
+    --primary: 230 100% 8%; /* Deep Clarity Navy #000328 */
     --primary-foreground: 0 0% 100%;
-    
+
     --secondary: 207 100% 28%; /* Insight Blue #00458e */
     --secondary-foreground: 0 0% 100%;
-    
+
     --accent: 95 64% 74%; /* Momentum Green #ace894 */
-    --accent-foreground: 223 72% 13%;
-    
+    --accent-foreground: 230 100% 8%;
+
     --neutral: 210 39% 85%; /* Sky Blue #ccdae8 */
-    --neutral-foreground: 223 72% 13%;
+    --neutral-foreground: 230 100% 8%;
 
     --background: 0 0% 100%;
-    --foreground: 223 72% 13%;
+    --foreground: 230 100% 8%;
 
     --card: 0 0% 100%;
-    --card-foreground: 223 72% 13%;
+    --card-foreground: 230 100% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 223 72% 13%;
+    --popover-foreground: 230 100% 8%;
 
     --muted: 210 39% 85%;
-    --muted-foreground: 223 50% 40%;
+    --muted-foreground: 230 80% 25%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 210 39% 85%;
     --input: 210 39% 85%;
-    --ring: 223 72% 13%;
+    --ring: 230 100% 8%;
 
     --radius: 0.75rem;
-    
-    /* Gradients */
-    --gradient-navy: linear-gradient(135deg, hsl(223, 72%, 13%) 0%, hsl(223, 50%, 20%) 100%);
+
+    /* Gradients - Matching WindShift Brand Icon */
+    --gradient-navy: linear-gradient(135deg, #000328 0%, #00062c 18%, #000f3b 39%, #001e52 61%, #003373 84%, #00458e 100%);
     --gradient-sail: linear-gradient(135deg, hsl(0, 0%, 100%) 0%, hsl(210, 39%, 85%) 100%);
     --gradient-blue: linear-gradient(180deg, hsl(210, 39%, 85%) 0%, hsl(0, 0%, 100%) 100%);
-    
+    --gradient-diagonal: linear-gradient(135deg, #000328 0%, #00458e 100%);
+
     /* Shadows */
-    --shadow-elegant: 0 10px 40px -10px hsl(223 72% 13% / 0.15);
-    --shadow-hover: 0 20px 50px -10px hsl(223 72% 13% / 0.25);
-    
+    --shadow-elegant: 0 10px 40px -10px hsl(230 100% 8% / 0.15);
+    --shadow-hover: 0 20px 50px -10px hsl(230 100% 8% / 0.25);
+
     /* Transitions */
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-shift: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 0 0% 98%;
-
     --sidebar-foreground: 240 5.3% 26.1%;
-
     --sidebar-primary: 240 5.9% 10%;
-
     --sidebar-primary-foreground: 0 0% 98%;
-
     --sidebar-accent: 240 4.8% 95.9%;
-
     --sidebar-accent-foreground: 240 5.9% 10%;
-
     --sidebar-border: 220 13% 91%;
-
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 }
@@ -90,24 +85,32 @@
   .gradient-navy {
     background: var(--gradient-navy);
   }
-  
+
   .gradient-sail {
     background: var(--gradient-sail);
   }
-  
+
   .gradient-blue {
     background: var(--gradient-blue);
   }
-  
+
+  .gradient-diagonal {
+    background: var(--gradient-diagonal);
+  }
+
   .shadow-elegant {
     box-shadow: var(--shadow-elegant);
   }
-  
+
   .shadow-hover {
     box-shadow: var(--shadow-hover);
   }
-  
+
   .transition-smooth {
     transition: var(--transition-smooth);
+  }
+
+  .transition-shift {
+    transition: var(--transition-shift);
   }
 }

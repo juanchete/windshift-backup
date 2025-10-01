@@ -43,16 +43,28 @@ export const ProofAndCTA = () => {
     <section ref={ref} className="relative min-h-screen flex items-center bg-primary overflow-hidden">
       {/* Particle System Background */}
       <ParticleSystem count={35} />
-      
-      {/* Multiple sail shapes */}
-      <div className="absolute -right-32 -top-32 w-[600px] h-[900px]">
-        <SailShape className="w-full h-full" opacity={0.12} />
-      </div>
-      <div className="absolute -left-24 bottom-0 w-[400px] h-[600px]">
-        <SailShape variant="blue" opacity={0.15} />
-      </div>
-      <div className="absolute right-1/4 top-1/4 w-[200px] h-[300px]">
-        <SailShape variant="green" opacity={0.08} />
+
+      {/* Brand-aligned sail shapes with authentic geometry */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Large gradient sail - top right */}
+        <div className="absolute -right-40 -top-40 w-[750px] h-[750px] opacity-18">
+          <SailShape variant="gradient" className="w-full h-full" opacity={0.18} rotation={-22} />
+        </div>
+
+        {/* White accent sail - bottom left */}
+        <div className="absolute -left-32 bottom-0 w-[550px] h-[550px] opacity-15">
+          <SailShape variant="white" opacity={0.15} rotation={28} />
+        </div>
+
+        {/* Green accent sail - top center */}
+        <div className="absolute right-1/4 top-1/4 w-[350px] h-[350px] opacity-10">
+          <SailShape variant="green" opacity={0.1} rotation={-15} />
+        </div>
+
+        {/* Small blue sail - mid left */}
+        <div className="absolute left-10 top-1/2 w-[280px] h-[280px] opacity-12">
+          <SailShape variant="blue" opacity={0.12} rotation={20} />
+        </div>
       </div>
       
       <div className="container mx-auto px-6 py-32 relative z-10">

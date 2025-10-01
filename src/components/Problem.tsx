@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { SailShape } from "./SailShape";
+import { SailBackground } from "./SailBackground";
 
 export const Problem = () => {
   const ref = useRef(null);
@@ -16,19 +17,30 @@ export const Problem = () => {
   
   return (
     <section ref={ref} className="relative min-h-screen flex items-center bg-white overflow-hidden">
-      {/* Diagonal navy shape in top-right */}
-      <div className="absolute top-0 right-0 w-1/3 h-1/3">
+      {/* Subtle sail background for light sections */}
+      <SailBackground variant="light" complexity="simple" />
+
+      {/* Large diagonal navy shape in top-right - Brand diagonal element */}
+      <div className="absolute top-0 right-0 w-1/2 h-1/2 z-0">
         <svg viewBox="0 0 100 100" className="w-full h-full" preserveAspectRatio="none">
-          <polygon points="100,0 100,100 0,0" fill="hsl(223, 72%, 13%)" />
+          <defs>
+            <linearGradient id="diagonalGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#000328" />
+              <stop offset="100%" stopColor="#00458e" />
+            </linearGradient>
+          </defs>
+          <polygon points="100,0 100,100 0,0" fill="url(#diagonalGradient)" opacity="0.95" />
+        </svg>
+      </div>
+
+      {/* Additional diagonal accent - bottom left */}
+      <div className="absolute bottom-0 left-0 w-1/3 h-1/4 z-0">
+        <svg viewBox="0 0 100 100" className="w-full h-full" preserveAspectRatio="none">
+          <polygon points="0,100 100,100 0,0" fill="#ace894" opacity="0.1" />
         </svg>
       </div>
       
-      {/* Small sail accent in bottom-left */}
-      <div className="absolute bottom-8 left-8 w-32 h-48">
-        <SailShape variant="green" opacity={0.3} />
-      </div>
-      
-      <div className="container mx-auto px-6 py-20">
+      <div className="container mx-auto px-6 py-20 relative z-10">
         <div className="grid md:grid-cols-5 gap-12 items-center">
           {/* Left column - Text */}
           <motion.div

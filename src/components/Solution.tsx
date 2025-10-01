@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRight } from "lucide-react";
+import { SailShape } from "./SailShape";
 
 export const Solution = () => {
   const ref = useRef(null);
@@ -9,37 +10,36 @@ export const Solution = () => {
   
   return (
     <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden bg-accent/10 py-32">
-      {/* Sail shapes decoration */}
+      {/* Brand-aligned sail shapes decoration */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <motion.div 
-          className="absolute top-0 right-0 w-96 h-96 opacity-15"
-          initial={{ x: 100, opacity: 0 }}
-          animate={isInView ? { x: 0, opacity: 0.15 } : {}}
+        {/* Large gradient sail - top right */}
+        <motion.div
+          className="absolute -top-20 -right-32 w-[700px] h-[700px] opacity-18"
+          initial={{ x: 100, opacity: 0, rotate: -20 }}
+          animate={isInView ? { x: 0, opacity: 0.18, rotate: -20 } : {}}
           transition={{ duration: 1.2 }}
         >
-          <div className="w-full h-full">
-            <svg viewBox="0 0 200 300" className="w-full h-full">
-              <defs>
-                <linearGradient id="solutionSailGreen" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="hsl(95, 64%, 74%)" />
-                  <stop offset="100%" stopColor="hsl(95, 64%, 90%)" />
-                </linearGradient>
-              </defs>
-              <path d="M 0 0 L 200 0 L 100 300 Z" fill="url(#solutionSailGreen)" />
-            </svg>
-          </div>
+          <SailShape variant="gradient" opacity={0.18} rotation={-20} />
         </motion.div>
-        <motion.div 
-          className="absolute bottom-0 left-0 w-64 h-64 opacity-10"
-          initial={{ x: -100, opacity: 0 }}
-          animate={isInView ? { x: 0, opacity: 0.1 } : {}}
+
+        {/* Green accent sail - bottom left */}
+        <motion.div
+          className="absolute -bottom-20 -left-20 w-[500px] h-[500px] opacity-12"
+          initial={{ x: -100, opacity: 0, rotate: 30 }}
+          animate={isInView ? { x: 0, opacity: 0.12, rotate: 30 } : {}}
           transition={{ duration: 1.2, delay: 0.2 }}
         >
-          <div className="w-full h-full">
-            <svg viewBox="0 0 200 300" className="w-full h-full">
-              <path d="M 0 0 L 200 0 L 100 300 Z" fill="hsl(210, 39%, 85%)" />
-            </svg>
-          </div>
+          <SailShape variant="green" opacity={0.12} rotation={30} />
+        </motion.div>
+
+        {/* Blue accent sail - center */}
+        <motion.div
+          className="absolute top-1/3 left-1/4 w-[400px] h-[400px] opacity-10"
+          initial={{ opacity: 0, rotate: 15 }}
+          animate={isInView ? { opacity: 0.1, rotate: 15 } : {}}
+          transition={{ duration: 1.2, delay: 0.4 }}
+        >
+          <SailShape variant="blue" opacity={0.1} rotation={15} />
         </motion.div>
       </div>
       

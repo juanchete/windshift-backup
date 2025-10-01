@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FileText, TrendingUp, Users, Shield, ChevronLeft, ChevronRight } from "lucide-react";
+import { SailShape } from "./SailShape";
 
 const capabilities = [
   {
@@ -52,7 +53,25 @@ export const WhatYouGet = () => {
   
   return (
     <section ref={ref} className="relative min-h-screen flex items-center bg-white overflow-hidden">
-      <div className="container mx-auto px-6 py-32">
+      {/* Decorative sail shapes */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {/* Green sail - top left */}
+        <div className="absolute -top-20 -left-20 w-[500px] h-[500px] opacity-10">
+          <SailShape variant="green" opacity={0.1} rotation={-25} />
+        </div>
+
+        {/* Blue sail - bottom right */}
+        <div className="absolute -bottom-20 -right-20 w-[600px] h-[600px] opacity-12">
+          <SailShape variant="blue" opacity={0.12} rotation={20} />
+        </div>
+
+        {/* Small gradient sail - center */}
+        <div className="absolute top-1/2 right-1/4 w-[350px] h-[350px] opacity-08">
+          <SailShape variant="gradient" opacity={0.08} rotation={15} />
+        </div>
+      </div>
+
+      <div className="container mx-auto px-6 py-32 relative z-10">
         {/* Header */}
         <motion.div
           className="text-center max-w-3xl mx-auto mb-16 space-y-4"
