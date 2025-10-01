@@ -41,6 +41,26 @@ export const Solution = () => {
         >
           <SailShape variant="blue" opacity={0.1} rotation={15} />
         </motion.div>
+
+        {/* Additional white sail - top left */}
+        <motion.div
+          className="absolute -top-32 -left-10 w-[450px] h-[450px] opacity-14"
+          initial={{ x: -80, opacity: 0, rotate: -25 }}
+          animate={isInView ? { x: 0, opacity: 0.14, rotate: -25 } : {}}
+          transition={{ duration: 1.2, delay: 0.6 }}
+        >
+          <SailShape variant="white" opacity={0.14} rotation={-25} />
+        </motion.div>
+
+        {/* Blue sail - bottom right */}
+        <motion.div
+          className="absolute -bottom-10 right-10 w-[350px] h-[350px] opacity-11"
+          initial={{ x: 80, opacity: 0, rotate: 20 }}
+          animate={isInView ? { x: 0, opacity: 0.11, rotate: 20 } : {}}
+          transition={{ duration: 1.2, delay: 0.8 }}
+        >
+          <SailShape variant="blue" opacity={0.11} rotation={20} />
+        </motion.div>
       </div>
       
       <div className="container mx-auto px-6 py-32">

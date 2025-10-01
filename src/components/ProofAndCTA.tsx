@@ -65,6 +65,16 @@ export const ProofAndCTA = () => {
         <div className="absolute left-10 top-1/2 w-[280px] h-[280px] opacity-12">
           <SailShape variant="blue" opacity={0.12} rotation={20} />
         </div>
+
+        {/* Additional white sail - bottom right */}
+        <div className="absolute -right-20 -bottom-10 w-[400px] h-[400px] opacity-14">
+          <SailShape variant="white" opacity={0.14} rotation={-35} />
+        </div>
+
+        {/* Medium gradient sail - center left */}
+        <div className="absolute -left-20 top-1/3 w-[450px] h-[450px] opacity-12">
+          <SailShape variant="gradient" opacity={0.12} rotation={18} />
+        </div>
       </div>
       
       <div className="container mx-auto px-6 py-32 relative z-10">

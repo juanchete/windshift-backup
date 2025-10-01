@@ -34,6 +34,16 @@ export const DayOneValue = () => {
         <div className="absolute right-10 top-1/3 w-[300px] h-[300px] opacity-12">
           <SailShape variant="blue" opacity={0.12} rotation={10} />
         </div>
+
+        {/* Additional blue sail - top left */}
+        <div className="absolute -left-32 top-20 w-[400px] h-[400px] opacity-10">
+          <SailShape variant="blue" opacity={0.1} rotation={-30} />
+        </div>
+
+        {/* Medium gradient sail - bottom right */}
+        <div className="absolute -right-20 -bottom-20 w-[500px] h-[500px] opacity-18">
+          <SailShape variant="gradient" opacity={0.18} rotation={35} />
+        </div>
       </div>
       
       <div className="container mx-auto px-6 py-20 relative z-10">

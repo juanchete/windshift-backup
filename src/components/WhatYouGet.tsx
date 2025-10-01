@@ -69,6 +69,16 @@ export const WhatYouGet = () => {
         <div className="absolute top-1/2 right-1/4 w-[350px] h-[350px] opacity-08">
           <SailShape variant="gradient" opacity={0.08} rotation={15} />
         </div>
+
+        {/* Additional blue sail - top right */}
+        <div className="absolute -top-10 -right-32 w-[450px] h-[450px] opacity-09">
+          <SailShape variant="blue" opacity={0.09} rotation={-18} />
+        </div>
+
+        {/* White sail - bottom left */}
+        <div className="absolute -bottom-32 -left-10 w-[400px] h-[400px] opacity-11">
+          <SailShape variant="white" opacity={0.11} rotation={32} />
+        </div>
       </div>
 
       <div className="container mx-auto px-6 py-32 relative z-10">

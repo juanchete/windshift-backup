@@ -96,25 +96,6 @@ export const Problem = () => {
                   </motion.div>
                 ))}
               </div>
-              
-              {/* Connection lines showing complexity */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none">
-                {[...Array(12)].map((_, i) => (
-                  <motion.line
-                    key={i}
-                    x1={`${Math.random() * 100}%`}
-                    y1={`${Math.random() * 100}%`}
-                    x2={`${Math.random() * 100}%`}
-                    y2={`${Math.random() * 100}%`}
-                    stroke="hsl(207, 100%, 28%)"
-                    strokeWidth="1"
-                    opacity="0.3"
-                    initial={{ pathLength: 0 }}
-                    animate={isInView ? { pathLength: 1 } : {}}
-                    transition={{ delay: 1 + i * 0.05, duration: 0.5 }}
-                  />
-                ))}
-              </svg>
             </div>
           </motion.div>
         </div>
