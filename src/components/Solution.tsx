@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Bot, User, BookOpen } from "lucide-react";
 import { SailShape } from "./SailShape";
 
 export const Solution = () => {
@@ -77,7 +77,9 @@ export const Solution = () => {
                 transition={{ delay: 0.6 }}
               >
                 <div className="bg-white rounded-2xl shadow-elegant p-8 space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-secondary to-accent mx-auto" />
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-secondary to-accent mx-auto flex items-center justify-center">
+                    <Bot className="w-8 h-8 text-white" />
+                  </div>
                   <p className="font-heading text-lg">Agent</p>
                 </div>
               </motion.div>
@@ -105,7 +107,9 @@ export const Solution = () => {
                 transition={{ delay: 1 }}
               >
                 <div className="bg-white rounded-2xl shadow-elegant p-8 space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary mx-auto" />
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary mx-auto flex items-center justify-center">
+                    <User className="w-8 h-8 text-white" />
+                  </div>
                   <p className="font-heading text-lg">Human Reviewer</p>
                 </div>
               </motion.div>
@@ -133,8 +137,8 @@ export const Solution = () => {
                 transition={{ delay: 1.4 }}
               >
                 <div className="bg-accent rounded-2xl shadow-elegant p-8 space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-white mx-auto flex items-center justify-center text-2xl">
-                    📚
+                  <div className="w-16 h-16 rounded-full bg-white mx-auto flex items-center justify-center">
+                    <BookOpen className="w-8 h-8 text-accent" />
                   </div>
                   <p className="font-heading text-lg text-accent-foreground">Knowledge Base</p>
                 </div>

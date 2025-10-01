@@ -3,17 +3,21 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { SailShape } from "./SailShape";
 import { SailBackground } from "./SailBackground";
+import { Database, FileText, Users, MessageSquare, BarChart3, Folder, Mail } from "lucide-react";
 
 export const Problem = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
-  
+
   const problems = [
     "Too many vendors",
     "Manual ingestion and version chaos",
     "Weak audit trails",
     "Slower to IC, uneven quality"
   ];
+
+  // Tool icons representing disconnected vendor ecosystem
+  const toolIcons = [Database, FileText, Users, MessageSquare, BarChart3, Folder, Mail];
   
   return (
     <section ref={ref} className="relative min-h-screen flex items-center bg-white overflow-hidden">
@@ -79,7 +83,7 @@ export const Problem = () => {
             <div className="relative">
               {/* Disconnected tools illustration */}
               <div className="grid grid-cols-3 gap-4">
-                {[...Array(7)].map((_, i) => (
+                {toolIcons.map((Icon, i) => (
                   <motion.div
                     key={i}
                     className="aspect-square bg-neutral rounded-lg flex items-center justify-center shadow-elegant"
@@ -88,7 +92,7 @@ export const Problem = () => {
                     transition={{ delay: 0.5 + i * 0.1 }}
                     whileHover={{ scale: 1.05 }}
                   >
-                    <div className="w-8 h-8 bg-primary/20 rounded" />
+                    <Icon className="w-8 h-8 text-primary/40" />
                   </motion.div>
                 ))}
               </div>
