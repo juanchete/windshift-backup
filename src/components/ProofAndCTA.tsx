@@ -44,37 +44,27 @@ export const ProofAndCTA = () => {
       {/* Particle System Background */}
       <ParticleSystem count={35} />
 
-      {/* Brand-aligned sail shapes with authentic geometry */}
+      {/* Large prominent sails like the icon - vertical orientation */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Large gradient sail - top right */}
-        <div className="absolute -right-40 -top-40 w-[750px] h-[750px] opacity-18">
-          <SailShape variant="gradient" className="w-full h-full" opacity={0.18} rotation={-22} />
-        </div>
+        {/* Large white sail - left side, natural vertical orientation */}
+        <motion.div
+          className="absolute top-[15%] left-[10%] w-[700px] h-[700px]"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={isInView ? { opacity: 0.5, scale: 1 } : {}}
+          transition={{ duration: 1.5 }}
+        >
+          <SailShape variant="gradient" opacity={1} rotation={-10} />
+        </motion.div>
 
-        {/* White accent sail - bottom left */}
-        <div className="absolute -left-32 bottom-0 w-[550px] h-[550px] opacity-15">
-          <SailShape variant="white" opacity={0.15} rotation={28} />
-        </div>
-
-        {/* Blue accent sail - top center */}
-        <div className="absolute right-1/4 top-1/4 w-[350px] h-[350px] opacity-10">
-          <SailShape variant="blue" opacity={0.1} rotation={-15} />
-        </div>
-
-        {/* Small blue sail - mid left */}
-        <div className="absolute left-10 top-1/2 w-[280px] h-[280px] opacity-12">
-          <SailShape variant="blue" opacity={0.12} rotation={20} />
-        </div>
-
-        {/* Additional white sail - bottom right */}
-        <div className="absolute -right-20 -bottom-10 w-[400px] h-[400px] opacity-14">
-          <SailShape variant="white" opacity={0.14} rotation={-35} />
-        </div>
-
-        {/* Medium gradient sail - center left */}
-        <div className="absolute -left-20 top-1/3 w-[450px] h-[450px] opacity-12">
-          <SailShape variant="gradient" opacity={0.12} rotation={18} />
-        </div>
+        {/* Large gradient sail - right side, slight angle */}
+        <motion.div
+          className="absolute bottom-[10%] right-[8%] w-[800px] h-[800px]"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={isInView ? { opacity: 0.45, scale: 1 } : {}}
+          transition={{ duration: 1.5, delay: 0.3 }}
+        >
+          <SailShape variant="gradient" opacity={1} rotation={15} />
+        </motion.div>
       </div>
       
       <div className="container mx-auto px-6 py-32 relative z-10">
@@ -140,7 +130,7 @@ export const ProofAndCTA = () => {
                   key={index}
                   onClick={() => setCurrentTestimonial(index)}
                   className={`w-2 h-2 rounded-full transition-smooth ${
-                    index === currentTestimonial ? "bg-accent w-8" : "bg-white/30"
+                    index === currentTestimonial ? "bg-neutral w-8" : "bg-white/30"
                   }`}
                 />
               ))}
@@ -168,8 +158,7 @@ export const ProofAndCTA = () => {
               </MagneticButton>
               <MagneticButton
                 size="lg"
-                variant="outline"
-                className="border-2 border-white text-white bg-transparent hover:bg-white hover:text-primary transition-smooth text-lg px-10 py-7 font-semibold"
+                className="bg-secondary text-white hover:bg-secondary/90 transition-smooth text-lg px-10 py-7 font-semibold"
                 magneticStrength={0.5}
               >
                 Request Demo

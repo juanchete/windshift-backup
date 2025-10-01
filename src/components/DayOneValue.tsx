@@ -18,32 +18,27 @@ export const DayOneValue = () => {
   
   return (
     <section ref={ref} className="relative min-h-screen flex items-center gradient-navy overflow-hidden">
-      {/* Brand-aligned sails with authentic geometry */}
+      {/* Bold crossing sails on dark background */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Large gradient sail - top right */}
-        <div className="absolute -right-32 -top-32 w-[650px] h-[650px] opacity-20">
-          <SailShape variant="gradient" className="w-full h-full" opacity={0.2} rotation={-18} />
-        </div>
+        {/* Large white sail - top left diagonal */}
+        <motion.div
+          className="absolute -top-80 -left-40 w-[1600px] h-[1600px]"
+          initial={{ opacity: 0, rotate: -50, scale: 0.8 }}
+          animate={isInView ? { opacity: 0.4, rotate: -40, scale: 1 } : {}}
+          transition={{ duration: 1.5 }}
+        >
+          <SailShape variant="white" opacity={1} rotation={-40} />
+        </motion.div>
 
-        {/* White accent sail - bottom left */}
-        <div className="absolute -left-20 bottom-10 w-[450px] h-[450px] opacity-15">
-          <SailShape variant="white" opacity={0.15} rotation={25} />
-        </div>
-
-        {/* Small blue sail - center right */}
-        <div className="absolute right-10 top-1/3 w-[300px] h-[300px] opacity-12">
-          <SailShape variant="blue" opacity={0.12} rotation={10} />
-        </div>
-
-        {/* Additional blue sail - top left */}
-        <div className="absolute -left-32 top-20 w-[400px] h-[400px] opacity-10">
-          <SailShape variant="blue" opacity={0.1} rotation={-30} />
-        </div>
-
-        {/* Medium gradient sail - bottom right */}
-        <div className="absolute -right-20 -bottom-20 w-[500px] h-[500px] opacity-18">
-          <SailShape variant="gradient" opacity={0.18} rotation={35} />
-        </div>
+        {/* Large gradient sail - bottom right diagonal */}
+        <motion.div
+          className="absolute -bottom-80 -right-60 w-[1500px] h-[1500px]"
+          initial={{ opacity: 0, rotate: 50, scale: 0.8 }}
+          animate={isInView ? { opacity: 0.45, rotate: 45, scale: 1 } : {}}
+          transition={{ duration: 1.5, delay: 0.2 }}
+        >
+          <SailShape variant="gradient" opacity={1} rotation={45} />
+        </motion.div>
       </div>
       
       <div className="container mx-auto px-6 py-20 relative z-10">

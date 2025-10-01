@@ -53,32 +53,27 @@ export const WhatYouGet = () => {
   
   return (
     <section ref={ref} className="relative min-h-screen flex items-center bg-white overflow-hidden">
-      {/* Decorative sail shapes */}
+      {/* Two sails creating dynamic composition */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* White sail - top left */}
-        <div className="absolute -top-20 -left-20 w-[500px] h-[500px] opacity-10">
-          <SailShape variant="white" opacity={0.1} rotation={-25} />
-        </div>
+        {/* Large gradient sail - left side diagonal */}
+        <motion.div
+          className="absolute top-0 -left-60 w-[1500px] h-[1500px]"
+          initial={{ opacity: 0, y: -100 }}
+          animate={isInView ? { opacity: 0.38, y: 0 } : {}}
+          transition={{ duration: 1.4 }}
+        >
+          <SailShape variant="gradient" opacity={1} rotation={-45} />
+        </motion.div>
 
-        {/* Blue sail - bottom right */}
-        <div className="absolute -bottom-20 -right-20 w-[600px] h-[600px] opacity-12">
-          <SailShape variant="blue" opacity={0.12} rotation={20} />
-        </div>
-
-        {/* Small gradient sail - center */}
-        <div className="absolute top-1/2 right-1/4 w-[350px] h-[350px] opacity-08">
-          <SailShape variant="gradient" opacity={0.08} rotation={15} />
-        </div>
-
-        {/* Additional blue sail - top right */}
-        <div className="absolute -top-10 -right-32 w-[450px] h-[450px] opacity-09">
-          <SailShape variant="blue" opacity={0.09} rotation={-18} />
-        </div>
-
-        {/* White sail - bottom left */}
-        <div className="absolute -bottom-32 -left-10 w-[400px] h-[400px] opacity-11">
-          <SailShape variant="white" opacity={0.11} rotation={32} />
-        </div>
+        {/* Blue sail - right side diagonal */}
+        <motion.div
+          className="absolute bottom-0 -right-80 w-[1400px] h-[1400px]"
+          initial={{ opacity: 0, y: 100 }}
+          animate={isInView ? { opacity: 0.35, y: 0 } : {}}
+          transition={{ duration: 1.4, delay: 0.3 }}
+        >
+          <SailShape variant="blue" opacity={1} rotation={38} />
+        </motion.div>
       </div>
 
       <div className="container mx-auto px-6 py-32 relative z-10">

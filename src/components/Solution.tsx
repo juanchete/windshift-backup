@@ -10,56 +10,36 @@ export const Solution = () => {
   
   return (
     <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden bg-accent/10 py-32">
-      {/* Brand-aligned sail shapes decoration */}
+      {/* Three layered sails creating depth */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Large gradient sail - top right */}
+        {/* Large gradient sail - center diagonal */}
         <motion.div
-          className="absolute -top-20 -right-32 w-[700px] h-[700px] opacity-18"
-          initial={{ x: 100, opacity: 0, rotate: -20 }}
-          animate={isInView ? { x: 0, opacity: 0.18, rotate: -20 } : {}}
-          transition={{ duration: 1.2 }}
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1700px] h-[1700px]"
+          initial={{ opacity: 0, scale: 0.7 }}
+          animate={isInView ? { opacity: 0.35, scale: 1 } : {}}
+          transition={{ duration: 1.5 }}
         >
-          <SailShape variant="gradient" opacity={0.18} rotation={-20} />
+          <SailShape variant="gradient" opacity={1} rotation={-38} />
         </motion.div>
 
-        {/* White accent sail - bottom left */}
+        {/* White sail accent - top left */}
         <motion.div
-          className="absolute -bottom-20 -left-20 w-[500px] h-[500px] opacity-12"
-          initial={{ x: -100, opacity: 0, rotate: 30 }}
-          animate={isInView ? { x: 0, opacity: 0.12, rotate: 30 } : {}}
-          transition={{ duration: 1.2, delay: 0.2 }}
+          className="absolute -top-40 -left-60 w-[1000px] h-[1000px]"
+          initial={{ opacity: 0, x: -100 }}
+          animate={isInView ? { opacity: 0.25, x: 0 } : {}}
+          transition={{ duration: 1.3, delay: 0.2 }}
         >
-          <SailShape variant="white" opacity={0.12} rotation={30} />
+          <SailShape variant="white" opacity={1} rotation={-25} />
         </motion.div>
 
-        {/* Blue accent sail - center */}
+        {/* Blue sail accent - bottom right */}
         <motion.div
-          className="absolute top-1/3 left-1/4 w-[400px] h-[400px] opacity-10"
-          initial={{ opacity: 0, rotate: 15 }}
-          animate={isInView ? { opacity: 0.1, rotate: 15 } : {}}
-          transition={{ duration: 1.2, delay: 0.4 }}
+          className="absolute -bottom-40 -right-60 w-[900px] h-[900px]"
+          initial={{ opacity: 0, x: 100 }}
+          animate={isInView ? { opacity: 0.28, x: 0 } : {}}
+          transition={{ duration: 1.3, delay: 0.4 }}
         >
-          <SailShape variant="blue" opacity={0.1} rotation={15} />
-        </motion.div>
-
-        {/* Additional white sail - top left */}
-        <motion.div
-          className="absolute -top-32 -left-10 w-[450px] h-[450px] opacity-14"
-          initial={{ x: -80, opacity: 0, rotate: -25 }}
-          animate={isInView ? { x: 0, opacity: 0.14, rotate: -25 } : {}}
-          transition={{ duration: 1.2, delay: 0.6 }}
-        >
-          <SailShape variant="white" opacity={0.14} rotation={-25} />
-        </motion.div>
-
-        {/* Blue sail - bottom right */}
-        <motion.div
-          className="absolute -bottom-10 right-10 w-[350px] h-[350px] opacity-11"
-          initial={{ x: 80, opacity: 0, rotate: 20 }}
-          animate={isInView ? { x: 0, opacity: 0.11, rotate: 20 } : {}}
-          transition={{ duration: 1.2, delay: 0.8 }}
-        >
-          <SailShape variant="blue" opacity={0.11} rotation={20} />
+          <SailShape variant="blue" opacity={1} rotation={40} />
         </motion.div>
       </div>
       
@@ -156,11 +136,11 @@ export const Solution = () => {
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ delay: 1.4 }}
               >
-                <div className="bg-accent rounded-2xl shadow-elegant p-8 space-y-4">
+                <div className="bg-neutral rounded-2xl shadow-elegant p-8 space-y-4">
                   <div className="w-16 h-16 rounded-full bg-white mx-auto flex items-center justify-center">
-                    <BookOpen className="w-8 h-8 text-accent" />
+                    <BookOpen className="w-8 h-8 text-primary" />
                   </div>
-                  <p className="font-heading text-lg text-accent-foreground">Knowledge Base</p>
+                  <p className="font-heading text-lg text-primary">Knowledge Base</p>
                 </div>
               </motion.div>
             </div>

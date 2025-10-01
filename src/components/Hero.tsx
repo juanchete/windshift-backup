@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
-import { SailBackground } from "./SailBackground";
+import { SailShape } from "./SailShape";
 import { ParticleSystem } from "./ParticleSystem";
 import { MagneticButton } from "./MagneticButton";
 import platformDark from "@/assets/platform-dark.png";
@@ -17,11 +17,31 @@ export const Hero = () => {
     return () => clearInterval(interval);
   }, []);
   return <section className="relative min-h-screen flex items-center overflow-hidden bg-primary">
-      {/* Layered Sail Background - Brand Aligned */}
-      <SailBackground variant="navy" complexity="complex" />
-
       {/* Particle System Background */}
       <ParticleSystem count={40} />
+
+      {/* Large Crossing Sail Shapes behind product image - Brand Aligned */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        {/* First sail - blue sail vertical, natural orientation */}
+        <motion.div
+          className="absolute top-[10%] right-[15%] w-[800px] h-[800px]"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 0.6, scale: 1 }}
+          transition={{ duration: 1.2, delay: 0.5 }}
+        >
+          <SailShape variant="blue" opacity={1} rotation={-15} />
+        </motion.div>
+
+        {/* Second sail - gradient sail slightly angled */}
+        <motion.div
+          className="absolute bottom-[5%] right-[20%] w-[900px] h-[900px]"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 0.5, scale: 1 }}
+          transition={{ duration: 1.2, delay: 0.7 }}
+        >
+          <SailShape variant="gradient" opacity={1} rotation={-35} />
+        </motion.div>
+      </div>
       
       {/* Content - Split Layout */}
       <div className="container mx-auto px-6 z-10 grid lg:grid-cols-2 gap-12 items-center min-h-screen py-20">
@@ -45,7 +65,7 @@ export const Hero = () => {
           </h1>
           
           {/* Subhead */}
-          <p className="text-lg md:text-xl text-neutral">
+          <p className="text-lg md:text-xl text-primary-foreground">
             From intake to IC — one workspace for sourcing, analysis, and board-ready outputs.
           </p>
           
@@ -74,15 +94,15 @@ export const Hero = () => {
         }} transition={{
           delay: 0.9
         }}>
-            <MagneticButton 
-              size="lg" 
+            <MagneticButton
+              size="lg"
               className="bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-smooth text-base px-8 py-6"
               magneticStrength={0.4}
             >
               Request a demo
             </MagneticButton>
-            <MagneticButton 
-              size="lg" 
+            <MagneticButton
+              size="lg"
               className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6"
               magneticStrength={0.4}
             >

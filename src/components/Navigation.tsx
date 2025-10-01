@@ -24,7 +24,7 @@ export const Navigation = () => {
   return (
     <>
       {/* Optional Promo Bar */}
-      <div className="bg-accent text-accent-foreground py-2 px-4 text-center text-sm font-medium">
+      <div className="bg-secondary text-secondary-foreground py-2 px-4 text-center text-sm font-medium">
         Early Access is live — start the demo today
       </div>
 
@@ -63,8 +63,8 @@ export const Navigation = () => {
                 Sign in
               </Link>
               <Link to="/signin">
-                <MagneticButton 
-                  size="sm" 
+                <MagneticButton
+                  size="sm"
                   className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
                   magneticStrength={0.3}
                 >
@@ -118,7 +118,7 @@ export const Navigation = () => {
                     Sign in
                   </Link>
                   <Link to="/signin" onClick={() => setMobileMenuOpen(false)}>
-                    <Button className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold">
+                    <Button className="w-full bg-neutral hover:bg-neutral/90 text-primary font-semibold">
                       Start demo
                     </Button>
                   </Link>
