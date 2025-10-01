@@ -22,14 +22,14 @@ export const Solution = () => {
           <SailShape variant="gradient" opacity={0.18} rotation={-20} />
         </motion.div>
 
-        {/* Green accent sail - bottom left */}
+        {/* White accent sail - bottom left */}
         <motion.div
           className="absolute -bottom-20 -left-20 w-[500px] h-[500px] opacity-12"
           initial={{ x: -100, opacity: 0, rotate: 30 }}
           animate={isInView ? { x: 0, opacity: 0.12, rotate: 30 } : {}}
           transition={{ duration: 1.2, delay: 0.2 }}
         >
-          <SailShape variant="green" opacity={0.12} rotation={30} />
+          <SailShape variant="white" opacity={0.12} rotation={30} />
         </motion.div>
 
         {/* Blue accent sail - center */}

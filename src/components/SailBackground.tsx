@@ -99,7 +99,7 @@ export const SailBackground = ({
         animate={{ opacity: 0.12, rotate: -35 }}
         transition={{ duration: 1.2, delay: 0.7 }}
       >
-        <SailShape variant="green" opacity={0.12} rotation={-35} />
+        <SailShape variant="white" opacity={0.12} rotation={-35} />
       </motion.div>
     </>
   );
@@ -153,7 +153,7 @@ export const SailBackground = ({
         animate={{ opacity: 0.18, x: 0, rotate: 25 }}
         transition={{ duration: 1.4, delay: 0.8 }}
       >
-        <SailShape variant="green" opacity={0.18} rotation={25} />
+        <SailShape variant="white" opacity={0.18} rotation={25} />
       </motion.div>
 
       {/* Small accent sail - mid left */}

@@ -56,9 +56,9 @@ export const ProofAndCTA = () => {
           <SailShape variant="white" opacity={0.15} rotation={28} />
         </div>
 
-        {/* Green accent sail - top center */}
+        {/* Blue accent sail - top center */}
         <div className="absolute right-1/4 top-1/4 w-[350px] h-[350px] opacity-10">
-          <SailShape variant="green" opacity={0.1} rotation={-15} />
+          <SailShape variant="blue" opacity={0.1} rotation={-15} />
         </div>
 
         {/* Small blue sail - mid left */}

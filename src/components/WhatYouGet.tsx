@@ -55,9 +55,9 @@ export const WhatYouGet = () => {
     <section ref={ref} className="relative min-h-screen flex items-center bg-white overflow-hidden">
       {/* Decorative sail shapes */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Green sail - top left */}
+        {/* White sail - top left */}
         <div className="absolute -top-20 -left-20 w-[500px] h-[500px] opacity-10">
-          <SailShape variant="green" opacity={0.1} rotation={-25} />
+          <SailShape variant="white" opacity={0.1} rotation={-25} />
         </div>
 
         {/* Blue sail - bottom right */}
