@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ParticleSystem } from "./ParticleSystem";
-import { MagneticButton } from "./MagneticButton";
 import platformDark from "@/assets/platform-dark.png";
 import platformLight from "@/assets/platform-light.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
@@ -69,7 +69,7 @@ export const Hero = () => {
               </motion.div>)}
           </div>
           
-          {/* CTAs with Magnetic Effect */}
+          {/* CTAs */}
           <motion.div className="flex flex-wrap gap-4 pt-6" initial={{
           opacity: 0
         }} animate={{
@@ -77,20 +77,18 @@ export const Hero = () => {
         }} transition={{
           delay: 0.9
         }}>
-            <MagneticButton
+            <Button
               size="lg"
               className="bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-smooth text-base px-8 py-6"
-              magneticStrength={0.4}
             >
               Request a demo
-            </MagneticButton>
-            <MagneticButton
+            </Button>
+            <Button
               size="lg"
               className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6"
-              magneticStrength={0.4}
             >
               Start demo
-            </MagneticButton>
+            </Button>
           </motion.div>
         </motion.div>
 

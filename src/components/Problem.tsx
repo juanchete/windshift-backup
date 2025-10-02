@@ -44,7 +44,7 @@ export const Problem = () => {
 
       {/* Animated gradient overlay */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-secondary/5"
+        className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5"
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : {}}
         transition={{ duration: 1.5 }}
@@ -120,7 +120,7 @@ export const Problem = () => {
 
                     {/* Decorative accent line */}
                     <motion.div
-                      className="mt-6 h-1 bg-gradient-to-r from-secondary/50 to-accent/50 rounded-full"
+                      className="mt-6 h-1 bg-gradient-to-r from-primary/50 to-secondary/50 rounded-full"
                       initial={{ width: 0 }}
                       animate={isInView ? { width: "100%" } : {}}
                       transition={{ delay: 1 + index * 0.15, duration: 0.6 }}

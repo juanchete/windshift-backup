@@ -112,10 +112,10 @@ export const WhatYouGet = () => {
                       <Badge
                         className={
                           capability.badgeVariant === "success"
-                            ? "bg-accent text-accent-foreground"
+                            ? "bg-gradient-to-r from-primary to-secondary text-white"
                             : capability.badgeVariant === "beta"
                             ? "bg-secondary text-white"
-                            : "bg-gradient-to-r from-accent to-secondary text-white"
+                            : "bg-gradient-to-r from-primary to-secondary text-white"
                         }
                       >
                         {capability.badge}

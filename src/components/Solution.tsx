@@ -77,7 +77,7 @@ export const Solution = () => {
                 transition={{ delay: 0.6 }}
               >
                 <div className="bg-white rounded-2xl shadow-elegant p-8 space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-secondary to-accent mx-auto flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary mx-auto flex items-center justify-center">
                     <Bot className="w-8 h-8 text-white" />
                   </div>
                   <p className="font-heading text-lg">Agent</p>

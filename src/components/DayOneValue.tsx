@@ -104,7 +104,7 @@ export const DayOneValue = () => {
               {/* Results */}
               <div className="pt-6 border-t border-border space-y-4">
                 <motion.div
-                  className="bg-accent/10 rounded-lg p-4"
+                  className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-4"
                   key={timeSavings}
                   initial={{ scale: 1 }}
                   animate={{ scale: [1, 1.05, 1] }}
@@ -113,9 +113,9 @@ export const DayOneValue = () => {
                   <p className="text-sm text-muted-foreground mb-1">Time Saved</p>
                   <p className="text-3xl font-heading text-primary">{timeSavings} hours</p>
                 </motion.div>
-                
+
                 <motion.div
-                  className="bg-accent/10 rounded-lg p-4"
+                  className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-4"
                   key={costSavings}
                   initial={{ scale: 1 }}
                   animate={{ scale: [1, 1.05, 1] }}

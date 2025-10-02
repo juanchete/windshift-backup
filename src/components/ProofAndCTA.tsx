@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
-import { MagneticButton } from "./MagneticButton";
+import { Button } from "@/components/ui/button";
 import { ParticleSystem } from "./ParticleSystem";
 import proofCtaBackground from "@/assets/proof-cta-background.png";
 
@@ -98,7 +98,7 @@ export const ProofAndCTA = () => {
                   <p className="text-2xl md:text-4xl text-white leading-relaxed">
                     "{testimonial.quote}"
                   </p>
-                  <footer className="text-lg text-neutral">
+                  <footer className="text-lg text-white">
                     <span className="block font-heading">— {testimonial.author}</span>
                     <span className="block">{testimonial.title}, {testimonial.company}</span>
                   </footer>
@@ -132,20 +132,18 @@ export const ProofAndCTA = () => {
             </h2>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <MagneticButton
+              <Button
                 size="lg"
                 className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-lg px-10 py-7 font-semibold"
-                magneticStrength={0.5}
               >
                 Start Demo
-              </MagneticButton>
-              <MagneticButton
+              </Button>
+              <Button
                 size="lg"
                 className="bg-secondary text-white hover:bg-secondary/90 transition-smooth text-lg px-10 py-7 font-semibold"
-                magneticStrength={0.5}
               >
                 Request Demo
-              </MagneticButton>
+              </Button>
             </div>
           </motion.div>
         </div>
