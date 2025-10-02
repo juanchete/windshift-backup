@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { MagneticButton } from "./MagneticButton";
-import { SailShape } from "./SailShape";
 import { ParticleSystem } from "./ParticleSystem";
+import proofCtaBackground from "@/assets/proof-cta-background.png";
 
 const testimonials = [
   {
@@ -44,28 +44,11 @@ export const ProofAndCTA = () => {
       {/* Particle System Background */}
       <ParticleSystem count={35} />
 
-      {/* Large prominent sails like the icon - vertical orientation */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Large white sail - left side, natural vertical orientation */}
-        <motion.div
-          className="absolute top-[15%] left-[10%] w-[700px] h-[700px]"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={isInView ? { opacity: 0.5, scale: 1 } : {}}
-          transition={{ duration: 1.5 }}
-        >
-          <SailShape variant="gradient" opacity={1} rotation={-10} />
-        </motion.div>
-
-        {/* Large gradient sail - right side, slight angle */}
-        <motion.div
-          className="absolute bottom-[10%] right-[8%] w-[800px] h-[800px]"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={isInView ? { opacity: 0.45, scale: 1 } : {}}
-          transition={{ duration: 1.5, delay: 0.3 }}
-        >
-          <SailShape variant="gradient" opacity={1} rotation={15} />
-        </motion.div>
-      </div>
+      {/* Background image with bright blue sail shapes */}
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-50"
+        style={{ backgroundImage: `url(${proofCtaBackground})` }}
+      />
       
       <div className="container mx-auto px-6 py-32 relative z-10">
         <div className="max-w-5xl mx-auto space-y-20">

@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { SailShape } from "./SailShape";
 import { Card } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
+import sailBackground from "@/assets/sail-background.png";
 
 export const DayOneValue = () => {
   const ref = useRef(null);
@@ -18,28 +18,11 @@ export const DayOneValue = () => {
   
   return (
     <section ref={ref} className="relative min-h-screen flex items-center gradient-navy overflow-hidden">
-      {/* Bold crossing sails on dark background */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Large white sail - top left diagonal */}
-        <motion.div
-          className="absolute -top-80 -left-40 w-[1600px] h-[1600px]"
-          initial={{ opacity: 0, rotate: -50, scale: 0.8 }}
-          animate={isInView ? { opacity: 0.4, rotate: -40, scale: 1 } : {}}
-          transition={{ duration: 1.5 }}
-        >
-          <SailShape variant="white" opacity={1} rotation={-40} />
-        </motion.div>
-
-        {/* Large gradient sail - bottom right diagonal */}
-        <motion.div
-          className="absolute -bottom-80 -right-60 w-[1500px] h-[1500px]"
-          initial={{ opacity: 0, rotate: 50, scale: 0.8 }}
-          animate={isInView ? { opacity: 0.45, rotate: 45, scale: 1 } : {}}
-          transition={{ duration: 1.5, delay: 0.2 }}
-        >
-          <SailShape variant="gradient" opacity={1} rotation={45} />
-        </motion.div>
-      </div>
+      {/* Background image with bright blue sail shapes */}
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-60"
+        style={{ backgroundImage: `url(${sailBackground})` }}
+      />
       
       <div className="container mx-auto px-6 py-20 relative z-10">
         <div className="grid md:grid-cols-2 gap-16 items-center">
@@ -128,7 +111,7 @@ export const DayOneValue = () => {
                   transition={{ duration: 0.3 }}
                 >
                   <p className="text-sm text-muted-foreground mb-1">Time Saved</p>
-                  <p className="text-3xl font-heading text-accent">{timeSavings} hours</p>
+                  <p className="text-3xl font-heading text-primary">{timeSavings} hours</p>
                 </motion.div>
                 
                 <motion.div
@@ -139,7 +122,7 @@ export const DayOneValue = () => {
                   transition={{ duration: 0.3 }}
                 >
                   <p className="text-sm text-muted-foreground mb-1">Cost Reduction</p>
-                  <p className="text-3xl font-heading text-accent">${costSavings}K</p>
+                  <p className="text-3xl font-heading text-primary">${costSavings}K</p>
                 </motion.div>
               </div>
             </Card>

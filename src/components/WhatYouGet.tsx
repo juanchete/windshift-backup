@@ -5,7 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FileText, TrendingUp, Users, Shield, ChevronLeft, ChevronRight } from "lucide-react";
-import { SailShape } from "./SailShape";
+import whatYouGetBackground from "@/assets/what-you-get-background.png";
 
 const capabilities = [
   {
@@ -53,28 +53,11 @@ export const WhatYouGet = () => {
   
   return (
     <section ref={ref} className="relative min-h-screen flex items-center bg-white overflow-hidden">
-      {/* Two sails creating dynamic composition */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Large gradient sail - left side diagonal */}
-        <motion.div
-          className="absolute top-0 -left-60 w-[1500px] h-[1500px]"
-          initial={{ opacity: 0, y: -100 }}
-          animate={isInView ? { opacity: 0.38, y: 0 } : {}}
-          transition={{ duration: 1.4 }}
-        >
-          <SailShape variant="gradient" opacity={1} rotation={-45} />
-        </motion.div>
-
-        {/* Blue sail - right side diagonal */}
-        <motion.div
-          className="absolute bottom-0 -right-80 w-[1400px] h-[1400px]"
-          initial={{ opacity: 0, y: 100 }}
-          animate={isInView ? { opacity: 0.35, y: 0 } : {}}
-          transition={{ duration: 1.4, delay: 0.3 }}
-        >
-          <SailShape variant="blue" opacity={1} rotation={38} />
-        </motion.div>
-      </div>
+      {/* Background image with sail shapes */}
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-40"
+        style={{ backgroundImage: `url(${whatYouGetBackground})` }}
+      />
 
       <div className="container mx-auto px-6 py-32 relative z-10">
         {/* Header */}

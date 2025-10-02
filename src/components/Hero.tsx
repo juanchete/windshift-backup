@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
-import { SailShape } from "./SailShape";
 import { ParticleSystem } from "./ParticleSystem";
 import { MagneticButton } from "./MagneticButton";
 import platformDark from "@/assets/platform-dark.png";
 import platformLight from "@/assets/platform-light.png";
+import heroSailBackground from "@/assets/hero-sail-background.png";
 import { useState, useEffect } from "react";
 export const Hero = () => {
   const capabilities = ["Data & Docs", "Analysis & Insights", "Expert & Data Network", "Governance & Reporting"];
@@ -20,28 +20,11 @@ export const Hero = () => {
       {/* Particle System Background */}
       <ParticleSystem count={40} />
 
-      {/* Large Crossing Sail Shapes behind product image - Brand Aligned */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
-        {/* First sail - blue sail vertical, natural orientation */}
-        <motion.div
-          className="absolute top-[10%] right-[15%] w-[800px] h-[800px]"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 0.6, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.5 }}
-        >
-          <SailShape variant="blue" opacity={1} rotation={-15} />
-        </motion.div>
-
-        {/* Second sail - gradient sail slightly angled */}
-        <motion.div
-          className="absolute bottom-[5%] right-[20%] w-[900px] h-[900px]"
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 0.5, scale: 1 }}
-          transition={{ duration: 1.2, delay: 0.7 }}
-        >
-          <SailShape variant="gradient" opacity={1} rotation={-35} />
-        </motion.div>
-      </div>
+      {/* Background image with bright blue sail shapes */}
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-50"
+        style={{ backgroundImage: `url(${heroSailBackground})` }}
+      />
       
       {/* Content - Split Layout */}
       <div className="container mx-auto px-6 z-10 grid lg:grid-cols-2 gap-12 items-center min-h-screen py-20">
@@ -58,7 +41,7 @@ export const Hero = () => {
           
           
           {/* Headline */}
-          <h1 className="text-4xl md:text-6xl text-primary-foreground leading-tight uppercase">
+          <h1 className="text-4xl md:text-6xl text-primary-foreground leading-tight">
             Full-scope diligence platform
             <br />
             for <span className="text-accent">decisive teams.</span>
