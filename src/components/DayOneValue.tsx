@@ -34,7 +34,7 @@ export const DayOneValue = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-4xl md:text-6xl leading-tight">
-              Start with a scoped pilot.
+              Start with a scoped <span className="text-accent">pilot.</span>
             </h2>
             
             <p className="text-xl text-neutral">

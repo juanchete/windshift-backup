@@ -2,46 +2,19 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRight, Bot, User, BookOpen } from "lucide-react";
-import { SailShape } from "./SailShape";
+import solutionBackground from "@/assets/solution-background.png";
 
 export const Solution = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
   
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden bg-accent/10 py-32">
-      {/* Three layered sails creating depth */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {/* Large gradient sail - center diagonal */}
-        <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1700px] h-[1700px]"
-          initial={{ opacity: 0, scale: 0.7 }}
-          animate={isInView ? { opacity: 0.35, scale: 1 } : {}}
-          transition={{ duration: 1.5 }}
-        >
-          <SailShape variant="gradient" opacity={1} rotation={-38} />
-        </motion.div>
-
-        {/* White sail accent - top left */}
-        <motion.div
-          className="absolute -top-40 -left-60 w-[1000px] h-[1000px]"
-          initial={{ opacity: 0, x: -100 }}
-          animate={isInView ? { opacity: 0.25, x: 0 } : {}}
-          transition={{ duration: 1.3, delay: 0.2 }}
-        >
-          <SailShape variant="white" opacity={1} rotation={-25} />
-        </motion.div>
-
-        {/* Blue sail accent - bottom right */}
-        <motion.div
-          className="absolute -bottom-40 -right-60 w-[900px] h-[900px]"
-          initial={{ opacity: 0, x: 100 }}
-          animate={isInView ? { opacity: 0.28, x: 0 } : {}}
-          transition={{ duration: 1.3, delay: 0.4 }}
-        >
-          <SailShape variant="blue" opacity={1} rotation={40} />
-        </motion.div>
-      </div>
+    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden bg-white py-32">
+      {/* Background image with sail shapes */}
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-25"
+        style={{ backgroundImage: `url(${solutionBackground})` }}
+      />
       
       <div className="container mx-auto px-6 py-32">
         <div className="max-w-5xl mx-auto text-center space-y-16">
@@ -52,11 +25,11 @@ export const Solution = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-4xl md:text-6xl text-primary leading-tight uppercase">
-              One unified workspace
+            <h2 className="text-4xl md:text-6xl text-primary leading-tight font-bold">
+              One <span className="text-secondary">unified</span> workspace
             </h2>
-            
-            <p className="text-xl text-primary/80 max-w-3xl mx-auto font-medium">
+
+            <p className="text-xl text-primary max-w-3xl mx-auto font-medium">
               Clear guardrails. Repeatable outcomes. Everything in one place.
             </p>
           </motion.div>
@@ -80,11 +53,11 @@ export const Solution = () => {
                   <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary mx-auto flex items-center justify-center">
                     <Bot className="w-8 h-8 text-white" />
                   </div>
-                  <p className="font-heading text-lg">Agent</p>
+                  <p className="font-heading text-lg text-primary font-bold">Agent</p>
                 </div>
               </motion.div>
               
-              {/* Arrow with animated dot */}
+              {/* Arrow */}
               <motion.div
                 className="relative flex items-center"
                 initial={{ opacity: 0 }}
@@ -92,11 +65,6 @@ export const Solution = () => {
                 transition={{ delay: 0.8 }}
               >
                 <ArrowRight className="w-12 h-12 text-secondary" />
-                <motion.div
-                  className="absolute w-3 h-3 bg-accent rounded-full"
-                  animate={{ x: [0, 48, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                />
               </motion.div>
               
               {/* Human Reviewer */}
@@ -110,11 +78,11 @@ export const Solution = () => {
                   <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary mx-auto flex items-center justify-center">
                     <User className="w-8 h-8 text-white" />
                   </div>
-                  <p className="font-heading text-lg">Human Reviewer</p>
+                  <p className="font-heading text-lg text-primary font-bold">Human Reviewer</p>
                 </div>
               </motion.div>
               
-              {/* Arrow with animated dot */}
+              {/* Arrow */}
               <motion.div
                 className="relative flex items-center"
                 initial={{ opacity: 0 }}
@@ -122,11 +90,6 @@ export const Solution = () => {
                 transition={{ delay: 1.2 }}
               >
                 <ArrowRight className="w-12 h-12 text-secondary" />
-                <motion.div
-                  className="absolute w-3 h-3 bg-accent rounded-full"
-                  animate={{ x: [0, 48, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: "linear", delay: 0.5 }}
-                />
               </motion.div>
               
               {/* Knowledge Base */}

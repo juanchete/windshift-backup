@@ -59,7 +59,7 @@ export const ProofAndCTA = () => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
           >
-            <h3 className="text-3xl text-white font-heading uppercase tracking-wide">
+            <h3 className="text-3xl text-white font-heading tracking-wide">
               Trusted by decisive teams
             </h3>
             

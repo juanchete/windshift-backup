@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Database, FileText, Users, MessageSquare, BarChart3, Folder, Mail } from "lucide-react";
-import problemBackground from "@/assets/problem-background.png";
+import problemOfficeBackground from "@/assets/problem-office-background.jpg";
 
 export const Problem = () => {
   const ref = useRef(null);
@@ -30,105 +29,95 @@ export const Problem = () => {
       detail: "Slower, uneven quality delays key decisions."
     }
   ];
-
-  // Tool icons representing disconnected vendor ecosystem
-  const toolIcons = [Database, FileText, Users, MessageSquare, BarChart3, Folder, Mail];
   
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center bg-gradient-to-br from-white via-neutral/30 to-white overflow-hidden">
-      {/* Background image with sail shapes */}
+    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden">
+      {/* Office background image */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-40"
-        style={{ backgroundImage: `url(${problemBackground})` }}
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: `url(${problemOfficeBackground})` }}
       />
 
-      {/* Animated gradient overlay */}
-      <motion.div
-        className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5"
-        initial={{ opacity: 0 }}
-        animate={isInView ? { opacity: 1 } : {}}
-        transition={{ duration: 1.5 }}
-      />
+      {/* Dark overlay for text readability */}
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-primary/75" />
 
       <div className="container mx-auto px-6 py-32 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          {/* Section intro */}
-          <motion.div
-            className="mb-16 text-center max-w-4xl mx-auto"
-            initial={{ opacity: 0, y: 30 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8 }}
-          >
-            <motion.h2
-              className="text-4xl md:text-6xl lg:text-7xl text-primary leading-tight font-bold mb-6"
-              initial={{ opacity: 0, y: 20 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 }}
+        <div className="max-w-6xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            {/* Left side - Text content */}
+            <motion.div
+              className="space-y-10"
+              initial={{ opacity: 0, x: -50 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8 }}
             >
-              The diligence stack is{" "}
-              <span className="text-accent relative inline-block">
-                broken.
-                <motion.span
-                  className="absolute bottom-0 left-0 w-full h-1 bg-accent/30"
-                  initial={{ width: 0 }}
-                  animate={isInView ? { width: "100%" } : {}}
-                  transition={{ duration: 0.8, delay: 0.8 }}
-                />
-              </span>
-            </motion.h2>
-            <motion.p
-              className="text-xl md:text-2xl text-muted-foreground"
-              initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              Most firms are stuck with fragmented tools, manual processes, and slow decision-making.
-            </motion.p>
-          </motion.div>
-
-          {/* Stats grid with visual storytelling */}
-          <div className="grid md:grid-cols-2 gap-8 mb-16">
-            {problems.map((problem, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
+              <motion.h2
+                className="text-4xl md:text-5xl lg:text-6xl text-white leading-tight font-bold"
+                initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.6 + index * 0.15, duration: 0.6 }}
-                className="group"
+                transition={{ duration: 0.8, delay: 0.2 }}
               >
-                <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 border border-primary/10 shadow-lg hover:shadow-2xl transition-all duration-300 h-full hover:border-secondary/30">
-                  <div className="flex flex-col h-full">
+                The diligence stack is{" "}
+                <span className="relative inline-block text-accent">
+                  broken.
+                  <motion.span
+                    className="absolute bottom-0 left-0 w-full h-1 bg-accent"
+                    initial={{ width: 0 }}
+                    animate={isInView ? { width: "100%" } : {}}
+                    transition={{ duration: 0.8, delay: 0.8 }}
+                  />
+                </span>
+              </motion.h2>
+
+              <motion.p
+                className="text-xl md:text-2xl text-white/90 leading-relaxed"
+                initial={{ opacity: 0 }}
+                animate={isInView ? { opacity: 1 } : {}}
+                transition={{ duration: 0.8, delay: 0.4 }}
+              >
+                Most firms are stuck with fragmented tools, manual processes, and slow decision-making.
+              </motion.p>
+            </motion.div>
+
+            {/* Right side - Stats grid */}
+            <motion.div
+              className="grid grid-cols-2 gap-6"
+              initial={{ opacity: 0, x: 50 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.3 }}
+            >
+              {problems.map((problem, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.6 + index * 0.1, duration: 0.6 }}
+                  className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition-all duration-300"
+                >
+                  <div className="space-y-3">
                     {/* Stat */}
                     <motion.div
-                      className="text-5xl md:text-6xl font-bold text-secondary mb-3"
+                      className="text-3xl md:text-4xl font-bold text-accent"
                       initial={{ scale: 0.8 }}
                       animate={isInView ? { scale: 1 } : {}}
-                      transition={{ delay: 0.8 + index * 0.15, type: "spring", stiffness: 200 }}
+                      transition={{ delay: 0.8 + index * 0.1, type: "spring", stiffness: 200 }}
                     >
                       {problem.stat}
                     </motion.div>
 
                     {/* Description */}
-                    <div className="text-xl md:text-2xl text-primary font-semibold mb-4 leading-tight">
+                    <div className="text-sm md:text-base text-white font-medium leading-tight">
                       {problem.description}
                     </div>
 
                     {/* Detail */}
-                    <div className="text-base md:text-lg text-muted-foreground leading-relaxed mt-auto">
+                    <div className="text-xs md:text-sm text-white/70 leading-relaxed">
                       {problem.detail}
                     </div>
-
-                    {/* Decorative accent line */}
-                    <motion.div
-                      className="mt-6 h-1 bg-gradient-to-r from-primary/50 to-secondary/50 rounded-full"
-                      initial={{ width: 0 }}
-                      animate={isInView ? { width: "100%" } : {}}
-                      transition={{ delay: 1 + index * 0.15, duration: 0.6 }}
-                    />
                   </div>
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </motion.div>
           </div>
         </div>
       </div>
