@@ -9,14 +9,14 @@ export const Solution = () => {
   const isInView = useInView(ref, { once: true, amount: 0.3 });
   
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden bg-white py-32">
+    <section ref={ref} className="relative min-h-screen flex items-center bg-white overflow-hidden">
       {/* Background image with sail shapes */}
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-25"
+        className="absolute inset-0 bg-cover bg-center opacity-40"
         style={{ backgroundImage: `url(${solutionBackground})` }}
       />
-      
-      <div className="container mx-auto px-6 py-32">
+
+      <div className="container mx-auto px-6 py-32 relative z-10">
         <div className="max-w-5xl mx-auto text-center space-y-16">
           {/* Text content */}
           <motion.div

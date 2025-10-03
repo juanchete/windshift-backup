@@ -92,36 +92,36 @@ export const WhatYouGet = () => {
                     animate={isInView ? { opacity: 1, y: 0 } : {}}
                     transition={{ delay: 0.2 + index * 0.1 }}
                   >
-                    <Card className="h-full p-8 space-y-6 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-2">
+                    <Card className="h-full p-8 flex flex-col shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-2">
                       {/* Icon */}
-                      <div className="w-16 h-16 rounded-xl bg-secondary/10 flex items-center justify-center">
+                      <div className="w-16 h-16 rounded-xl bg-secondary/10 flex items-center justify-center mb-6">
                         <Icon className="w-8 h-8 text-secondary" />
                       </div>
-                      
+
                       {/* Title */}
-                      <h3 className="text-2xl font-heading text-primary">
+                      <h3 className="text-2xl font-heading text-primary mb-6">
                         {capability.title}
                       </h3>
-                      
+
                       {/* Description */}
-                      <p className="text-muted-foreground leading-relaxed">
+                      <p className="text-muted-foreground leading-relaxed mb-6 flex-grow">
                         {capability.description}
                       </p>
-                      
+
                       {/* Badge */}
                       <Badge
-                        className={
+                        className={`mb-6 w-fit ${
                           capability.badgeVariant === "success"
                             ? "bg-gradient-to-r from-primary to-secondary text-white"
                             : capability.badgeVariant === "beta"
                             ? "bg-secondary text-white"
                             : "bg-gradient-to-r from-primary to-secondary text-white"
-                        }
+                        }`}
                       >
                         {capability.badge}
                       </Badge>
-                      
-                      {/* Learn more link */}
+
+                      {/* Learn more link - pushed to bottom */}
                       <button className="text-secondary font-body font-bold flex items-center gap-2 hover:gap-3 transition-smooth">
                         Learn more →
                       </button>
