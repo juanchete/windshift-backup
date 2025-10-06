@@ -140,115 +140,180 @@ export default function Customers() {
           </div>
         </section>
 
-        {/* Customers Grid */}
-        <section
-          ref={ref}
-          className="relative py-16 overflow-hidden bg-white"
-        >
+        {/* Horizontal Snap Scroll Customer Segments */}
+        <section ref={ref} className="relative min-h-screen bg-white">
           <div
             className="absolute inset-0 bg-cover bg-center opacity-20"
             style={{ backgroundImage: `url(${problemBackground})` }}
           />
 
-          <div className="container mx-auto px-6 relative z-10">
-            <div className="grid lg:grid-cols-2 gap-8 max-w-7xl mx-auto">
-              {customerSegments.map((segment, index) => {
-                const Icon = segment.icon;
-                return (
-                  <motion.div
-                    key={segment.title}
-                    initial={{ opacity: 0, y: 50 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: index * 0.15, duration: 0.8 }}
-                  >
-                    <Card className="h-full p-8 space-y-6 shadow-elegant hover:shadow-hover transition-smooth">
-                      {/* Header */}
-                      <div className="flex items-start gap-4">
-                        <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                          <Icon className="w-7 h-7 text-primary" />
-                        </div>
-                        <div>
-                          <h2 className="text-2xl font-heading text-primary mb-2">
+          <div className="relative z-10 h-screen">
+            <div className="h-full overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory">
+              <div className="flex h-full">
+                {customerSegments.map((segment, segmentIndex) => {
+                  const Icon = segment.icon;
+
+                  return (
+                    <motion.div
+                      key={segment.title}
+                      className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
+                      initial={{ opacity: 0 }}
+                      animate={isInView ? { opacity: 1 } : {}}
+                      transition={{ delay: segmentIndex * 0.1, duration: 0.6 }}
+                    >
+                      <div className="max-w-4xl w-full mx-auto flex flex-col h-full justify-start sm:justify-center">
+                        {/* Segment Header */}
+                        <div className="flex items-center justify-center gap-4 mb-6 sm:mb-8">
+                          <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <Icon className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-primary" />
+                          </div>
+                          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-primary font-heading text-center">
                             {segment.title}
                           </h2>
-                          <p className="text-muted-foreground text-sm">
-                            {segment.description}
+                        </div>
+
+                        <p className="text-base sm:text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+                          {segment.description}
+                        </p>
+
+                        {/* Content Card */}
+                        <Card className="p-6 sm:p-8 space-y-6 shadow-elegant hover:shadow-hover transition-smooth">
+                          {/* Benefits */}
+                          <div className="space-y-4">
+                            <h3 className="text-lg sm:text-xl font-heading text-primary">
+                              Key Benefits
+                            </h3>
+                            <div className="space-y-3">
+                              {segment.benefits.map((benefit, idx) => (
+                                <motion.div
+                                  key={idx}
+                                  className="flex gap-3"
+                                  initial={{ opacity: 0, x: -20 }}
+                                  animate={isInView ? { opacity: 1, x: 0 } : {}}
+                                  transition={{ delay: 0.2 + idx * 0.1, duration: 0.6 }}
+                                >
+                                  <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                                  <span className="text-sm sm:text-base text-muted-foreground">
+                                    {benefit}
+                                  </span>
+                                </motion.div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Capabilities Matrix */}
+                          <div className="pt-6 border-t border-border">
+                            <p className="text-xs sm:text-sm text-muted-foreground mb-4 font-medium">
+                              KEY CAPABILITIES
+                            </p>
+                            <div className="flex flex-wrap gap-2 sm:gap-3">
+                              {segment.capabilities.map((cap, idx) => {
+                                const CapIcon = cap.icon;
+                                return (
+                                  <motion.div
+                                    key={idx}
+                                    initial={{ opacity: 0, scale: 0.8 }}
+                                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
+                                    transition={{ delay: 0.4 + idx * 0.1, duration: 0.4 }}
+                                  >
+                                    <Badge
+                                      variant="outline"
+                                      className="flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2"
+                                    >
+                                      <CapIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                                      <span className="text-xs sm:text-sm">{cap.label}</span>
+                                      {cap.available && (
+                                        <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-secondary" />
+                                      )}
+                                    </Badge>
+                                  </motion.div>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        </Card>
+
+                        {/* Page Indicators */}
+                        <div className="flex items-center justify-center gap-2 mt-6 sm:mt-8">
+                          {customerSegments.map((_, idx) => (
+                            <div
+                              key={idx}
+                              className={`h-1.5 sm:h-2 rounded-full transition-all ${
+                                idx === segmentIndex
+                                  ? "w-6 sm:w-8 bg-primary"
+                                  : "w-1.5 sm:w-2 bg-primary/30"
+                              }`}
+                            />
+                          ))}
+                        </div>
+
+                        {/* Scroll Hint */}
+                        {segmentIndex === 0 && (
+                          <div className="text-center mt-4 sm:mt-6 text-muted-foreground text-xs sm:text-sm animate-pulse">
+                            <span className="hidden sm:inline">Scroll horizontally →</span>
+                            <span className="sm:hidden">Swipe horizontally →</span>
+                          </div>
+                        )}
+                      </div>
+                    </motion.div>
+                  );
+                })}
+
+                {/* Final CTA Panel */}
+                <motion.div
+                  className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
+                  initial={{ opacity: 0 }}
+                  animate={isInView ? { opacity: 1 } : {}}
+                  transition={{ delay: 0.5, duration: 0.6 }}
+                >
+                  <div className="max-w-3xl w-full mx-auto flex flex-col h-full justify-start sm:justify-center">
+                    <Card className="p-6 sm:p-8 md:p-10 lg:p-12 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20 shadow-elegant">
+                      <div className="flex flex-col items-center text-center gap-4 sm:gap-6">
+                        <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-secondary/10 flex items-center justify-center">
+                          <CheckCircle2 className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-secondary" />
+                        </div>
+                        <div className="space-y-3 sm:space-y-4">
+                          <h3 className="text-2xl sm:text-3xl md:text-4xl font-heading text-primary">
+                            Ready to see WindShift in action?
+                          </h3>
+                          <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
+                            Request a demo tailored to your workflow, or start exploring the platform today
                           </p>
                         </div>
-                      </div>
-
-                      {/* Benefits */}
-                      <div className="space-y-3">
-                        {segment.benefits.map((benefit, idx) => (
-                          <div key={idx} className="flex gap-3">
-                            <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                            <span className="text-sm text-muted-foreground">
-                              {benefit}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Capabilities Matrix */}
-                      <div className="pt-4 border-t border-border">
-                        <p className="text-xs text-muted-foreground mb-3 font-medium">
-                          KEY CAPABILITIES
-                        </p>
-                        <div className="flex flex-wrap gap-2">
-                          {segment.capabilities.map((cap, idx) => {
-                            const CapIcon = cap.icon;
-                            return (
-                              <Badge
-                                key={idx}
-                                variant="outline"
-                                className="flex items-center gap-2 px-3 py-1.5"
-                              >
-                                <CapIcon className="w-3.5 h-3.5" />
-                                <span className="text-xs">{cap.label}</span>
-                                {cap.available && (
-                                  <CheckCircle2 className="w-3 h-3 text-secondary" />
-                                )}
-                              </Badge>
-                            );
-                          })}
+                        <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                          <a
+                            href="/contact"
+                            className="inline-flex items-center justify-center px-8 py-3 bg-secondary text-secondary-foreground rounded-lg hover:bg-secondary/90 transition-smooth font-semibold shadow-elegant hover:shadow-hover"
+                          >
+                            Request a demo
+                          </a>
+                          <a
+                            href="/signin"
+                            className="inline-flex items-center justify-center px-8 py-3 bg-accent text-accent-foreground rounded-lg hover:bg-accent/90 transition-smooth font-semibold shadow-elegant hover:shadow-hover"
+                          >
+                            Start demo
+                          </a>
                         </div>
                       </div>
                     </Card>
-                  </motion.div>
-                );
-              })}
-            </div>
 
-            {/* Bottom CTA */}
-            <motion.div
-              className="mt-16 text-center max-w-2xl mx-auto"
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.8, duration: 0.8 }}
-            >
-              <Card className="p-8 bg-gradient-to-br from-primary/5 to-secondary/5">
-                <h3 className="text-2xl font-heading text-primary mb-4">
-                  Ready to see WindShift in action?
-                </h3>
-                <p className="text-muted-foreground mb-6">
-                  Request a demo tailored to your workflow, or start exploring the platform today
-                </p>
-                <div className="flex flex-wrap justify-center gap-4">
-                  <a
-                    href="/contact"
-                    className="inline-flex items-center justify-center px-8 py-3 bg-secondary text-secondary-foreground rounded-lg hover:bg-secondary/90 transition-smooth font-semibold"
-                  >
-                    Request a demo
-                  </a>
-                  <a
-                    href="/signin"
-                    className="inline-flex items-center justify-center px-8 py-3 bg-accent text-accent-foreground rounded-lg hover:bg-accent/90 transition-smooth font-semibold"
-                  >
-                    Start demo
-                  </a>
-                </div>
-              </Card>
-            </motion.div>
+                    {/* Page Indicator for CTA */}
+                    <div className="flex items-center justify-center gap-2 mt-6 sm:mt-8">
+                      {[...customerSegments, { final: true }].map((_, idx) => (
+                        <div
+                          key={idx}
+                          className={`h-1.5 sm:h-2 rounded-full transition-all ${
+                            idx === customerSegments.length
+                              ? "w-6 sm:w-8 bg-primary"
+                              : "w-1.5 sm:w-2 bg-primary/30"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
+            </div>
           </div>
         </section>
       </main>
