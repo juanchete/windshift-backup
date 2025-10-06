@@ -31,7 +31,7 @@ export const Problem = () => {
   ];
   
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center overflow-hidden">
+    <section ref={ref} className="relative min-h-[60vh] flex items-center overflow-hidden">
       {/* Office background image */}
       <div
         className="absolute inset-0 bg-cover bg-center"
@@ -41,7 +41,7 @@ export const Problem = () => {
       {/* Dark overlay for text readability */}
       <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/85 to-primary/75" />
 
-      <div className="container mx-auto px-6 py-32 relative z-10">
+      <div className="container mx-auto px-6 py-16 relative z-10">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             {/* Left side - Text content */}

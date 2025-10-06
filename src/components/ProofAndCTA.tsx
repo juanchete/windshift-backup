@@ -40,7 +40,7 @@ export const ProofAndCTA = () => {
   }, []);
   
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center bg-primary overflow-hidden">
+    <section ref={ref} className="relative min-h-[60vh] flex items-center bg-primary overflow-hidden">
       {/* Particle System Background */}
       <ParticleSystem count={35} />
 
@@ -50,8 +50,8 @@ export const ProofAndCTA = () => {
         style={{ backgroundImage: `url(${proofCtaBackground})` }}
       />
       
-      <div className="container mx-auto px-6 py-32 relative z-10">
-        <div className="max-w-5xl mx-auto space-y-20">
+      <div className="container mx-auto px-6 py-16 relative z-10">
+        <div className="max-w-5xl mx-auto space-y-12">
           {/* Social proof */}
           <motion.div
             className="text-center space-y-8"
@@ -78,7 +78,7 @@ export const ProofAndCTA = () => {
           
           {/* Testimonial carousel */}
           <motion.div
-            className="relative min-h-[300px] flex items-center justify-center"
+            className="relative min-h-[200px] flex items-center justify-center"
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.3 }}
@@ -94,11 +94,11 @@ export const ProofAndCTA = () => {
                 }}
                 transition={{ duration: 0.4 }}
               >
-                <blockquote className="space-y-6">
-                  <p className="text-2xl md:text-4xl text-white leading-relaxed">
+                <blockquote className="space-y-4">
+                  <p className="text-xl md:text-2xl text-white leading-relaxed">
                     "{testimonial.quote}"
                   </p>
-                  <footer className="text-lg text-white">
+                  <footer className="text-base text-white">
                     <span className="block font-heading">— {testimonial.author}</span>
                     <span className="block">{testimonial.title}, {testimonial.company}</span>
                   </footer>
@@ -122,25 +122,25 @@ export const ProofAndCTA = () => {
           
           {/* Final CTA */}
           <motion.div
-            className="text-center space-y-8 pt-12"
+            className="text-center space-y-6 pt-8"
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            <h2 className="text-3xl md:text-5xl text-white leading-tight">
+            <h2 className="text-2xl md:text-4xl text-white leading-tight">
               Ready to transform your diligence workflow?
             </h2>
-            
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
                 size="lg"
-                className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-lg px-10 py-7 font-semibold"
+                className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6 font-semibold"
               >
                 Start Demo
               </Button>
               <Button
                 size="lg"
-                className="bg-secondary text-white hover:bg-secondary/90 transition-smooth text-lg px-10 py-7 font-semibold"
+                className="bg-secondary text-white hover:bg-secondary/90 transition-smooth text-base px-8 py-6 font-semibold"
               >
                 Request Demo
               </Button>
