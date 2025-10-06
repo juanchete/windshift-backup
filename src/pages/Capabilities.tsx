@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ScrollArrows } from "@/components/ScrollArrows";
 import {
   FileText,
   Database,
@@ -157,7 +158,38 @@ const capabilityGroups = [
 
 export default function Capabilities() {
   const ref = useRef(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const [currentPanel, setCurrentPanel] = useState(0);
+
+  // Track scroll position to update current panel
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const handleScroll = () => {
+      const scrollLeft = container.scrollLeft;
+      const panelWidth = container.clientWidth;
+      const newPanel = Math.round(scrollLeft / panelWidth);
+      setCurrentPanel(newPanel);
+    };
+
+    container.addEventListener("scroll", handleScroll);
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleNavigate = (direction: "prev" | "next") => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const panelWidth = container.clientWidth;
+    const targetPanel = direction === "next" ? currentPanel + 1 : currentPanel - 1;
+
+    container.scrollTo({
+      left: targetPanel * panelWidth,
+      behavior: "smooth"
+    });
+  };
 
   return (
     <>
@@ -201,9 +233,15 @@ export default function Capabilities() {
             style={{ backgroundImage: `url(${whatYouGetBackground})` }}
           />
 
+          {/* Scroll Arrows */}
+          <ScrollArrows currentIndex={currentPanel} totalCount={capabilityGroups.length + 1} variant="light" onNavigate={handleNavigate} />
+
           <div className="relative z-10 h-screen">
             {/* Horizontal Snap Scroll Container */}
-            <div className="h-full overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory">
+            <div
+              ref={scrollContainerRef}
+              className="h-full overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory"
+            >
               <div className="flex h-full">
                 {capabilityGroups.map((group, groupIndex) => {
                   const GroupIcon = group.groupIcon;

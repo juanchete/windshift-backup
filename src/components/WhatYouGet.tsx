@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ShoppingCart, Users, Database, FileText, ChevronLeft, ChevronRight } from "lucide-react";
+import { ShoppingCart, Users, Database, FileText } from "lucide-react";
 import whatYouGetBackground from "@/assets/what-you-get-background.png";
+import { ScrollArrows } from "@/components/ScrollArrows";
 
 const capabilities = [
   {
@@ -40,31 +40,53 @@ const capabilities = [
 
 export const WhatYouGet = () => {
   const ref = useRef(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
-  const [currentIndex, setCurrentIndex] = useState(0);
-  
-  const next = () => {
-    setCurrentIndex((prev) => (prev + 1) % capabilities.length);
+  const [currentPanel, setCurrentPanel] = useState(0);
+
+  // Track scroll position to update current panel
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const handleScroll = () => {
+      const scrollLeft = container.scrollLeft;
+      const panelWidth = container.clientWidth;
+      const newPanel = Math.round(scrollLeft / panelWidth);
+      setCurrentPanel(newPanel);
+    };
+
+    container.addEventListener("scroll", handleScroll);
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleNavigate = (direction: "prev" | "next") => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const panelWidth = container.clientWidth;
+    const targetPanel = direction === "next" ? currentPanel + 1 : currentPanel - 1;
+
+    container.scrollTo({
+      left: targetPanel * panelWidth,
+      behavior: "smooth"
+    });
   };
-  
-  const prev = () => {
-    setCurrentIndex((prev) => (prev - 1 + capabilities.length) % capabilities.length);
-  };
-  
+
   return (
-    <section ref={ref} className="relative min-h-screen flex items-center bg-white overflow-hidden">
+    <section className="relative min-h-screen bg-white overflow-hidden">
       {/* Background image with sail shapes */}
       <div
         className="absolute inset-0 bg-cover bg-center opacity-40"
         style={{ backgroundImage: `url(${whatYouGetBackground})` }}
       />
 
-      <div className="container mx-auto px-6 py-32 relative z-10">
-        {/* Header */}
+      {/* Header */}
+      <div className="container mx-auto px-6 pt-16 pb-8 relative z-10">
         <motion.div
-          className="text-center max-w-3xl mx-auto mb-16 space-y-4"
+          className="text-center max-w-3xl mx-auto space-y-4"
           initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
           <h2 className="text-4xl md:text-6xl text-primary">What you get</h2>
@@ -72,98 +94,94 @@ export const WhatYouGet = () => {
             Four core capabilities, all in one workspace
           </p>
         </motion.div>
-        
-        {/* Carousel */}
-        <div className="relative max-w-6xl mx-auto">
-          {/* Cards container */}
-          <div className="overflow-hidden">
-            <motion.div
-              className="flex gap-6"
-              animate={{ x: `calc(-${currentIndex * 100}% - ${currentIndex * 1.5}rem)` }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            >
-              {capabilities.map((capability, index) => {
-                const Icon = capability.icon;
-                return (
-                  <motion.div
-                    key={capability.title}
-                    className="min-w-full md:min-w-[calc(50%-0.75rem)] lg:min-w-[calc(33.333%-1rem)]"
-                    initial={{ opacity: 0, y: 50 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ delay: 0.2 + index * 0.1 }}
-                  >
-                    <Card className="h-full p-8 flex flex-col shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-2">
-                      {/* Icon */}
-                      <div className="w-16 h-16 rounded-xl bg-secondary/10 flex items-center justify-center mb-6">
-                        <Icon className="w-8 h-8 text-secondary" />
-                      </div>
+      </div>
 
-                      {/* Title */}
-                      <h3 className="text-2xl font-heading text-primary mb-6">
+      {/* Horizontal Snap Scroll Container */}
+      <div ref={ref} className="relative h-[calc(100vh-12rem)]">
+        <ScrollArrows currentIndex={currentPanel} totalCount={capabilities.length} variant="light" onNavigate={handleNavigate} />
+
+        <div
+          ref={scrollContainerRef}
+          className="h-full overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory"
+        >
+          <div className="flex h-full">
+            {capabilities.map((capability, capabilityIndex) => {
+              const Icon = capability.icon;
+
+              return (
+                <motion.div
+                  key={capability.title}
+                  className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
+                  initial={{ opacity: 0 }}
+                  animate={isInView ? { opacity: 1 } : {}}
+                  transition={{ delay: capabilityIndex * 0.1, duration: 0.6 }}
+                >
+                  <div className="max-w-4xl w-full mx-auto flex flex-col h-full justify-start sm:justify-center">
+                    {/* Icon and Title Header */}
+                    <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
+                      <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl bg-secondary/10 flex items-center justify-center mb-6">
+                        <Icon className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-secondary" />
+                      </div>
+                      <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading text-primary mb-4">
                         {capability.title}
                       </h3>
+                    </div>
 
+                    {/* Content Card */}
+                    <Card className="p-6 sm:p-8 md:p-10 space-y-6 shadow-elegant hover:shadow-hover transition-smooth">
                       {/* Description */}
-                      <p className="text-muted-foreground leading-relaxed mb-6 flex-grow">
+                      <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed text-center">
                         {capability.description}
                       </p>
 
                       {/* Badge */}
-                      <Badge
-                        className={`mb-6 w-fit ${
-                          capability.badgeVariant === "success"
-                            ? "bg-gradient-to-r from-primary to-secondary text-white"
-                            : capability.badgeVariant === "beta"
-                            ? "bg-secondary text-white"
-                            : "bg-gradient-to-r from-primary to-secondary text-white"
-                        }`}
-                      >
-                        {capability.badge}
-                      </Badge>
+                      <div className="flex justify-center">
+                        <Badge
+                          className={`${
+                            capability.badgeVariant === "success"
+                              ? "bg-gradient-to-r from-primary to-secondary text-white"
+                              : capability.badgeVariant === "beta"
+                              ? "bg-secondary text-white"
+                              : "bg-gradient-to-r from-primary to-secondary text-white"
+                          } px-4 py-2 text-sm sm:text-base`}
+                        >
+                          {capability.badge}
+                        </Badge>
+                      </div>
 
-                      {/* Learn more link - pushed to bottom */}
-                      <button className="text-secondary font-body font-bold flex items-center gap-2 hover:gap-3 transition-smooth">
-                        Learn more →
-                      </button>
+                      {/* Learn more link */}
+                      <div className="flex justify-center pt-4">
+                        <button className="text-secondary font-body font-bold text-base sm:text-lg flex items-center gap-2 hover:gap-3 transition-smooth">
+                          Learn more →
+                        </button>
+                      </div>
                     </Card>
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-          </div>
-          
-          {/* Navigation buttons */}
-          <div className="flex justify-center gap-4 mt-8">
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={prev}
-              className="rounded-full"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </Button>
-            
-            {/* Dot indicators */}
-            <div className="flex items-center gap-2">
-              {capabilities.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentIndex(index)}
-                  className={`w-2 h-2 rounded-full transition-smooth ${
-                    index === currentIndex ? "bg-primary w-8" : "bg-border"
-                  }`}
-                />
-              ))}
-            </div>
-            
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={next}
-              className="rounded-full"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </Button>
+
+                    {/* Page Indicators */}
+                    <div className="flex items-center justify-center gap-2 mt-6 sm:mt-8">
+                      {capabilities.map((_, idx) => (
+                        <div
+                          key={idx}
+                          className={`h-1.5 sm:h-2 rounded-full transition-all ${
+                            idx === capabilityIndex
+                              ? "w-6 sm:w-8 bg-primary"
+                              : "w-1.5 sm:w-2 bg-primary/30"
+                          }`}
+                        />
+                      ))}
+                    </div>
+
+                    {/* Scroll Hint */}
+                    {capabilityIndex === 0 && (
+                      <div className="text-center mt-4 sm:mt-6 text-muted-foreground text-xs sm:text-sm animate-pulse">
+                        <span className="hidden sm:inline">Scroll horizontally →</span>
+                        <span className="sm:hidden">Swipe horizontally →</span>
+                      </div>
+                    )}
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>

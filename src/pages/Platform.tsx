@@ -1,10 +1,11 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { ScrollArrows } from "@/components/ScrollArrows";
 import {
   ArrowRight,
   Users,
@@ -72,7 +73,37 @@ const platformSections = [
 
 export default function Platform() {
   const ref = useRef(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const [currentPanel, setCurrentPanel] = useState(0);
+
+  useEffect(() => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const handleScroll = () => {
+      const scrollLeft = container.scrollLeft;
+      const panelWidth = container.clientWidth;
+      const newPanel = Math.round(scrollLeft / panelWidth);
+      setCurrentPanel(newPanel);
+    };
+
+    container.addEventListener("scroll", handleScroll);
+    return () => container.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleNavigate = (direction: "prev" | "next") => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+
+    const panelWidth = container.clientWidth;
+    const targetPanel = direction === "next" ? currentPanel + 1 : currentPanel - 1;
+
+    container.scrollTo({
+      left: targetPanel * panelWidth,
+      behavior: "smooth"
+    });
+  };
 
   return (
     <>
@@ -113,8 +144,13 @@ export default function Platform() {
             style={{ backgroundImage: `url(${solutionBackground})` }}
           />
 
+          <ScrollArrows currentIndex={currentPanel} totalCount={platformSections.length} variant="light" onNavigate={handleNavigate} />
+
           <div className="relative z-10 h-screen">
-            <div className="h-full overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory">
+            <div
+              ref={scrollContainerRef}
+              className="h-full overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory"
+            >
               <div className="flex h-full">
                 {platformSections.map((section, sectionIndex) => {
                   const SectionIcon = section.icon;
