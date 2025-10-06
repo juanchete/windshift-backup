@@ -7,7 +7,7 @@ import platformLight from "@/assets/platform-light.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
 import { useState, useEffect } from "react";
 export const Hero = () => {
-  const capabilities = ["Data & Docs", "Analysis & Insights", "Expert & Data Network", "Governance & Reporting"];
+  const capabilities = ["WindShift Exchange", "WindShift Workspace", "Project Knowledge Base", "Document Intelligence"];
   const [currentImage, setCurrentImage] = useState(0);
   const platformImages = [platformDark, platformLight];
   useEffect(() => {

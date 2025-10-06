@@ -4,35 +4,35 @@ import { useRef, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { FileText, TrendingUp, Users, Shield, ChevronLeft, ChevronRight } from "lucide-react";
+import { ShoppingCart, Users, Database, FileText, ChevronLeft, ChevronRight } from "lucide-react";
 import whatYouGetBackground from "@/assets/what-you-get-background.png";
 
 const capabilities = [
   {
-    icon: FileText,
-    title: "Data & Docs",
-    description: "Parse, normalize, retrieve with citations. Investment-grade document intelligence.",
+    icon: ShoppingCart,
+    title: "WindShift Exchange",
+    description: "Access external vendors and WindShift data sources. Seamlessly integrate third-party data and services into your workflow.",
     badge: "Available now",
     badgeVariant: "success" as const
   },
   {
-    icon: TrendingUp,
-    title: "Analysis & Insights",
-    description: "Profiles, maps, scenarios, exports. Scalable competitive intelligence.",
-    badge: "Available now / Private beta",
-    badgeVariant: "mixed" as const
-  },
-  {
     icon: Users,
-    title: "Expert & Data Network",
-    description: "Source, schedule, pay, extract insight. End-to-end expert workflows.",
-    badge: "Private beta",
-    badgeVariant: "beta" as const
+    title: "WindShift Workspace",
+    description: "Orchestrate workflows with agent teams and domain-specific tools. Collaborative intelligence at scale.",
+    badge: "Available now",
+    badgeVariant: "success" as const
   },
   {
-    icon: Shield,
-    title: "Governance & Reporting",
-    description: "Guardrails, approvals, IC-ready artifacts. Built-in quality control.",
+    icon: Database,
+    title: "Project Knowledge Base",
+    description: "Centralized repository for documents and insights. Your institutional memory, always accessible.",
+    badge: "Available now",
+    badgeVariant: "success" as const
+  },
+  {
+    icon: FileText,
+    title: "Document Intelligence",
+    description: "AI-powered document processing, collections management, and agentic retrieval. Extract insights automatically.",
     badge: "Available now",
     badgeVariant: "success" as const
   }
