@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/select";
 import { Mail, MessageSquare, Calendar } from "lucide-react";
 import solutionBackground from "@/assets/solution-background.png";
+import heroSailBackground from "@/assets/hero-sail-background.png";
+import { ParticleSystem } from "@/components/ParticleSystem";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -44,6 +46,15 @@ export default function Contact() {
       <main className="overflow-x-hidden">
         {/* Hero Section */}
         <section className="relative min-h-[50vh] flex items-center bg-primary overflow-hidden">
+          {/* Particle System Background */}
+          <ParticleSystem count={40} />
+
+          {/* Background image with bright blue sail shapes */}
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-50"
+            style={{ backgroundImage: `url(${heroSailBackground})` }}
+          />
+
           <div className="container mx-auto px-6 py-24 relative z-10">
             <motion.div
               className="text-center max-w-4xl mx-auto space-y-6"
@@ -51,10 +62,10 @@ export default function Contact() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h1 className="text-4xl md:text-6xl text-white font-heading">
+              <h1 className="text-4xl md:text-6xl text-primary-foreground font-heading">
                 Get in Touch
               </h1>
-              <p className="text-xl text-white/80 max-w-2xl mx-auto">
+              <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
                 Request a demo, book a pilot scoping, or just say hello. We're here to help.
               </p>
             </motion.div>
@@ -62,7 +73,7 @@ export default function Contact() {
         </section>
 
         {/* Contact Form Section */}
-        <section className="relative py-32 overflow-hidden bg-white">
+        <section className="relative py-16 overflow-hidden bg-white">
           <div
             className="absolute inset-0 bg-cover bg-center opacity-20"
             style={{ backgroundImage: `url(${solutionBackground})` }}

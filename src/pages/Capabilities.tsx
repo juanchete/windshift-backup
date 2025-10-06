@@ -19,6 +19,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import whatYouGetBackground from "@/assets/what-you-get-background.png";
+import heroSailBackground from "@/assets/hero-sail-background.png";
+import { ParticleSystem } from "@/components/ParticleSystem";
 
 interface ICapability {
   icon: any;
@@ -163,6 +165,15 @@ export default function Capabilities() {
       <main className="overflow-x-hidden">
         {/* Hero Section */}
         <section className="relative min-h-[50vh] flex items-center bg-primary overflow-hidden">
+          {/* Particle System Background */}
+          <ParticleSystem count={40} />
+
+          {/* Background image with bright blue sail shapes */}
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-50"
+            style={{ backgroundImage: `url(${heroSailBackground})` }}
+          />
+
           <div className="container mx-auto px-6 py-24 relative z-10">
             <motion.div
               className="text-center max-w-4xl mx-auto space-y-6"
@@ -170,10 +181,10 @@ export default function Capabilities() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h1 className="text-4xl md:text-6xl text-white font-heading">
+              <h1 className="text-4xl md:text-6xl text-primary-foreground font-heading">
                 Capabilities & Tools
               </h1>
-              <p className="text-xl text-white/80 max-w-2xl mx-auto">
+              <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
                 Four core capability groups with availability badges. Built for decisive teams who need speed and rigor.
               </p>
             </motion.div>
@@ -183,7 +194,7 @@ export default function Capabilities() {
         {/* Capabilities Grid */}
         <section
           ref={ref}
-          className="relative min-h-screen py-32 overflow-hidden bg-white"
+          className="relative min-h-[80vh] py-16 overflow-hidden bg-white"
         >
           <div
             className="absolute inset-0 bg-cover bg-center opacity-30"
@@ -191,7 +202,7 @@ export default function Capabilities() {
           />
 
           <div className="container mx-auto px-6 relative z-10">
-            <div className="space-y-24">
+            <div className="space-y-12">
               {capabilityGroups.map((group, groupIndex) => {
                 const GroupIcon = group.groupIcon;
                 return (
@@ -202,7 +213,7 @@ export default function Capabilities() {
                     transition={{ delay: groupIndex * 0.2, duration: 0.8 }}
                   >
                     {/* Group Header */}
-                    <div className="flex items-center gap-4 mb-8">
+                    <div className="flex items-center gap-4 mb-6">
                       <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center">
                         <GroupIcon className="w-8 h-8 text-primary" />
                       </div>
@@ -261,7 +272,7 @@ export default function Capabilities() {
 
             {/* Callout Section */}
             <motion.div
-              className="mt-24 max-w-3xl mx-auto"
+              className="mt-12 max-w-3xl mx-auto"
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 1, duration: 0.8 }}

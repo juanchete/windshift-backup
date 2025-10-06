@@ -14,6 +14,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import solutionBackground from "@/assets/solution-background.png";
+import heroSailBackground from "@/assets/hero-sail-background.png";
+import { ParticleSystem } from "@/components/ParticleSystem";
 
 export default function About() {
   const ref = useRef(null);
@@ -24,7 +26,16 @@ export default function About() {
       <Navigation />
       <main className="overflow-x-hidden">
         {/* Hero Section */}
-        <section className="relative min-h-[60vh] flex items-center bg-primary overflow-hidden">
+        <section className="relative min-h-[50vh] flex items-center bg-primary overflow-hidden">
+          {/* Particle System Background */}
+          <ParticleSystem count={40} />
+
+          {/* Background image with bright blue sail shapes */}
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-50"
+            style={{ backgroundImage: `url(${heroSailBackground})` }}
+          />
+
           <div className="container mx-auto px-6 py-24 relative z-10">
             <motion.div
               className="text-center max-w-4xl mx-auto space-y-6"
@@ -32,10 +43,10 @@ export default function About() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h1 className="text-4xl md:text-6xl text-white font-heading">
+              <h1 className="text-4xl md:text-6xl text-primary-foreground font-heading">
                 Operators turned builders
               </h1>
-              <p className="text-2xl text-white/80 max-w-2xl mx-auto">
+              <p className="text-2xl text-primary-foreground/80 max-w-2xl mx-auto">
                 We shipped diligence at scale. Now we're building the platform we wanted.
               </p>
             </motion.div>
@@ -45,7 +56,7 @@ export default function About() {
         {/* Founder Section */}
         <section
           ref={ref}
-          className="relative py-32 overflow-hidden bg-white"
+          className="relative py-16 overflow-hidden bg-white"
         >
           <div
             className="absolute inset-0 bg-cover bg-center opacity-20"
@@ -126,7 +137,7 @@ export default function About() {
         </section>
 
         {/* Technology Team */}
-        <section className="py-32 bg-background">
+        <section className="py-16 bg-background">
           <div className="container mx-auto px-6">
             <motion.div
               className="text-center max-w-3xl mx-auto mb-16"
@@ -196,7 +207,7 @@ export default function About() {
         </section>
 
         {/* Collaboration Proof Timeline */}
-        <section className="py-32 bg-white">
+        <section className="py-16 bg-white">
           <div className="container mx-auto px-6">
             <motion.div
               className="max-w-4xl mx-auto"
@@ -270,7 +281,7 @@ export default function About() {
         </section>
 
         {/* Advisors (Optional) */}
-        <section className="py-32 bg-background">
+        <section className="py-16 bg-background">
           <div className="container mx-auto px-6">
             <motion.div
               className="max-w-4xl mx-auto text-center"

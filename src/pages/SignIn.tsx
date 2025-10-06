@@ -21,7 +21,7 @@ export default function SignIn() {
   };
 
   return (
-    <div className="min-h-screen grid lg:grid-cols-2">
+    <div className="min-h-[80vh] grid lg:grid-cols-2">
       {/* Left side - Brand visual */}
       <motion.div
         className="hidden lg:flex relative bg-primary items-center justify-center overflow-hidden"

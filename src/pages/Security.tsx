@@ -9,7 +9,7 @@ export default function Security() {
     <>
       <Navigation />
       <main className="overflow-x-hidden">
-        <section className="relative min-h-screen py-32 bg-background">
+        <section className="relative min-h-[80vh] py-16 bg-background">
           <div className="container mx-auto px-6 max-w-4xl">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
