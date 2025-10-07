@@ -33,124 +33,158 @@ interface ICapability {
 
 const capabilityGroups = [
   {
-    groupTitle: "Data & Docs",
-    groupIcon: FileText,
+    groupTitle: "WindShift Workspace",
+    groupIcon: Users,
     capabilities: [
       {
-        icon: FileSearch,
-        title: "Adaptive Parsing",
-        description: "PDFs, Office files, and images with table/figure extraction and normalization",
+        icon: Users,
+        title: "Human Team Collaboration",
+        description: "Review, approve, and guide agent outputs with strategic oversight",
         badge: "Available now",
         badgeVariant: "success" as const,
       },
       {
-        icon: Search,
-        title: "Hybrid Retrieval",
-        description: "Vector + structured search with citations for grounded answers",
+        icon: FileSearch,
+        title: "AI Agent Workflows",
+        description: "Automated research, analysis, and insight generation at scale",
         badge: "Available now",
         badgeVariant: "success" as const,
       },
       {
         icon: Database,
-        title: "Collections & Sharing",
-        description: "Organized document collections with progress tracking and team sharing",
+        title: "Hybrid Intelligence Platform",
+        description: "Seamless integration of human expertise and AI capabilities",
         badge: "Available now",
         badgeVariant: "success" as const,
       },
     ],
   },
   {
-    groupTitle: "Analysis & Insights",
-    groupIcon: BarChart3,
-    capabilities: [
-      {
-        icon: Users,
-        title: "Competitive Profiles",
-        description: "Scalable profiling with automated ingestion and dynamic research planning",
-        badge: "Available now",
-        badgeVariant: "success" as const,
-      },
-      {
-        icon: TrendingUp,
-        title: "Market Maps",
-        description: "Landscape mapping and scenario scaffolds with visual outputs",
-        badge: "Private beta",
-        badgeVariant: "beta" as const,
-      },
-      {
-        icon: BarChart3,
-        title: "Visualizations",
-        description: "Dynamic charts, tables, and data-driven insights from multiple sources",
-        badge: "Private beta",
-        badgeVariant: "beta" as const,
-      },
-      {
-        icon: FileText,
-        title: "PPT/XLS Exports",
-        description: "Board-ready outputs and memo scaffolds for IC presentations",
-        badge: "On the horizon",
-        badgeVariant: "horizon" as const,
-      },
-    ],
-  },
-  {
-    groupTitle: "Expert & Data Network",
+    groupTitle: "Level 1 - Orchestration Layer",
     groupIcon: Globe,
     capabilities: [
       {
+        icon: CheckCircle2,
+        title: "Activity Tracking",
+        description: "Auto-tracks human and agent activity in real-time",
+        badge: "Available now",
+        badgeVariant: "success" as const,
+      },
+      {
+        icon: BarChart3,
+        title: "Agent Coordination",
+        description: "Coordinates agent runs, bookmarks, and applies QA checks",
+        badge: "Available now",
+        badgeVariant: "success" as const,
+      },
+      {
+        icon: Database,
+        title: "Knowledge Base Integration",
+        description: "Reports all findings to centralized Project Knowledge Base",
+        badge: "Available now",
+        badgeVariant: "success" as const,
+      },
+    ],
+  },
+  {
+    groupTitle: "Level 2 - Agent Teams",
+    groupIcon: TrendingUp,
+    capabilities: [
+      {
         icon: Users,
-        title: "Expert Sourcing",
-        description: "Multi-vendor sourcing, screening, scheduling, and payment workflows",
-        badge: "Private beta",
+        title: "Profiling Experts",
+        description: "Automated profiling with dynamic research planning",
+        badge: "Same-day",
+        badgeVariant: "success" as const,
+      },
+      {
+        icon: BarChart3,
+        title: "Market Mapping",
+        description: "Landscape analysis and competitive positioning specialists",
+        badge: "Competitive Profile",
         badgeVariant: "beta" as const,
       },
       {
+        icon: TrendingUp,
+        title: "Forecasting Agents",
+        description: "Scenario planning and predictive analytics experts",
+        badge: "1-day or less",
+        badgeVariant: "success" as const,
+      },
+      {
+        icon: Users,
+        title: "Voice-of-Customer",
+        description: "Customer insight extraction with real data and human oversight",
+        badge: "All real data",
+        badgeVariant: "beta" as const,
+      },
+    ],
+  },
+  {
+    groupTitle: "Level 3 - Domain-Specific Tools",
+    groupIcon: FileText,
+    capabilities: [
+      {
+        icon: Search,
+        title: "Deep Research",
+        description: "Professional-grade research tools with strict citation output",
+        badge: "All Features Live",
+        badgeVariant: "success" as const,
+      },
+      {
         icon: FileText,
-        title: "Transcript Extraction",
-        description: "Automated transcript processing with structured insight extraction",
-        badge: "Private beta",
+        title: "Contract Analysis",
+        description: "Structured extraction from legal documents and agreements",
+        badge: "20-40%",
         badgeVariant: "beta" as const,
       },
       {
         icon: Globe,
-        title: "Vendor Connectors",
-        description: "Direct integrations with data and expert network providers",
-        badge: "Private beta",
+        title: "Web-Scraping",
+        description: "Automated data collection from online sources",
+        badge: "50-70%",
+        badgeVariant: "success" as const,
+      },
+      {
+        icon: BarChart3,
+        title: "Excel/PPT Generation",
+        description: "Board-ready outputs and memo scaffolds",
+        badge: "Same-day",
         badgeVariant: "beta" as const,
+      },
+      {
+        icon: Database,
+        title: "Agentic Retrieval",
+        description: "Intelligent document search with citations",
+        badge: "Available now",
+        badgeVariant: "success" as const,
       },
     ],
   },
   {
-    groupTitle: "Governance & Reporting",
+    groupTitle: "Collections Management",
     groupIcon: Shield,
     capabilities: [
       {
+        icon: Database,
+        title: "Project Collections",
+        description: "Curate personalized collections representing projects and elapsed work",
+        badge: "Available now",
+        badgeVariant: "success" as const,
+      },
+      {
         icon: CheckCircle2,
-        title: "QA Gates & Approvals",
-        description: "Quality checkpoints and role-based approval workflows for every output",
+        title: "Progress Tracking",
+        description: "Organize progress and facilitate follow-up questions",
         badge: "Available now",
         badgeVariant: "success" as const,
       },
       {
         icon: Lock,
-        title: "Access Control",
-        description: "Role-based access, versioning, and redaction capabilities",
+        title: "Institutional Memory",
+        description: "Ensure knowledge compounds over time across teams and deals",
         badge: "Available now",
         badgeVariant: "success" as const,
-      },
-      {
-        icon: FileText,
-        title: "Audit Logs",
-        description: "Complete audit trail of all actions, decisions, and approvals",
-        badge: "Available now",
-        badgeVariant: "success" as const,
-      },
-      {
-        icon: Shield,
-        title: "Data Residency",
-        description: "Compliance options for data storage and processing location",
-        badge: "On the horizon",
-        badgeVariant: "horizon" as const,
       },
     ],
   },
@@ -214,10 +248,10 @@ export default function Capabilities() {
               transition={{ duration: 0.8 }}
             >
               <h1 className="text-4xl md:text-6xl text-primary-foreground font-heading">
-                Capabilities & Tools
+                What You Get
               </h1>
               <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
-                Four core capability groups with availability badges. Built for decisive teams who need speed and rigor.
+                The complete platform for human-AI hybrid intelligence in diligence workflows
               </p>
             </motion.div>
           </div>

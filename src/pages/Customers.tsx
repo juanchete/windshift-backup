@@ -33,10 +33,10 @@ const customerSegments = [
       "On-demand answers from the Knowledge Base",
     ],
     capabilities: [
-      { icon: FileText, label: "Data & Docs", available: true },
-      { icon: BarChart3, label: "Analysis", available: true },
-      { icon: Database, label: "Knowledge Base", available: true },
-      { icon: Shield, label: "Governance", available: true },
+      { icon: Users, label: "Workspace", available: true },
+      { icon: BarChart3, label: "Agent Teams", available: true },
+      { icon: Database, label: "Domain Tools", available: true },
+      { icon: Shield, label: "Collections", available: true },
     ],
   },
   {
@@ -49,10 +49,10 @@ const customerSegments = [
       "IC-ready outputs with citations",
     ],
     capabilities: [
-      { icon: FileText, label: "Data & Docs", available: true },
-      { icon: BarChart3, label: "Analysis", available: true },
-      { icon: Users, label: "Expert Network", available: true },
-      { icon: Shield, label: "Governance", available: true },
+      { icon: Users, label: "Workspace", available: true },
+      { icon: BarChart3, label: "Agent Teams", available: true },
+      { icon: FileText, label: "Domain Tools", available: true },
+      { icon: Shield, label: "Collections", available: true },
     ],
   },
   {
@@ -65,10 +65,10 @@ const customerSegments = [
       "Fact-checked summaries; transcript extraction",
     ],
     capabilities: [
-      { icon: BarChart3, label: "Market Maps", available: true },
-      { icon: Users, label: "Expert Network", available: true },
-      { icon: Database, label: "Knowledge Base", available: true },
-      { icon: FileText, label: "Documents", available: true },
+      { icon: BarChart3, label: "Agent Teams", available: true },
+      { icon: Users, label: "Workspace", available: true },
+      { icon: Database, label: "Collections", available: true },
+      { icon: FileText, label: "Domain Tools", available: true },
     ],
   },
   {
@@ -81,10 +81,10 @@ const customerSegments = [
       "Portable analysis blocks across processes",
     ],
     capabilities: [
-      { icon: FileText, label: "Data & Docs", available: true },
-      { icon: BarChart3, label: "Visualizations", available: true },
-      { icon: Database, label: "Knowledge Base", available: true },
-      { icon: Shield, label: "Governance", available: true },
+      { icon: FileText, label: "Domain Tools", available: true },
+      { icon: BarChart3, label: "Agent Teams", available: true },
+      { icon: Database, label: "Collections", available: true },
+      { icon: Shield, label: "Orchestration", available: true },
     ],
   },
   {
@@ -97,10 +97,10 @@ const customerSegments = [
       "Approvals and governance built in",
     ],
     capabilities: [
-      { icon: FileText, label: "Documents", available: true },
-      { icon: Shield, label: "Approvals", available: true },
-      { icon: Database, label: "Knowledge Base", available: true },
-      { icon: BarChart3, label: "Analysis", available: true },
+      { icon: FileText, label: "Domain Tools", available: true },
+      { icon: Shield, label: "Orchestration", available: true },
+      { icon: Database, label: "Collections", available: true },
+      { icon: BarChart3, label: "Agent Teams", available: true },
     ],
   },
 ];

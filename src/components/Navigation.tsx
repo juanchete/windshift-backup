@@ -62,7 +62,7 @@ export const Navigation = () => {
               >
                 Sign in
               </Link>
-              <Link to="/signin">
+              <a href="https://windshift-landing.vercel.app/" target="_blank" rel="noopener noreferrer">
                 <MagneticButton
                   size="sm"
                   className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
@@ -70,7 +70,7 @@ export const Navigation = () => {
                 >
                   Start demo
                 </MagneticButton>
-              </Link>
+              </a>
             </div>
 
             {/* Mobile Menu Button */}
@@ -117,11 +117,11 @@ export const Navigation = () => {
                   >
                     Sign in
                   </Link>
-                  <Link to="/signin" onClick={() => setMobileMenuOpen(false)}>
+                  <a href="https://windshift-landing.vercel.app/" target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)}>
                     <Button className="w-full bg-neutral hover:bg-neutral/90 text-primary font-semibold">
                       Start demo
                     </Button>
-                  </Link>
+                  </a>
                 </div>
               </div>
             </motion.div>

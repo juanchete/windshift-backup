@@ -18,6 +18,10 @@ import {
   Workflow,
   Brain,
   Lock,
+  TrendingUp,
+  Search,
+  Globe,
+  Code,
 } from "lucide-react";
 import solutionBackground from "@/assets/solution-background.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
@@ -34,40 +38,34 @@ const lifecycleSteps = [
 
 const platformSections = [
   {
-    id: "lifecycle",
-    title: "Diligence Lifecycle",
-    icon: Workflow,
-    description: "A structured workflow that guides every deal from intake to IC-ready outputs",
-  },
-  {
-    id: "collaboration",
-    title: "Team × Agent Collaboration",
-    icon: Users,
-    description: "Humans and agents work together. Handoffs are visible. Approvals are explicit.",
-  },
-  {
-    id: "knowledge",
-    title: "Project Knowledge Base",
+    id: "workspace",
+    title: "WindShift Workspace",
     icon: Brain,
-    description: "Your institutional memory. Work compounds. Ask questions and get cited answers fast.",
+    description: "Human and AI-Hybrid Intelligence Collaborative Platform",
   },
   {
-    id: "data",
-    title: "Data & Docs",
-    icon: FileText,
-    description: "Investment-grade document intelligence with parsing, tables/figures extraction, and grounded retrieval",
+    id: "orchestration",
+    title: "Level 1 - Orchestration Layer",
+    icon: Workflow,
+    description: "Plan, route, and verify work",
   },
   {
-    id: "analysis",
-    title: "Analysis & Insights",
-    icon: BarChart3,
-    description: "Scalable competitive intelligence with profiles, maps, scenarios, and IC-ready exports",
+    id: "agents",
+    title: "Level 2 - Agent Teams",
+    icon: Users,
+    description: "Specialized diligence agents",
   },
   {
-    id: "governance",
-    title: "Governance & Reporting",
+    id: "tools",
+    title: "Level 3 - Domain-Specific Tools",
+    icon: Database,
+    description: "Professional-grade utilities",
+  },
+  {
+    id: "collections",
+    title: "Collections Management",
     icon: Lock,
-    description: "Built-in quality control with guardrails, approvals, and audit-ready artifacts",
+    description: "Project and team management enabler",
   },
 ];
 
@@ -158,14 +156,14 @@ export default function Platform() {
                   return (
                     <motion.div
                       key={section.id}
-                      className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
+                      className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-12 sm:py-8 overflow-y-auto"
                       initial={{ opacity: 0 }}
                       animate={isInView ? { opacity: 1 } : {}}
                       transition={{ delay: sectionIndex * 0.1, duration: 0.6 }}
                     >
-                      <div className="max-w-6xl w-full mx-auto flex flex-col h-full justify-start sm:justify-center">
+                      <div className="max-w-6xl w-full mx-auto flex flex-col min-h-full justify-center">
                         {/* Section Header */}
-                        <div className="flex items-center justify-center gap-4 mb-6 sm:mb-8">
+                        <div className="flex items-center justify-center gap-4 mb-6 sm:mb-8 mt-4">
                           <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                             <SectionIcon className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-primary" />
                           </div>
@@ -179,36 +177,8 @@ export default function Platform() {
                         </p>
 
                         {/* Section Content */}
-                        {section.id === "lifecycle" && (
+                        {section.id === "workspace" && (
                           <div className="space-y-6 sm:space-y-8">
-                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-                              {lifecycleSteps.map((step, index) => {
-                                const Icon = step.icon;
-                                return (
-                                  <motion.div
-                                    key={step.name}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                                    transition={{ delay: 0.2 + index * 0.1, duration: 0.6 }}
-                                  >
-                                    <Card className="p-4 text-center space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                                      <div className="w-10 h-10 mx-auto rounded-full bg-secondary/10 flex items-center justify-center">
-                                        <Icon className="w-5 h-5 text-secondary" />
-                                      </div>
-                                      <h3 className="font-heading text-sm text-primary">{step.name}</h3>
-                                    </Card>
-                                  </motion.div>
-                                );
-                              })}
-                            </div>
-                            <p className="text-muted-foreground text-center max-w-2xl mx-auto">
-                              Every step writes into your Project Knowledge Base, creating a living record of your diligence work
-                            </p>
-                          </div>
-                        )}
-
-                        {section.id === "collaboration" && (
-                          <div className="space-y-6">
                             <div className="grid md:grid-cols-2 gap-6">
                               <Card className="p-6 space-y-4 shadow-elegant hover:shadow-hover transition-smooth">
                                 <div className="flex items-center gap-3">
@@ -230,10 +200,6 @@ export default function Platform() {
                                     <CheckCircle2 className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
                                     <span>Make final decisions on critical insights</span>
                                   </li>
-                                  <li className="flex gap-2">
-                                    <CheckCircle2 className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
-                                    <span>Maintain quality standards and guardrails</span>
-                                  </li>
                                 </ul>
                               </Card>
 
@@ -247,7 +213,7 @@ export default function Platform() {
                                 <ul className="space-y-2 text-sm text-muted-foreground">
                                   <li className="flex gap-2">
                                     <CheckCircle2 className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
-                                    <span>Automate document processing and analysis</span>
+                                    <span>Automate research and analysis</span>
                                   </li>
                                   <li className="flex gap-2">
                                     <CheckCircle2 className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
@@ -257,131 +223,209 @@ export default function Platform() {
                                     <CheckCircle2 className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
                                     <span>Surface insights from knowledge base</span>
                                   </li>
-                                  <li className="flex gap-2">
-                                    <CheckCircle2 className="w-4 h-4 text-secondary flex-shrink-0 mt-0.5" />
-                                    <span>Create draft outputs for human review</span>
-                                  </li>
                                 </ul>
                               </Card>
                             </div>
 
                             <div className="text-center">
                               <Badge className="bg-gradient-to-r from-primary to-secondary text-white px-4 py-1.5">
-                                Every collaboration saves to Knowledge Base
+                                Human + AI Collaboration Platform
                               </Badge>
                             </div>
                           </div>
                         )}
 
-                        {section.id === "knowledge" && (
+                        {section.id === "orchestration" && (
                           <div className="space-y-6 sm:space-y-8">
-                            <div className="w-16 h-16 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center">
-                              <Database className="w-8 h-8 text-primary" />
+                            <div className="text-center space-y-4 mb-8">
+                              <h3 className="text-4xl md:text-5xl font-heading text-primary">50-70%</h3>
+                              <p className="text-lg text-muted-foreground">faster from question to first draft</p>
                             </div>
+
                             <div className="grid md:grid-cols-3 gap-4">
+                              <Card className="p-6 space-y-3 text-center shadow-elegant hover:shadow-hover transition-smooth">
+                                <h3 className="text-xl font-heading text-primary">Arbiter</h3>
+                                <p className="text-sm text-muted-foreground">Decision support</p>
+                              </Card>
+
+                              <Card className="p-6 space-y-3 text-center bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant hover:shadow-hover transition-smooth">
+                                <h3 className="text-xl font-heading text-primary">Orchestrator</h3>
+                                <p className="text-sm text-muted-foreground">Coordinates all agent teams</p>
+                              </Card>
+
+                              <Card className="p-6 space-y-3 text-center shadow-elegant hover:shadow-hover transition-smooth">
+                                <h3 className="text-xl font-heading text-primary">Archivist</h3>
+                                <p className="text-sm text-muted-foreground">Knowledge base</p>
+                              </Card>
+                            </div>
+
+                            <Card className="p-6 bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant">
+                              <p className="text-center text-muted-foreground italic leading-relaxed">
+                                Humans set objectives and constraints; the orchestrator coordinates agent runs and toolchains, applies QA checks, and records lineage to the Knowledge Base.
+                              </p>
+                            </Card>
+                          </div>
+                        )}
+
+                        {section.id === "agents" && (
+                          <div className="space-y-6 sm:space-y-8">
+                            <div className="text-center space-y-4 mb-8">
+                              <h3 className="text-4xl md:text-5xl font-heading text-primary">Same-day</h3>
+                              <p className="text-lg text-muted-foreground">first drafts for profiles and exhibits</p>
+                              <Badge className="bg-gradient-to-r from-primary to-secondary text-white px-4 py-1.5">
+                                Demo: Competitive Profile
+                              </Badge>
+                            </div>
+
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                              <Card className="p-4 space-y-2 text-center shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-sm font-heading text-primary">Rainmaker</h3>
+                                <p className="text-xs text-muted-foreground">Lead generation</p>
+                              </Card>
+
+                              <Card className="p-4 space-y-2 text-center shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-sm font-heading text-primary">Surveyor</h3>
+                                <p className="text-xs text-muted-foreground">Market modeling</p>
+                              </Card>
+
+                              <Card className="p-4 space-y-2 text-center bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-sm font-heading text-primary">Profiler</h3>
+                                <p className="text-xs text-muted-foreground">Competitive profiling</p>
+                                <Badge className="bg-gradient-to-r from-primary to-secondary text-white text-xs px-2 py-0.5">DEMO</Badge>
+                              </Card>
+
+                              <Card className="p-4 space-y-2 text-center shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-sm font-heading text-primary">Oracle</h3>
+                                <p className="text-xs text-muted-foreground">Financial Forecasting</p>
+                              </Card>
+
+                              <Card className="p-4 space-y-2 text-center shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-sm font-heading text-primary">Sounder</h3>
+                                <p className="text-xs text-muted-foreground">Stakeholder insights</p>
+                              </Card>
+
+                              <Card className="p-4 space-y-2 text-center shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-sm font-heading text-primary">Value Creator</h3>
+                                <p className="text-xs text-muted-foreground">Value opportunities</p>
+                              </Card>
+                            </div>
+
+                            <Card className="p-6 bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant">
+                              <p className="text-center text-muted-foreground italic leading-relaxed">
+                                Profiling, market mapping, forecasting, and voice-of-customer experts you can point at raw data and get a first draft in 1-day or less. All read and write to the Knowledge Base.
+                              </p>
+                            </Card>
+                          </div>
+                        )}
+
+                        {section.id === "tools" && (
+                          <div className="space-y-6 sm:space-y-8">
+                            <div className="text-center space-y-4 mb-8">
+                              <h3 className="text-4xl md:text-5xl font-heading text-primary">2-4x</h3>
+                              <p className="text-lg text-muted-foreground">more exhibits with the same team</p>
+                              <Badge className="bg-gradient-to-r from-primary to-secondary text-white px-4 py-1.5">
+                                Demo: Agentic Deep Research
+                              </Badge>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
                               <Card className="p-5 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                                <h3 className="text-lg font-heading text-primary">Living Record</h3>
+                                <h3 className="text-base font-heading text-primary">Web-Scraping</h3>
+                                <p className="text-sm text-muted-foreground">Extract data from websites</p>
+                              </Card>
+
+                              <Card className="p-5 space-y-2 bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-base font-heading text-primary">Agentic Deep Research</h3>
+                                <p className="text-sm text-muted-foreground">Comprehensive research and analysis</p>
+                                <Badge className="bg-gradient-to-r from-primary to-secondary text-white text-xs px-2 py-0.5 mt-2">DEMO</Badge>
+                              </Card>
+
+                              <Card className="p-5 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-base font-heading text-primary">Custom Search</h3>
+                                <p className="text-sm text-muted-foreground">Advanced search capabilities</p>
+                              </Card>
+
+                              <Card className="p-5 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-base font-heading text-primary">Survey</h3>
+                                <p className="text-sm text-muted-foreground">Data collection and surveys</p>
+                              </Card>
+
+                              <Card className="p-5 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-base font-heading text-primary">XLS Generator</h3>
+                                <p className="text-sm text-muted-foreground">Excel model creation</p>
+                              </Card>
+
+                              <Card className="p-5 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-base font-heading text-primary">Contract Analysis</h3>
+                                <p className="text-sm text-muted-foreground">Review and analyze contracts</p>
+                              </Card>
+
+                              <Card className="p-5 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-base font-heading text-primary">Data Processing</h3>
+                                <p className="text-sm text-muted-foreground">Clean and transform data</p>
+                              </Card>
+
+                              <Card className="p-5 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-base font-heading text-primary">Benchmarking</h3>
+                                <p className="text-sm text-muted-foreground">Compare metrics and KPIs</p>
+                              </Card>
+
+                              <Card className="p-5 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-base font-heading text-primary">Visualization</h3>
+                                <p className="text-sm text-muted-foreground">Create charts and dashboards</p>
+                              </Card>
+
+                              <Card className="p-5 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-base font-heading text-primary">PPT Generator</h3>
+                                <p className="text-sm text-muted-foreground">Create presentations</p>
+                              </Card>
+
+                              <Card className="p-5 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <h3 className="text-base font-heading text-primary">Think-Cell</h3>
+                                <p className="text-sm text-muted-foreground">Professional slide creation</p>
+                              </Card>
+                            </div>
+
+                            <Card className="p-6 bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant">
+                              <p className="text-center text-muted-foreground italic leading-relaxed">
+                                Deep Research, Contract Analysis, Web-Scraping, Excel/PPT generators and more. Tools can be used by humans or chained by agents with strict citation output.
+                              </p>
+                            </Card>
+                          </div>
+                        )}
+
+                        {section.id === "collections" && (
+                          <div className="space-y-6 sm:space-y-8">
+                            <div className="grid md:grid-cols-3 gap-6">
+                              <Card className="p-6 space-y-3 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <Database className="w-10 h-10 text-secondary" />
+                                <h3 className="text-xl font-heading text-primary">Project Collections</h3>
                                 <p className="text-sm text-muted-foreground">
-                                  Every document, insight, and decision captured automatically
+                                  Curate personalized collections that represent projects and elapsed work
                                 </p>
                               </Card>
-                              <Card className="p-5 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                                <h3 className="text-lg font-heading text-primary">Grounded Retrieval</h3>
+
+                              <Card className="p-6 space-y-3 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <CheckCircle2 className="w-10 h-10 text-secondary" />
+                                <h3 className="text-xl font-heading text-primary">Progress Tracking</h3>
                                 <p className="text-sm text-muted-foreground">
-                                  Get answers with citations pointing to source documents
+                                  Organize progress, facilitate follow-up questions
                                 </p>
                               </Card>
-                              <Card className="p-5 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                                <h3 className="text-lg font-heading text-primary">Reusable Assets</h3>
+
+                              <Card className="p-6 space-y-3 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                <Brain className="w-10 h-10 text-secondary" />
+                                <h3 className="text-xl font-heading text-primary">Institutional Memory</h3>
                                 <p className="text-sm text-muted-foreground">
-                                  Analysis blocks portable across deals and teams
+                                  Ensure knowledge compounds over time across teams and deals
                                 </p>
                               </Card>
                             </div>
-                          </div>
-                        )}
 
-                        {section.id === "data" && (
-                          <div className="grid md:grid-cols-2 gap-6">
-                            <Card className="p-6 space-y-3 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                              <FileText className="w-8 h-8 text-secondary" />
-                              <h3 className="text-xl font-heading text-primary">Adaptive Parsing</h3>
-                              <p className="text-sm text-muted-foreground">
-                                Handle PDFs, Office documents, and images. Extract tables and figures with normalization.
+                            <Card className="p-6 bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant">
+                              <p className="text-center text-muted-foreground italic leading-relaxed">
+                                Curate permissioned collections that feed agent runs and analyses in one click. Keeps sensitive files secure while organizing progress and enabling follow-up questions.
                               </p>
-                              <Badge className="bg-gradient-to-r from-primary to-secondary text-white">
-                                Available now
-                              </Badge>
-                            </Card>
-
-                            <Card className="p-6 space-y-3 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                              <Database className="w-8 h-8 text-secondary" />
-                              <h3 className="text-xl font-heading text-primary">Hybrid Retrieval</h3>
-                              <p className="text-sm text-muted-foreground">
-                                Vector + structured search with citations. Collections, sharing, and progress tracking.
-                              </p>
-                              <Badge className="bg-gradient-to-r from-primary to-secondary text-white">
-                                Available now
-                              </Badge>
-                            </Card>
-                          </div>
-                        )}
-
-                        {section.id === "analysis" && (
-                          <div className="grid md:grid-cols-3 gap-4">
-                            <Card className="p-6 space-y-3 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                              <BarChart3 className="w-8 h-8 text-secondary" />
-                              <h3 className="text-lg font-heading text-primary">Competitive Profiles</h3>
-                              <p className="text-sm text-muted-foreground">
-                                Automated ingestion and dynamic research planning
-                              </p>
-                              <Badge className="bg-gradient-to-r from-primary to-secondary text-white">
-                                Available now
-                              </Badge>
-                            </Card>
-
-                            <Card className="p-6 space-y-3 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                              <BarChart3 className="w-8 h-8 text-secondary" />
-                              <h3 className="text-lg font-heading text-primary">Market Maps</h3>
-                              <p className="text-sm text-muted-foreground">
-                                Visualizations and scenario scaffolds
-                              </p>
-                              <Badge className="bg-secondary text-white">Private beta</Badge>
-                            </Card>
-
-                            <Card className="p-6 space-y-3 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                              <FileText className="w-8 h-8 text-secondary" />
-                              <h3 className="text-lg font-heading text-primary">PPT/XLS Exports</h3>
-                              <p className="text-sm text-muted-foreground">
-                                Board-ready outputs and memo scaffolds
-                              </p>
-                              <Badge variant="outline">On the horizon</Badge>
-                            </Card>
-                          </div>
-                        )}
-
-                        {section.id === "governance" && (
-                          <div className="grid md:grid-cols-2 gap-6">
-                            <Card className="p-6 space-y-3 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                              <Shield className="w-8 h-8 text-secondary" />
-                              <h3 className="text-xl font-heading text-primary">QA & Approvals</h3>
-                              <p className="text-sm text-muted-foreground">
-                                Quality gates, role-based access, and explicit approval workflows ensure every output meets standards.
-                              </p>
-                              <Badge className="bg-gradient-to-r from-primary to-secondary text-white">
-                                Available now
-                              </Badge>
-                            </Card>
-
-                            <Card className="p-6 space-y-3 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                              <FileText className="w-8 h-8 text-secondary" />
-                              <h3 className="text-xl font-heading text-primary">Audit Trail</h3>
-                              <p className="text-sm text-muted-foreground">
-                                Versioning, redaction, and audit logs. Data residency options for compliance needs.
-                              </p>
-                              <Badge className="bg-gradient-to-r from-primary to-secondary text-white">
-                                Available now
-                              </Badge>
                             </Card>
                           </div>
                         )}
