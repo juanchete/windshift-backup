@@ -436,7 +436,7 @@ export default function Capabilities() {
                                       capability.badgeVariant === "available"
                                         ? "bg-gradient-to-r from-primary to-secondary text-white"
                                         : capability.badgeVariant === "preview"
-                                        ? "bg-purple-100 text-purple-700 border border-purple-300"
+                                        ? "bg-accent/10 text-accent border border-accent/30"
                                         : "bg-blue-100 text-blue-700 border border-blue-300"
                                     }`}
                                   >

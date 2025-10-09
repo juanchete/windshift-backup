@@ -188,7 +188,7 @@ export default function Platform() {
                               <Card className="p-6 space-y-4 shadow-elegant hover:shadow-hover transition-smooth">
                                 <div className="flex items-center justify-between">
                                   <h3 className="text-xl font-heading text-primary">External Vendors</h3>
-                                  <Badge variant="outline" className="bg-purple-100 text-purple-700 border-purple-300">
+                                  <Badge variant="outline" className="bg-accent/10 text-accent border-accent/30">
                                     Preview
                                   </Badge>
                                 </div>
