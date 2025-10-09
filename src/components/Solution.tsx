@@ -26,11 +26,11 @@ export const Solution = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-4xl md:text-6xl text-primary leading-tight font-bold">
-              One <span className="text-secondary">unified</span> workspace
+              Three Pillars and a Foundation
             </h2>
 
             <p className="text-xl text-primary max-w-3xl mx-auto font-medium">
-              Clear guardrails. Repeatable outcomes. Everything in one place.
+              WindShift integrates your entire diligence workflow in a single collaborative platform. Three core pillars for sourcing, analysis, and institutional memory—built on a foundation of intelligent document processing. Aerospace-grade rigor, built for any industry.
             </p>
           </motion.div>
           

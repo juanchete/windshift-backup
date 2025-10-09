@@ -15,6 +15,7 @@ import {
   Mail,
   FileText,
   Bell,
+  CheckCircle2,
 } from "lucide-react";
 import solutionBackground from "@/assets/solution-background.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
@@ -66,7 +67,7 @@ export default function Investors() {
                 Early Access is Open
               </h1>
               <p className="text-2xl text-primary-foreground/80 max-w-2xl mx-auto">
-                Seed raise to follow launch. Get in early on the future of diligence.
+                WindShift is launching now with core capabilities operational and a clear path to full-platform maturity. We're opening early access to collect user feedback, refine our roadmap, and prepare for our seed raise.
               </p>
             </motion.div>
           </div>
@@ -82,31 +83,101 @@ export default function Investors() {
             style={{ backgroundImage: `url(${solutionBackground})` }}
           />
 
-          <div className="container mx-auto px-6 relative z-10 max-w-5xl space-y-24">
-            {/* Why Now */}
+          <div className="container mx-auto px-6 relative z-10 max-w-5xl space-y-16">
+            {/* What's Operational Today */}
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8 }}
             >
-              <Card className="p-12 shadow-elegant">
+              <Card className="p-10 shadow-elegant bg-gradient-to-br from-primary/5 to-secondary/5">
+                <h2 className="text-3xl md:text-4xl text-primary font-heading mb-6">
+                  What's Operational Today
+                </h2>
+                <ul className="space-y-3 text-muted-foreground">
+                  <li className="flex gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
+                    <span>Document Intelligence (full suite)</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
+                    <span>WindShift Data (aviation, expanding to procurement/labor/technical)</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
+                    <span>Competitive Profiler agent</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
+                    <span>Agentic Deep Research tool</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
+                    <span>Knowledge Base infrastructure</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
+                    <span>Project management layer</span>
+                  </li>
+                </ul>
+              </Card>
+            </motion.div>
+
+            {/* What's Coming Soon */}
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.1, duration: 0.8 }}
+            >
+              <Card className="p-10 shadow-elegant">
+                <h2 className="text-3xl md:text-4xl text-primary font-heading mb-6">
+                  What's Coming Soon
+                </h2>
+                <ul className="space-y-3 text-muted-foreground">
+                  <li className="flex gap-3">
+                    <span className="text-accent">→</span>
+                    <span>Additional agent teams (market mapping, forecasting, voice-of-customer)</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="text-accent">→</span>
+                    <span>External vendor network integrations</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="text-accent">→</span>
+                    <span>Expanded domain tools</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="text-accent">→</span>
+                    <span>Multi-industry datasets</span>
+                  </li>
+                </ul>
+              </Card>
+            </motion.div>
+
+            {/* The Opportunity */}
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.2, duration: 0.8 }}
+            >
+              <Card className="p-10 shadow-elegant">
                 <div className="flex items-start gap-6">
                   <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                     <TrendingUp className="w-8 h-8 text-primary" />
                   </div>
                   <div className="space-y-4">
                     <h2 className="text-3xl md:text-4xl text-primary font-heading">
-                      Why Now
+                      The Opportunity
                     </h2>
                     <div className="space-y-3 text-muted-foreground leading-relaxed">
                       <p>
-                        <strong className="text-primary">Market shift:</strong> Diligence teams are drowning in vendors, manual workflows, and context loss. The old stack is broken.
+                        <strong className="text-primary">Market:</strong> $110B+ annual due diligence spend globally
                       </p>
                       <p>
-                        <strong className="text-primary">AI-readiness:</strong> Document understanding, retrieval, and generation are finally production-ready. The technology exists to unify the stack.
+                        <strong className="text-primary">Our wedge:</strong> $1.7B aerospace & defense commercial diligence market
                       </p>
                       <p>
-                        <strong className="text-primary">Platform convergence:</strong> Teams want one workspace, not seven tools. Human × Agent collaboration with built-in governance is the new standard.
+                        <strong className="text-primary">Expansion path:</strong> $34B total CDD market, then $76B broader diligence market
                       </p>
                     </div>
                   </div>
@@ -114,69 +185,86 @@ export default function Investors() {
               </Card>
             </motion.div>
 
-            {/* What We're Building */}
+            {/* Traction to Date */}
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.2, duration: 0.8 }}
+              transition={{ delay: 0.3, duration: 0.8 }}
             >
-              <Card className="p-12 shadow-elegant">
+              <Card className="p-10 shadow-elegant">
                 <div className="flex items-start gap-6">
                   <div className="w-16 h-16 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
                     <Target className="w-8 h-8 text-secondary" />
                   </div>
                   <div className="space-y-4">
                     <h2 className="text-3xl md:text-4xl text-primary font-heading">
-                      What We're Building
+                      Traction to Date
                     </h2>
                     <div className="space-y-3 text-muted-foreground leading-relaxed">
-                      <p>
-                        A <strong className="text-primary">full-scope diligence platform</strong> with a living Knowledge Base and human × agent collaboration.
-                      </p>
-                      <p>
-                        <strong className="text-primary">Four core capabilities:</strong> Data & Docs, Analysis & Insights, Expert & Data Network, Governance & Reporting.
-                      </p>
-                      <p>
-                        <strong className="text-primary">Day-1 value:</strong> Teams start with a scoped pilot, bring live data, and ship IC-ready outputs fast.
-                      </p>
-                      <p>
-                        <strong className="text-primary">Platform advantage:</strong> Work compounds. Every document, insight, and approval writes into the Knowledge Base. Context never leaks.
-                      </p>
+                      <p>Platform architecture validated by 25+ years of operational diligence experience</p>
+                      <p>MVP launching Q1 2026</p>
                     </div>
                   </div>
                 </div>
               </Card>
             </motion.div>
 
-            {/* What We Plan to Prove */}
+            {/* Business Model */}
             <motion.div
               initial={{ opacity: 0, y: 50 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.4, duration: 0.8 }}
             >
-              <Card className="p-12 shadow-elegant">
+              <Card className="p-10 shadow-elegant">
+                <h2 className="text-3xl md:text-4xl text-primary font-heading mb-6">
+                  Business Model
+                </h2>
+                <ul className="space-y-3 text-muted-foreground">
+                  <li className="flex gap-3">
+                    <span className="text-primary font-semibold">•</span>
+                    <span><strong className="text-primary">SaaS subscriptions:</strong> Value-based pricing</span>
+                  </li>
+                  <li className="flex gap-3">
+                    <span className="text-primary font-semibold">•</span>
+                    <span><strong className="text-primary">White-label enterprise solutions</strong> for consulting firms</span>
+                  </li>
+                </ul>
+              </Card>
+            </motion.div>
+
+            {/* Why Now */}
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              animate={isInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.5, duration: 0.8 }}
+            >
+              <Card className="p-10 shadow-elegant bg-gradient-to-br from-accent/5 to-primary/5">
                 <div className="flex items-start gap-6">
                   <div className="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
                     <Zap className="w-8 h-8 text-accent" />
                   </div>
                   <div className="space-y-4">
                     <h2 className="text-3xl md:text-4xl text-primary font-heading">
-                      What We Plan to Prove (6–12 months)
+                      Why Now
                     </h2>
-                    <div className="space-y-3 text-muted-foreground leading-relaxed">
-                      <p>
-                        <strong className="text-primary">Conversion to pilot:</strong> 20%+ of demo users request a live data pilot
-                      </p>
-                      <p>
-                        <strong className="text-primary">Time-to-first-output:</strong> Scoped pilots ship IC-ready artifacts in &lt;2 weeks
-                      </p>
-                      <p>
-                        <strong className="text-primary">Cost savings:</strong> 30–50% reduction in diligence vendor spend and manual hours
-                      </p>
-                      <p>
-                        <strong className="text-primary">Knowledge Base value:</strong> Teams reuse analysis blocks across 3+ deals, accelerating each subsequent project
-                      </p>
-                    </div>
+                    <ul className="space-y-3 text-muted-foreground leading-relaxed">
+                      <li className="flex gap-3">
+                        <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                        <span>83% of PE leaders say current diligence approaches are suboptimal</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                        <span>68% of GPs plan to incorporate AI tools this year</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                        <span>No single platform addresses the full diligence workflow</span>
+                      </li>
+                      <li className="flex gap-3">
+                        <CheckCircle2 className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
+                        <span>We're the first to combine multi-agent orchestration with marketplace and institutional memory</span>
+                      </li>
+                    </ul>
                   </div>
                 </div>
               </Card>

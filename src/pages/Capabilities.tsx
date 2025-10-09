@@ -18,173 +18,285 @@ import {
   Globe,
   Lock,
   CheckCircle2,
+  Brain,
+  Workflow,
 } from "lucide-react";
 import whatYouGetBackground from "@/assets/what-you-get-background.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
 import { ParticleSystem } from "@/components/ParticleSystem";
 
 interface ICapability {
-  icon: any;
+  icon: React.ComponentType<{className?: string}>;
   title: string;
   description: string;
   badge: string;
-  badgeVariant: "success" | "beta" | "horizon";
+  badgeVariant: "available" | "coming-soon" | "preview";
 }
 
 const capabilityGroups = [
   {
-    groupTitle: "WindShift Workspace",
-    groupIcon: Users,
-    capabilities: [
-      {
-        icon: Users,
-        title: "Human Team Collaboration",
-        description: "Review, approve, and guide agent outputs with strategic oversight",
-        badge: "Available now",
-        badgeVariant: "success" as const,
-      },
-      {
-        icon: FileSearch,
-        title: "AI Agent Workflows",
-        description: "Automated research, analysis, and insight generation at scale",
-        badge: "Available now",
-        badgeVariant: "success" as const,
-      },
-      {
-        icon: Database,
-        title: "Hybrid Intelligence Platform",
-        description: "Seamless integration of human expertise and AI capabilities",
-        badge: "Available now",
-        badgeVariant: "success" as const,
-      },
-    ],
-  },
-  {
-    groupTitle: "Level 1 - Orchestration Layer",
-    groupIcon: Globe,
-    capabilities: [
-      {
-        icon: CheckCircle2,
-        title: "Activity Tracking",
-        description: "Auto-tracks human and agent activity in real-time",
-        badge: "Available now",
-        badgeVariant: "success" as const,
-      },
-      {
-        icon: BarChart3,
-        title: "Agent Coordination",
-        description: "Coordinates agent runs, bookmarks, and applies QA checks",
-        badge: "Available now",
-        badgeVariant: "success" as const,
-      },
-      {
-        icon: Database,
-        title: "Knowledge Base Integration",
-        description: "Reports all findings to centralized Project Knowledge Base",
-        badge: "Available now",
-        badgeVariant: "success" as const,
-      },
-    ],
-  },
-  {
-    groupTitle: "Level 2 - Agent Teams",
-    groupIcon: TrendingUp,
-    capabilities: [
-      {
-        icon: Users,
-        title: "Profiling Experts",
-        description: "Automated profiling with dynamic research planning",
-        badge: "Same-day",
-        badgeVariant: "success" as const,
-      },
-      {
-        icon: BarChart3,
-        title: "Market Mapping",
-        description: "Landscape analysis and competitive positioning specialists",
-        badge: "Competitive Profile",
-        badgeVariant: "beta" as const,
-      },
-      {
-        icon: TrendingUp,
-        title: "Forecasting Agents",
-        description: "Scenario planning and predictive analytics experts",
-        badge: "1-day or less",
-        badgeVariant: "success" as const,
-      },
-      {
-        icon: Users,
-        title: "Voice-of-Customer",
-        description: "Customer insight extraction with real data and human oversight",
-        badge: "All real data",
-        badgeVariant: "beta" as const,
-      },
-    ],
-  },
-  {
-    groupTitle: "Level 3 - Domain-Specific Tools",
-    groupIcon: FileText,
-    capabilities: [
-      {
-        icon: Search,
-        title: "Deep Research",
-        description: "Professional-grade research tools with strict citation output",
-        badge: "All Features Live",
-        badgeVariant: "success" as const,
-      },
-      {
-        icon: FileText,
-        title: "Contract Analysis",
-        description: "Structured extraction from legal documents and agreements",
-        badge: "20-40%",
-        badgeVariant: "beta" as const,
-      },
-      {
-        icon: Globe,
-        title: "Web-Scraping",
-        description: "Automated data collection from online sources",
-        badge: "50-70%",
-        badgeVariant: "success" as const,
-      },
-      {
-        icon: BarChart3,
-        title: "Excel/PPT Generation",
-        description: "Board-ready outputs and memo scaffolds",
-        badge: "Same-day",
-        badgeVariant: "beta" as const,
-      },
-      {
-        icon: Database,
-        title: "Agentic Retrieval",
-        description: "Intelligent document search with citations",
-        badge: "Available now",
-        badgeVariant: "success" as const,
-      },
-    ],
-  },
-  {
-    groupTitle: "Collections Management",
+    groupTitle: "Project Command Center (Top Layer)",
     groupIcon: Shield,
     capabilities: [
       {
         icon: Database,
         title: "Project Collections",
-        description: "Curate personalized collections representing projects and elapsed work",
-        badge: "Available now",
-        badgeVariant: "success" as const,
+        description: "Organize work by deal, team, or theme",
+        badge: "✓ Available Now",
+        badgeVariant: "available" as const,
       },
       {
         icon: CheckCircle2,
         title: "Progress Tracking",
-        description: "Organize progress and facilitate follow-up questions",
-        badge: "Available now",
-        badgeVariant: "success" as const,
+        description: "Real-time visibility into team and agent activity",
+        badge: "✓ Available Now",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: Users,
+        title: "Teams & Access Control",
+        description: "Role-based permissions with Chinese walls between projects",
+        badge: "✓ Available Now",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: CheckCircle2,
+        title: "Activity Logging",
+        description: "Auto-tracks human and agent activity",
+        badge: "✓ Available Now",
+        badgeVariant: "available" as const,
+      },
+    ],
+  },
+  {
+    groupTitle: "Exchange Capabilities",
+    groupIcon: Globe,
+    capabilities: [
+      {
+        icon: Users,
+        title: "External Vendor Access",
+        description: "Expert network integration and campaign management workflows",
+        badge: "Preview",
+        badgeVariant: "preview" as const,
+      },
+      {
+        icon: Database,
+        title: "WindShift Proprietary Data",
+        description: "Aviation datasets with conversational analytics",
+        badge: "✓ Available Now - Aviation",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: Search,
+        title: "Conversational Analytics",
+        description: "Chat with massive databases, get answers, download data",
+        badge: "✓ Available Now",
+        badgeVariant: "available" as const,
+      },
+    ],
+  },
+  {
+    groupTitle: "Workspace Capabilities - Orchestration Layer",
+    groupIcon: Workflow,
+    capabilities: [
+      {
+        icon: CheckCircle2,
+        title: "Activity Tracking",
+        description: "Auto-tracks human and agent activity in real-time",
+        badge: "✓ Available Now",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: Workflow,
+        title: "Agent Coordination",
+        description: "Coordinates agent runs and toolchains, applies QA checks",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+      {
+        icon: Database,
+        title: "Quality Assurance Gates",
+        description: "Ensures internal consistency and applies validation checks",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+    ],
+  },
+  {
+    groupTitle: "Workspace Capabilities - Agent Teams",
+    groupIcon: Users,
+    capabilities: [
+      {
+        icon: Users,
+        title: "Competitive Profiler",
+        description: "Automated competitive profiling with same-day first drafts",
+        badge: "✓ Available Now - Aerospace",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: TrendingUp,
+        title: "Rainmaker",
+        description: "Lead generation and business development proposals",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+      {
+        icon: BarChart3,
+        title: "Surveyor",
+        description: "Market modeling and landscape analysis",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+      {
+        icon: Users,
+        title: "Sounder",
+        description: "Industry stakeholder insights and voice-of-customer research",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+      {
+        icon: TrendingUp,
+        title: "Oracle",
+        description: "Company financial forecasting and scenario planning",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+      {
+        icon: Brain,
+        title: "Alchemist",
+        description: "Synergies and value creation opportunities",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+    ],
+  },
+  {
+    groupTitle: "Workspace Capabilities - Domain Tools",
+    groupIcon: FileText,
+    capabilities: [
+      {
+        icon: Search,
+        title: "Agentic Deep Research",
+        description: "Professional-grade research customized for aerospace diligence",
+        badge: "✓ Available Now - Aerospace",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: FileText,
+        title: "Contract Analysis",
+        description: "Structured extraction from legal documents and agreements",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+      {
+        icon: Globe,
+        title: "Web-Scraping",
+        description: "Automated data collection from online sources",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+      {
+        icon: FileText,
+        title: "Excel/PPT Generation",
+        description: "Board-ready outputs and deliverable creation",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+      {
+        icon: Database,
+        title: "Data Processing",
+        description: "Clean and transform data for analysis",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+      {
+        icon: BarChart3,
+        title: "Benchmarking",
+        description: "Compare metrics and KPIs across datasets",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+      {
+        icon: BarChart3,
+        title: "Data Visualization",
+        description: "Create charts and dashboards",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+      {
+        icon: Search,
+        title: "Custom Search",
+        description: "Advanced search capabilities across data sources",
+        badge: "Coming Soon",
+        badgeVariant: "coming-soon" as const,
+      },
+    ],
+  },
+  {
+    groupTitle: "Knowledge Base Capabilities",
+    groupIcon: Database,
+    capabilities: [
+      {
+        icon: Database,
+        title: "Custom Knowledge Graphs",
+        description: "Project-scoped knowledge graph with Graph RAG architecture",
+        badge: "✓ Operational",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: Search,
+        title: "Intelligent Query Interface",
+        description: "Query the full context of your research with citations",
+        badge: "✓ Operational",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: Brain,
+        title: "Insight Archivist",
+        description: "Distills reusable patterns and best practices",
+        badge: "✓ Operational",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: CheckCircle2,
+        title: "Full Lineage Tracking",
+        description: "Facts always point back to source documents",
+        badge: "✓ Operational",
+        badgeVariant: "available" as const,
+      },
+    ],
+  },
+  {
+    groupTitle: "Document Intelligence (Foundation Layer)",
+    groupIcon: FileText,
+    capabilities: [
+      {
+        icon: FileSearch,
+        title: "Smart Processing & Extraction",
+        description: "Vision-enabled parsing for complex documents, charts, tables",
+        badge: "✓ All Features Operational",
+        badgeVariant: "available" as const,
       },
       {
         icon: Lock,
-        title: "Institutional Memory",
-        description: "Ensure knowledge compounds over time across teams and deals",
-        badge: "Available now",
-        badgeVariant: "success" as const,
+        title: "Collections Management",
+        description: "Organize documents with sharing and permission controls",
+        badge: "✓ All Features Operational",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: Search,
+        title: "Agentic Retrieval",
+        description: "Query hundreds of thousands of documents with citations",
+        badge: "✓ All Features Operational",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: CheckCircle2,
+        title: "Citation Tracking",
+        description: "Full source traceability across all retrieved information",
+        badge: "✓ All Features Operational",
+        badgeVariant: "available" as const,
       },
     ],
   },
@@ -196,7 +308,6 @@ export default function Capabilities() {
   const isInView = useInView(ref, { once: true, amount: 0.2 });
   const [currentPanel, setCurrentPanel] = useState(0);
 
-  // Track scroll position to update current panel
   useEffect(() => {
     const container = scrollContainerRef.current;
     if (!container) return;
@@ -231,10 +342,7 @@ export default function Capabilities() {
       <main className="overflow-x-hidden">
         {/* Hero Section */}
         <section className="relative min-h-[50vh] flex items-center bg-primary overflow-hidden">
-          {/* Particle System Background */}
           <ParticleSystem count={40} />
-
-          {/* Background image with bright blue sail shapes */}
           <div
             className="absolute inset-0 bg-cover bg-center opacity-50"
             style={{ backgroundImage: `url(${heroSailBackground})` }}
@@ -267,11 +375,9 @@ export default function Capabilities() {
             style={{ backgroundImage: `url(${whatYouGetBackground})` }}
           />
 
-          {/* Scroll Arrows */}
           <ScrollArrows currentIndex={currentPanel} totalCount={capabilityGroups.length + 1} variant="light" onNavigate={handleNavigate} />
 
           <div className="relative z-10 h-screen">
-            {/* Horizontal Snap Scroll Container */}
             <div
               ref={scrollContainerRef}
               className="h-full overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory"
@@ -327,11 +433,11 @@ export default function Capabilities() {
 
                                   <Badge
                                     className={`w-fit ${
-                                      capability.badgeVariant === "success"
+                                      capability.badgeVariant === "available"
                                         ? "bg-gradient-to-r from-primary to-secondary text-white"
-                                        : capability.badgeVariant === "beta"
-                                        ? "bg-secondary text-white"
-                                        : "bg-muted text-muted-foreground"
+                                        : capability.badgeVariant === "preview"
+                                        ? "bg-purple-100 text-purple-700 border border-purple-300"
+                                        : "bg-blue-100 text-blue-700 border border-blue-300"
                                     }`}
                                   >
                                     {capability.badge}

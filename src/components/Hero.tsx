@@ -7,7 +7,13 @@ import platformLight from "@/assets/platform-light.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
 import { useState, useEffect } from "react";
 export const Hero = () => {
-  const capabilities = ["WindShift Exchange", "WindShift Workspace", "Project Knowledge Base", "Document Intelligence"];
+  const capabilities = [
+    "Project Command Center (Team Collaboration)",
+    "WindShift Exchange (Data & Expertise)",
+    "WindShift Workspace (Human-AI Collaboration)",
+    "Project Knowledge Base (Institutional Memory)",
+    "Document Intelligence (Foundation Layer)"
+  ];
   const [currentImage, setCurrentImage] = useState(0);
   const platformImages = [platformDark, platformLight];
   useEffect(() => {
@@ -49,7 +55,7 @@ export const Hero = () => {
           
           {/* Subhead */}
           <p className="text-lg md:text-xl text-primary-foreground">
-            From intake to IC — one workspace for sourcing, analysis, and board-ready outputs.
+            Cut diligence costs by 50% <span className="text-sm">(based on task-by-task analysis)</span> while accelerating insights. Launching with operational document intelligence, conversational data analytics, and AI agents - with continuous platform expansion ahead.
           </p>
           
           {/* Capability chips */}

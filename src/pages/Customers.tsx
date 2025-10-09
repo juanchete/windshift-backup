@@ -162,10 +162,10 @@ export default function Customers() {
               transition={{ duration: 0.8 }}
             >
               <h1 className="text-4xl md:text-6xl text-primary-foreground font-heading">
-                Built for Decisive Teams
+                Built on Aerospace. Designed for Any Industry.
               </h1>
               <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
-                From investors to advisors, WindShift delivers speed and rigor across every diligence workflow
+                Launching in aerospace, expanding to healthcare, technology, industrials, and financial services
               </p>
             </motion.div>
           </div>
@@ -350,6 +350,123 @@ export default function Customers() {
                 </motion.div>
               </div>
             </div>
+          </div>
+        </section>
+        {/* Industry Expansion Section */}
+        <section className="py-16 bg-white">
+          <div className="container mx-auto px-6">
+            <motion.div
+              className="max-w-5xl mx-auto"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+            >
+              <div className="text-center mb-12">
+                <h2 className="text-3xl md:text-5xl text-primary font-heading mb-4">
+                  Aerospace-Grade Rigor. Built for Every Industry.
+                </h2>
+                <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
+                  We're launching in aerospace because we know it deeply—but the platform is designed to scale across industries
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8 mb-12">
+                <Card className="p-8 space-y-4 shadow-elegant">
+                  <h3 className="text-2xl font-heading text-primary">
+                    Why Aerospace First
+                  </h3>
+                  <ul className="space-y-3 text-muted-foreground">
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Deep expertise:</strong> 25+ years in aerospace M&A, supply chain, and competitive intelligence</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Toughest requirements:</strong> Complex regulations, global supply chains, technical depth forces robust architecture</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Proven relationships:</strong> Established network across PE firms, primes, suppliers, and industry experts</span>
+                    </li>
+                  </ul>
+                </Card>
+
+                <Card className="p-8 space-y-4 bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant">
+                  <h3 className="text-2xl font-heading text-primary">
+                    Platform Advantages for Other Industries
+                  </h3>
+                  <ul className="space-y-3 text-muted-foreground">
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Regulatory rigor:</strong> Built to handle complex compliance requirements</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Technical depth:</strong> Handles complex technical documents and data structures</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Global scale:</strong> Designed for international operations and multi-jurisdiction requirements</span>
+                    </li>
+                  </ul>
+                </Card>
+              </div>
+
+              {/* Expansion Roadmap */}
+              <Card className="p-8 space-y-6">
+                <h3 className="text-2xl font-heading text-primary text-center">
+                  Industry Expansion Roadmap
+                </h3>
+                <div className="grid md:grid-cols-4 gap-6">
+                  <div className="space-y-2">
+                    <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
+                      <span className="text-lg font-bold text-secondary">Q1</span>
+                    </div>
+                    <h4 className="font-semibold text-primary text-center">Healthcare</h4>
+                    <p className="text-sm text-muted-foreground text-center">
+                      Regulatory documents, clinical trial analysis, provider due diligence
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
+                      <span className="text-lg font-bold text-secondary">Q2</span>
+                    </div>
+                    <h4 className="font-semibold text-primary text-center">Technology</h4>
+                    <p className="text-sm text-muted-foreground text-center">
+                      IP analysis, competitive positioning, product roadmap assessment
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
+                      <span className="text-lg font-bold text-secondary">Q3</span>
+                    </div>
+                    <h4 className="font-semibold text-primary text-center">Industrials</h4>
+                    <p className="text-sm text-muted-foreground text-center">
+                      Supply chain mapping, manufacturing operations, quality systems
+                    </p>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
+                      <span className="text-lg font-bold text-secondary">Q4</span>
+                    </div>
+                    <h4 className="font-semibold text-primary text-center">Financial Services</h4>
+                    <p className="text-sm text-muted-foreground text-center">
+                      Transaction analysis, portfolio company assessment, regulatory review
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-6 border-t border-border text-center">
+                  <p className="text-muted-foreground leading-relaxed">
+                    <strong className="text-primary">Modular architecture means new industries require domain-specific datasets and agent training—not platform rebuilds.</strong> The core capabilities (Document Intelligence, Knowledge Base, Workspace) are industry-agnostic by design.
+                  </p>
+                </div>
+              </Card>
+            </motion.div>
           </div>
         </section>
       </main>
