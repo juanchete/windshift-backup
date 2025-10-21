@@ -102,7 +102,7 @@ export default function About() {
                   <div className="md:col-span-2 space-y-6">
                     <div>
                       <h2 className="text-3xl font-heading text-primary mb-2">
-                        [Founder Name]
+                        Nik Dulac
                       </h2>
                       <p className="text-lg text-secondary font-medium">
                         Founder & CEO
@@ -111,22 +111,16 @@ export default function About() {
 
                     <div className="space-y-4 text-muted-foreground leading-relaxed">
                       <p>
-                        [Bio paragraph 1: Deal experience and sector depth. E.g., "Led 50+ diligence processes across enterprise SaaS, healthcare, and fintech. Closed $2B+ in transactions at [Previous Firm]."]
+                        Nik founded WindShift to modernize how diligence gets done -- faster, more rigorous, and evidence-backed. Before WindShift, he was a partner at Oliver Wyman focused on Private Capital in Aerospace and Defense, leading hundreds of transactions and strategy engagements.
                       </p>
                       <p>
-                        [Bio paragraph 2: Pain points experienced. E.g., "Spent too many hours coordinating vendors, chasing versions, and rebuilding context. Saw teams burn cycles on manual work that should be automated."]
+                        After catching the AI bug, the engineer in him missed building things -- so he pivoted. He stepped off the partner track to develop and ship products. He coded a large slice of WindShift himself, from document intelligence and data plumbing to the analytics that answer real deal questions.
                       </p>
                       <p>
-                        [Bio paragraph 3: Why now. E.g., "AI finally makes it possible to build the platform we always needed: one workspace that combines human expertise with intelligent automation, built-in governance, and a living knowledge base."]
+                        The name WindShift isn't an accident. In a previous pivot, he bought a sailboat in Mallorca and crossed the Atlantic with a skeleton crew. Aviation, software, sailing -- the common thread is judgment under changing conditions and the willingness to adjust course before others do.
                       </p>
-                    </div>
-
-                    <div className="pt-6 border-t border-border">
-                      <h3 className="text-lg font-heading text-primary mb-3">
-                        Why WindShift?
-                      </h3>
-                      <p className="text-muted-foreground">
-                        The diligence stack is broken. Too many vendors, manual handoffs, version chaos. We're building the platform that unifies it all — speed, rigor, and institutional memory in one place.
+                      <p>
+                        Nik holds an MS and PhD from MIT in aerospace systems and an engineering degree from McGill. He's based in Boston, prefers to be in Maine, and is happiest on a beam reach.
                       </p>
                     </div>
                   </div>
@@ -187,6 +181,10 @@ export default function About() {
                       <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
                       <span><strong className="text-primary">Project Knowledge Base:</strong> Custom knowledge graphs with Graph RAG architecture</span>
                     </li>
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Expert Network Integration:</strong> Seamless access to domain experts and specialized knowledge</span>
+                    </li>
                   </ul>
                 </Card>
 
@@ -215,7 +213,7 @@ export default function About() {
                     </li>
                     <li className="flex gap-2">
                       <ArrowRight className="w-5 h-5 text-blue-700 flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Exchange Expansion:</strong> External vendor integration and expert network access</span>
+                      <span><strong className="text-primary">Exchange Expansion:</strong> External vendor integration marketplace</span>
                     </li>
                   </ul>
                 </Card>
@@ -266,11 +264,6 @@ export default function About() {
                   name: "[Team Member 2]",
                   role: "ML Engineering Lead",
                   bio: "Ex-[Company]. PhD in NLP. Shipped production ML systems serving 10M+ users. Specialized in document understanding.",
-                },
-                {
-                  name: "[Team Member 3]",
-                  role: "Product Lead",
-                  bio: "Ex-[Company]. 10+ years building B2B SaaS. Deep expertise in workflow automation and user experience.",
                 },
               ].map((member, index) => (
                 <motion.div
@@ -376,28 +369,6 @@ export default function About() {
                     );
                   })}
                 </div>
-              </Card>
-            </motion.div>
-          </div>
-        </section>
-
-        {/* Advisors (Optional) */}
-        <section className="py-16 bg-background">
-          <div className="container mx-auto px-6">
-            <motion.div
-              className="max-w-4xl mx-auto text-center"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-3xl md:text-5xl text-primary font-heading mb-8">
-                Advisors
-              </h2>
-              <Card className="p-8">
-                <p className="text-muted-foreground leading-relaxed">
-                  Advised by industry veterans from [Firm 1], [Firm 2], and [Firm 3]. Combined 50+ years in private equity, venture capital, and enterprise software.
-                </p>
               </Card>
             </motion.div>
           </div>
