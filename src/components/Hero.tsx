@@ -76,7 +76,7 @@ export const Hero = () => {
           </div>
           
           {/* CTAs */}
-          <motion.div className="flex flex-wrap gap-4 pt-6" initial={{
+          <motion.div className="flex flex-wrap gap-4 pt-6 justify-center lg:justify-start" initial={{
           opacity: 0
         }} animate={{
           opacity: 1
@@ -109,24 +109,43 @@ export const Hero = () => {
         duration: 1,
         delay: 0.5
       }}>
-          <div className="relative rounded-lg overflow-hidden shadow-2xl border border-secondary/30">
-            {platformImages.map((img, idx) => <motion.img key={idx} src={img} alt={`WindShift Platform ${idx === 0 ? 'Dark' : 'Light'} Mode`} className="w-full h-auto" initial={{
-            opacity: 0
-          }} animate={{
-            opacity: currentImage === idx ? 1 : 0,
-            scale: currentImage === idx ? 1 : 1.05
-          }} transition={{
-            duration: 0.8
-          }} style={{
-            position: idx === 0 ? 'relative' : 'absolute',
-            top: 0,
-            left: 0,
-            width: '100%'
-          }} />)}
-            
-            {/* Mode indicator dots */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 bg-black/50 px-3 py-2 rounded-full backdrop-blur-sm">
-              {platformImages.map((_, idx) => <button key={idx} onClick={() => setCurrentImage(idx)} className={`w-2 h-2 rounded-full transition-all ${currentImage === idx ? 'bg-white w-6' : 'bg-white/40'}`} aria-label={`Show ${idx === 0 ? 'dark' : 'light'} mode`} />)}
+          {/* Multi-layer border treatment for screenshot appearance */}
+          <div className="relative rounded-xl overflow-hidden shadow-2xl border-4 border-secondary/40 bg-secondary/10 p-1">
+            {/* Inner border layer */}
+            <div className="relative rounded-lg overflow-hidden border-2 border-secondary/60 shadow-inner bg-background/5">
+              {/* Browser-like chrome bar */}
+              <div className="bg-secondary/20 border-b border-secondary/40 px-4 py-2 flex items-center gap-2 backdrop-blur-sm">
+                <div className="flex gap-1.5">
+                  <div className="w-3 h-3 rounded-full bg-red-500/60"></div>
+                  <div className="w-3 h-3 rounded-full bg-yellow-500/60"></div>
+                  <div className="w-3 h-3 rounded-full bg-green-500/60"></div>
+                </div>
+                <div className="flex-1 text-center text-xs text-primary-foreground/50 font-medium">
+                  WindShift Platform
+                </div>
+              </div>
+
+              {/* Screenshot content */}
+              <div className="relative bg-background/10">
+                {platformImages.map((img, idx) => <motion.img key={idx} src={img} alt={`WindShift Platform ${idx === 0 ? 'Dark' : 'Light'} Mode`} className="w-full h-auto" initial={{
+                opacity: 0
+              }} animate={{
+                opacity: currentImage === idx ? 1 : 0,
+                scale: currentImage === idx ? 1 : 1.05
+              }} transition={{
+                duration: 0.8
+              }} style={{
+                position: idx === 0 ? 'relative' : 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%'
+              }} />)}
+
+                {/* Mode indicator dots */}
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 bg-black/50 px-3 py-2 rounded-full backdrop-blur-sm">
+                  {platformImages.map((_, idx) => <button key={idx} onClick={() => setCurrentImage(idx)} className={`w-2 h-2 rounded-full transition-all ${currentImage === idx ? 'bg-white w-6' : 'bg-white/40'}`} aria-label={`Show ${idx === 0 ? 'dark' : 'light'} mode`} />)}
+                </div>
+              </div>
             </div>
           </div>
         </motion.div>

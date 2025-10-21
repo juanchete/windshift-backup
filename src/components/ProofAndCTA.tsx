@@ -9,7 +9,7 @@ const testimonial = {
   quote: "Finally, a platform that understands how diligence actually works. Built by people who've been in the trenches.",
   author: "James Chen",
   title: "Partner",
-  company: "Sequoia Ventures"
+  company: ""
 };
 
 export const ProofAndCTA = () => {
