@@ -27,7 +27,7 @@ export default function Investors() {
   const [email, setEmail] = useState("");
 
   const handleEmailFounder = () => {
-    window.location.href = "mailto:founder@windshift.ai";
+    window.location.href = "mailto:founder@windshift.io";
   };
 
   const handleRequestDeck = () => {

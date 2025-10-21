@@ -54,12 +54,12 @@ export const Hero = () => {
           </h1>
           
           {/* Subhead */}
-          <p className="text-lg md:text-xl text-primary-foreground">
-            Cut diligence costs by 50% <span className="text-sm">(based on task-by-task analysis)</span> while accelerating insights. Launching with operational document intelligence, conversational data analytics, and AI agents - with continuous platform expansion ahead.
+          <p className="text-lg md:text-xl text-primary-foreground text-justify">
+            Cut diligence costs by 50% while accelerating insights. Launching with operational document intelligence, conversational data analytics, and AI agents - with continuous platform expansion ahead.
           </p>
           
           {/* Capability chips */}
-          <div className="flex flex-wrap gap-3 pt-4">
+          <div className="inline-flex flex-col gap-3 pt-4">
             {capabilities.map((capability, index) => <motion.div key={capability} initial={{
             opacity: 0,
             y: 20
@@ -68,8 +68,8 @@ export const Hero = () => {
             y: 0
           }} transition={{
             delay: 0.5 + index * 0.1
-          }}>
-                <Badge variant="secondary" className="px-5 py-2.5 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm">
+          }} className="w-full">
+                <Badge variant="secondary" className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-left w-full whitespace-nowrap">
                   {capability}
                 </Badge>
               </motion.div>)}
@@ -85,15 +85,15 @@ export const Hero = () => {
         }}>
             <Button
               size="lg"
-              className="bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-smooth text-base px-8 py-6"
+              className="bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-smooth text-base px-8 py-6 w-48"
             >
               Request a demo
             </Button>
             <Button
               size="lg"
-              className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6"
+              className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6 w-48"
             >
-              Start demo
+              Try It
             </Button>
           </motion.div>
         </motion.div>

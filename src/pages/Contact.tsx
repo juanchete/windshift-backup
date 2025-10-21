@@ -66,7 +66,7 @@ export default function Contact() {
                 Get in Touch
               </h1>
               <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
-                Request a demo, book a pilot scoping, or just say hello. We're here to help.
+                Request a demo, try the platofrm, or just say hello. We're here to help.
               </p>
             </motion.div>
           </div>
@@ -97,10 +97,10 @@ export default function Contact() {
                         Email Us
                       </h3>
                       <a
-                        href="mailto:hello@windshift.ai"
+                        href="mailto:hello@windshift.io"
                         className="text-secondary hover:text-secondary/80 transition-colors"
                       >
-                        hello@windshift.ai
+                        hello@windshift.io
                       </a>
                     </div>
                   </Card>

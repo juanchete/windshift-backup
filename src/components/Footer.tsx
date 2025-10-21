@@ -41,7 +41,7 @@ export const Footer = () => {
               </li>
               <li>
                 <a href="/signin" className="text-primary-foreground/80 hover:text-primary-foreground transition-colors">
-                  Start Demo
+                  Try It
                 </a>
               </li>
             </ul>

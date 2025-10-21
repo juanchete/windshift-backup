@@ -377,8 +377,8 @@ This document outlines all the information needed from the client to complete th
 - **Q8.4.2:** Support: email, portal link?
 - **Q8.4.3:** Partnerships: email?
 - **Q8.4.4:** Press/Media: email?
-- **Q8.4.5:** Security: security@windshift.ai?
-- **Q8.4.6:** Careers: careers@windshift.ai?
+- **Q8.4.5:** Security: security@windshift.io?
+- **Q8.4.6:** Careers: careers@windshift.io?
 
 #### 8.5 Social Media
 - **Q8.5.1:** LinkedIn company page?
@@ -465,7 +465,7 @@ This document outlines all the information needed from the client to complete th
 - **Q11.1.3:** Messaging for different personas (investors, PE firms, analysts)?
 
 #### 11.2 Calls-to-Action
-- **Q11.2.1:** Primary CTA across site? ("Request a demo", "Start demo", "Contact Sales"?)
+- **Q11.2.1:** Primary CTA across site? ("Request a demo", "Try It", "Contact Sales"?)
 - **Q11.2.2:** CTA destinations/forms?
 - **Q11.2.3:** Any A/B testing on CTAs?
 

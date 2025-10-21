@@ -119,8 +119,8 @@ export default function Terms() {
                   <h2 className="text-2xl font-heading text-primary mb-4">Contact Us</h2>
                   <p className="text-muted-foreground leading-relaxed">
                     If you have questions about these Terms, please contact us at{" "}
-                    <a href="mailto:legal@windshift.ai" className="text-secondary hover:text-secondary/80 transition-colors">
-                      legal@windshift.ai
+                    <a href="mailto:legal@windshift.io" className="text-secondary hover:text-secondary/80 transition-colors">
+                      legal@windshift.io
                     </a>
                   </p>
                 </div>

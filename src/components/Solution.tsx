@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { ArrowRight, Bot, User, BookOpen } from "lucide-react";
+import { ShoppingCart, Users, Database, FileText } from "lucide-react";
 import solutionBackground from "@/assets/solution-background.png";
 
 export const Solution = () => {
@@ -34,76 +34,82 @@ export const Solution = () => {
             </p>
           </motion.div>
           
-          {/* Collaborative workspace diagram */}
+          {/* Three Pillars and Foundation Architecture */}
           <motion.div
-            className="relative"
+            className="relative max-w-4xl mx-auto"
             initial={{ opacity: 0, scale: 0.9 }}
             animate={isInView ? { opacity: 1, scale: 1 } : {}}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            <div className="flex flex-col md:flex-row items-center justify-center gap-8">
-              {/* Agent */}
-              <motion.div
-                className="relative"
-                initial={{ opacity: 0, x: -50 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ delay: 0.6 }}
-              >
-                <div className="bg-white rounded-2xl shadow-elegant p-8 space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary mx-auto flex items-center justify-center">
-                    <Bot className="w-8 h-8 text-white" />
+            <div className="flex flex-col items-center">
+              {/* Three Pillars */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mb-8">
+                {/* Pillar 1: WindShift Exchange */}
+                <motion.div
+                  className="relative"
+                  initial={{ opacity: 0, y: -30 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.6, duration: 0.6 }}
+                >
+                  <div className="bg-white rounded-t-2xl shadow-elegant p-6 space-y-4 border-4 border-b-0 border-secondary h-64 flex flex-col items-center justify-center">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                      <ShoppingCart className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="font-heading text-xl text-primary font-bold text-center">WindShift Exchange</h3>
+                    <p className="text-sm text-muted-foreground text-center">Access external vendors and WindShift data sources</p>
                   </div>
-                  <p className="font-heading text-lg text-primary font-bold">Agent</p>
-                </div>
-              </motion.div>
-              
-              {/* Arrow */}
+                </motion.div>
+
+                {/* Pillar 2: WindShift Workspace */}
+                <motion.div
+                  className="relative"
+                  initial={{ opacity: 0, y: -30 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 0.8, duration: 0.6 }}
+                >
+                  <div className="bg-white rounded-t-2xl shadow-elegant p-6 space-y-4 border-4 border-b-0 border-secondary h-64 flex flex-col items-center justify-center">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                      <Users className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="font-heading text-xl text-primary font-bold text-center">WindShift Workspace</h3>
+                    <p className="text-sm text-muted-foreground text-center">Orchestrate workflows with agent teams and domain-specific tools</p>
+                  </div>
+                </motion.div>
+
+                {/* Pillar 3: Project Knowledge Base */}
+                <motion.div
+                  className="relative"
+                  initial={{ opacity: 0, y: -30 }}
+                  animate={isInView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ delay: 1.0, duration: 0.6 }}
+                >
+                  <div className="bg-white rounded-t-2xl shadow-elegant p-6 space-y-4 border-4 border-b-0 border-secondary h-64 flex flex-col items-center justify-center">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                      <Database className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="font-heading text-xl text-primary font-bold text-center">Project Knowledge Base</h3>
+                    <p className="text-sm text-muted-foreground text-center">Centralized repository for documents and insights</p>
+                  </div>
+                </motion.div>
+              </div>
+
+              {/* Foundation Base */}
               <motion.div
-                className="relative flex items-center"
-                initial={{ opacity: 0 }}
-                animate={isInView ? { opacity: 1 } : {}}
-                transition={{ delay: 0.8 }}
-              >
-                <ArrowRight className="w-12 h-12 text-secondary" />
-              </motion.div>
-              
-              {/* Human Reviewer */}
-              <motion.div
-                className="relative"
-                initial={{ opacity: 0, y: 50 }}
+                className="w-full"
+                initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 1 }}
+                transition={{ delay: 1.2, duration: 0.6 }}
               >
-                <div className="bg-white rounded-2xl shadow-elegant p-8 space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary mx-auto flex items-center justify-center">
-                    <User className="w-8 h-8 text-white" />
+                <div className="bg-gradient-to-r from-primary to-secondary rounded-2xl shadow-2xl p-8 space-y-4">
+                  <div className="flex flex-col md:flex-row items-center justify-center gap-6">
+                    <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center flex-shrink-0">
+                      <FileText className="w-10 h-10 text-primary" />
+                    </div>
+                    <div className="text-center md:text-left">
+                      <h3 className="font-heading text-2xl text-white font-bold mb-2">Document Intelligence</h3>
+                      <p className="text-white/90">AI-powered document processing, collections management, and agentic retrieval - the foundation layer</p>
+                    </div>
                   </div>
-                  <p className="font-heading text-lg text-primary font-bold">Human Reviewer</p>
-                </div>
-              </motion.div>
-              
-              {/* Arrow */}
-              <motion.div
-                className="relative flex items-center"
-                initial={{ opacity: 0 }}
-                animate={isInView ? { opacity: 1 } : {}}
-                transition={{ delay: 1.2 }}
-              >
-                <ArrowRight className="w-12 h-12 text-secondary" />
-              </motion.div>
-              
-              {/* Knowledge Base */}
-              <motion.div
-                className="relative"
-                initial={{ opacity: 0, x: 50 }}
-                animate={isInView ? { opacity: 1, x: 0 } : {}}
-                transition={{ delay: 1.4 }}
-              >
-                <div className="bg-neutral rounded-2xl shadow-elegant p-8 space-y-4">
-                  <div className="w-16 h-16 rounded-full bg-white mx-auto flex items-center justify-center">
-                    <BookOpen className="w-8 h-8 text-primary" />
-                  </div>
-                  <p className="font-heading text-lg text-primary">Knowledge Base</p>
                 </div>
               </motion.div>
             </div>

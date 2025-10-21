@@ -17,7 +17,7 @@ From intake to IC — one workspace for sourcing, analysis, and board-ready outp
 
 **CTA Buttons:**
 - Request a demo
-- Start demo
+- Try It
 
 ---
 
@@ -311,7 +311,7 @@ Early Access is live — start the demo today
 
 **CTA Buttons:**
 - Sign in
-- Start demo
+- Try It
 
 ---
 

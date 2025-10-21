@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { MagneticButton } from "./MagneticButton";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import logoHorizontal from "@/assets/logo-horizontal-white.svg";
+import windshiftWordmark from "@/assets/windshift-wordmark-white.png";
 
 const navLinks = [
   { label: "Platform", href: "/platform" },
@@ -34,7 +34,7 @@ export const Navigation = () => {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link to="/" className="flex items-center">
-              <img src={logoHorizontal} alt="WindShift" className="h-8" />
+              <img src={windshiftWordmark} alt="WindShift" className="h-8" />
             </Link>
 
             {/* Desktop Navigation */}
@@ -68,7 +68,7 @@ export const Navigation = () => {
                   className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold"
                   magneticStrength={0.3}
                 >
-                  Start demo
+                  Try It
                 </MagneticButton>
               </a>
             </div>
@@ -119,7 +119,7 @@ export const Navigation = () => {
                   </Link>
                   <a href="https://windshift-landing.vercel.app/" target="_blank" rel="noopener noreferrer" onClick={() => setMobileMenuOpen(false)}>
                     <Button className="w-full bg-neutral hover:bg-neutral/90 text-primary font-semibold">
-                      Start demo
+                      Try It
                     </Button>
                   </a>
                 </div>

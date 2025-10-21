@@ -24,9 +24,9 @@ export const Problem = () => {
       detail: "Compliance teams struggle to prove accuracy and integrity."
     },
     {
-      stat: "2-3 weeks",
-      description: "longer wait for investment committees",
-      detail: "Slower, uneven quality delays key decisions."
+      stat: "Delays & Quality Issues",
+      description: "impact key investment decisions",
+      detail: "Slower processes and inconsistent outputs hurt deal execution."
     }
   ];
   

@@ -1,43 +1,20 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { ParticleSystem } from "./ParticleSystem";
 import proofCtaBackground from "@/assets/proof-cta-background.png";
 
-const testimonials = [
-  {
-    quote: "We cut document processing time from 3 days to 4 hours. The Knowledge Base alone is worth it.",
-    author: "Sarah Mitchell",
-    title: "Managing Director",
-    company: "Benchmark Capital"
-  },
-  {
-    quote: "Finally, a platform that understands how diligence actually works. Built by people who've been in the trenches.",
-    author: "James Chen",
-    title: "Partner",
-    company: "Sequoia Ventures"
-  },
-  {
-    quote: "Reduced vendor coordination from 40% of our time to less than 10%. We can focus on actual analysis now.",
-    author: "Alexandra Davis",
-    title: "VP of Operations",
-    company: "Insight Advisory"
-  }
-];
+const testimonial = {
+  quote: "Finally, a platform that understands how diligence actually works. Built by people who've been in the trenches.",
+  author: "James Chen",
+  title: "Partner",
+  company: "Sequoia Ventures"
+};
 
 export const ProofAndCTA = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
-  
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-    }, 6000);
-    
-    return () => clearInterval(interval);
-  }, []);
   
   return (
     <section ref={ref} className="relative min-h-[60vh] flex items-center bg-primary overflow-hidden">
@@ -52,72 +29,22 @@ export const ProofAndCTA = () => {
       
       <div className="container mx-auto px-6 py-16 relative z-10">
         <div className="max-w-5xl mx-auto space-y-12">
-          {/* Social proof */}
+          {/* Testimonial */}
           <motion.div
-            className="text-center space-y-8"
+            className="flex flex-col items-center justify-center text-center px-4"
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8 }}
           >
-            <h3 className="text-3xl text-white font-heading tracking-wide">
-              Trusted by decisive teams
-            </h3>
-            
-            {/* Logo grid placeholder */}
-            <div className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center opacity-50">
-              {[...Array(6)].map((_, i) => (
-                <div
-                  key={i}
-                  className="h-12 bg-white/10 rounded-lg flex items-center justify-center"
-                >
-                  <div className="w-3/4 h-1/2 bg-white/20 rounded" />
-                </div>
-              ))}
-            </div>
-          </motion.div>
-          
-          {/* Testimonial carousel */}
-          <motion.div
-            className="relative min-h-[200px] flex items-center justify-center"
-            initial={{ opacity: 0 }}
-            animate={isInView ? { opacity: 1 } : {}}
-            transition={{ duration: 0.8, delay: 0.3 }}
-          >
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={index}
-                className="absolute inset-0 flex flex-col items-center justify-center text-center px-4"
-                initial={{ opacity: 0 }}
-                animate={{
-                  opacity: currentTestimonial === index ? 1 : 0,
-                  scale: currentTestimonial === index ? 1 : 0.95
-                }}
-                transition={{ duration: 0.4 }}
-              >
-                <blockquote className="space-y-4">
-                  <p className="text-xl md:text-2xl text-white leading-relaxed">
-                    "{testimonial.quote}"
-                  </p>
-                  <footer className="text-base text-white">
-                    <span className="block font-heading">— {testimonial.author}</span>
-                    <span className="block">{testimonial.title}, {testimonial.company}</span>
-                  </footer>
-                </blockquote>
-              </motion.div>
-            ))}
-            
-            {/* Dot indicators */}
-            <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 flex gap-2">
-              {testimonials.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentTestimonial(index)}
-                  className={`w-2 h-2 rounded-full transition-smooth ${
-                    index === currentTestimonial ? "bg-neutral w-8" : "bg-white/30"
-                  }`}
-                />
-              ))}
-            </div>
+            <blockquote className="space-y-4">
+              <p className="text-xl md:text-2xl text-white leading-relaxed">
+                "{testimonial.quote}"
+              </p>
+              <footer className="text-base text-white">
+                <span className="block font-heading">— {testimonial.author}</span>
+                <span className="block">{testimonial.title}, {testimonial.company}</span>
+              </footer>
+            </blockquote>
           </motion.div>
           
           {/* Final CTA */}
@@ -125,24 +52,25 @@ export const ProofAndCTA = () => {
             className="text-center space-y-6 pt-8"
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.6 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
           >
             <h2 className="text-2xl md:text-4xl text-white leading-tight">
               Ready to transform your diligence workflow?
             </h2>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
+
               <Button
                 size="lg"
-                className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6 font-semibold"
+                className="bg-secondary text-white hover:bg-secondary/90 transition-smooth text-base px-8 py-6 font-semibold w-48"
               >
-                Start Demo
+                Request Demo
               </Button>
               <Button
                 size="lg"
-                className="bg-secondary text-white hover:bg-secondary/90 transition-smooth text-base px-8 py-6 font-semibold"
+                className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6 font-semibold w-48"
               >
-                Request Demo
+                Try It
               </Button>
             </div>
           </motion.div>

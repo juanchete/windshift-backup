@@ -21,6 +21,7 @@ import {
 import problemBackground from "@/assets/problem-background.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
 import { ParticleSystem } from "@/components/ParticleSystem";
+import { Button } from "@/components/ui/button";
 
 const customerSegments = [
   {
@@ -317,18 +318,19 @@ export default function Customers() {
                           </p>
                         </div>
                         <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
-                          <a
-                            href="/contact"
-                            className="inline-flex items-center justify-center px-8 py-3 bg-secondary text-secondary-foreground rounded-lg hover:bg-secondary/90 transition-smooth font-semibold shadow-elegant hover:shadow-hover"
-                          >
-                            Request a demo
-                          </a>
-                          <a
-                            href="/signin"
-                            className="inline-flex items-center justify-center px-8 py-3 bg-accent text-accent-foreground rounded-lg hover:bg-accent/90 transition-smooth font-semibold shadow-elegant hover:shadow-hover"
-                          >
-                            Start demo
-                          </a>
+                          
+            <Button
+              size="lg"
+              className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6 w-48"
+            >
+              Try It
+            </Button>
+            <Button
+              size="lg"
+              className="bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-smooth text-base px-8 py-6 w-48"
+            >
+              Request a demo
+            </Button>
                         </div>
                       </div>
                     </Card>

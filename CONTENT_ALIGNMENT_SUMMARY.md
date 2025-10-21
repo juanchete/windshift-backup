@@ -128,7 +128,7 @@ This document summarizes the nomenclature alignment between the landing page and
 - No content yet - needs to be populated
 
 **Recommendations:**
-- CTAs: "Request a demo" and "Start demo" (from landing page)
+- CTAs: "Request a demo" and "Try It" (from landing page)
 - Form should ask about diligence challenges
 - Emphasize responsive support (aligns with "decisive teams")
 

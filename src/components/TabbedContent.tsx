@@ -2,57 +2,13 @@ import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Slider } from "@/components/ui/slider";
 import {
   Calculator,
-  ShoppingCart,
-  Users,
-  Database,
-  FileText,
-  Rocket
+  Users
 } from "lucide-react";
 import whatYouGetBackground from "@/assets/what-you-get-background.png";
 import { ScrollArrows } from "@/components/ScrollArrows";
-
-interface ICapability {
-  icon: any;
-  title: string;
-  description: string;
-  badge: string;
-  badgeVariant: "success" | "beta" | "horizon";
-}
-
-const capabilities: ICapability[] = [
-  {
-    icon: ShoppingCart,
-    title: "WindShift Exchange",
-    description: "Access external vendors and WindShift data sources. Seamlessly integrate third-party data and services into your workflow.",
-    badge: "Available now",
-    badgeVariant: "success"
-  },
-  {
-    icon: Users,
-    title: "WindShift Workspace",
-    description: "Orchestrate workflows with agent teams and domain-specific tools. Collaborative intelligence at scale.",
-    badge: "Available now",
-    badgeVariant: "success"
-  },
-  {
-    icon: Database,
-    title: "Project Knowledge Base",
-    description: "Centralized repository for documents and insights. Your institutional memory, always accessible.",
-    badge: "Available now",
-    badgeVariant: "success"
-  },
-  {
-    icon: FileText,
-    title: "Document Intelligence",
-    description: "AI-powered document processing, collections management, and agentic retrieval. Extract insights automatically.",
-    badge: "Available now",
-    badgeVariant: "success"
-  }
-];
 
 export const TabbedContent = () => {
   const ref = useRef(null);
@@ -69,9 +25,8 @@ export const TabbedContent = () => {
   const costSavings = Math.round((dealSize[0] * vendorCount[0] * 0.15));
 
   const sections = [
-    { id: "capabilities", icon: Rocket, title: "Capabilities" },
     { id: "roi", icon: Calculator, title: "ROI Calculator" },
-    { id: "pilot", icon: Users, title: "Start a Pilot" },
+    { id: "demo", icon: Users, title: "Get Started" },
   ];
 
   // Track scroll position to update current panel
@@ -121,95 +76,7 @@ export const TabbedContent = () => {
           className="h-full overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory"
         >
           <div className="flex h-full">
-            {/* Panel 1: Capabilities */}
-            <motion.div
-              className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
-              initial={{ opacity: 0 }}
-              animate={isInView ? { opacity: 1 } : {}}
-              transition={{ delay: 0, duration: 0.6 }}
-            >
-              <div className="max-w-7xl w-full mx-auto flex flex-col h-full justify-start sm:justify-center">
-                {/* Header */}
-                <div className="text-center mb-8 sm:mb-12">
-                  <motion.div
-                    className="flex items-center justify-center gap-4 mb-6"
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : {}}
-                    transition={{ duration: 0.8 }}
-                  >
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl bg-primary/10 flex items-center justify-center">
-                      <Rocket className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-primary" />
-                    </div>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl text-primary font-heading">
-                      What you get
-                    </h2>
-                  </motion.div>
-                  <p className="text-lg sm:text-xl text-muted-foreground">
-                    Four core capabilities, all in one workspace
-                  </p>
-                </div>
-
-                {/* Capabilities Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-                  {capabilities.map((capability, index) => {
-                    const Icon = capability.icon;
-                    return (
-                      <motion.div
-                        key={capability.title}
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={isInView ? { opacity: 1, y: 0 } : {}}
-                        transition={{ delay: 0.1 + index * 0.1, duration: 0.6 }}
-                      >
-                        <Card className="h-full p-4 sm:p-6 flex flex-col shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-secondary/10 flex items-center justify-center mb-4">
-                            <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-secondary" />
-                          </div>
-                          <h3 className="text-lg sm:text-xl font-heading text-primary mb-3">
-                            {capability.title}
-                          </h3>
-                          <p className="text-sm text-muted-foreground leading-relaxed mb-4 flex-grow">
-                            {capability.description}
-                          </p>
-                          <Badge
-                            className={`w-fit ${
-                              capability.badgeVariant === "success"
-                                ? "bg-gradient-to-r from-primary to-secondary text-white"
-                                : capability.badgeVariant === "beta"
-                                ? "bg-secondary text-white"
-                                : "bg-muted text-muted-foreground"
-                            }`}
-                          >
-                            {capability.badge}
-                          </Badge>
-                        </Card>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-
-                {/* Page Indicators */}
-                <div className="flex items-center justify-center gap-2 mt-8 sm:mt-12">
-                  {sections.map((_, idx) => (
-                    <div
-                      key={idx}
-                      className={`h-1.5 sm:h-2 rounded-full transition-all ${
-                        idx === 0
-                          ? "w-6 sm:w-8 bg-primary"
-                          : "w-1.5 sm:w-2 bg-primary/30"
-                      }`}
-                    />
-                  ))}
-                </div>
-
-                {/* Scroll Hint */}
-                <div className="text-center mt-4 sm:mt-6 text-muted-foreground text-xs sm:text-sm animate-pulse">
-                  <span className="hidden sm:inline">Scroll horizontally →</span>
-                  <span className="sm:hidden">Swipe horizontally →</span>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Panel 2: ROI Calculator */}
+            {/* Panel 1: ROI Calculator */}
             <motion.div
               className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
               initial={{ opacity: 0 }}
@@ -338,7 +205,7 @@ export const TabbedContent = () => {
                     <div
                       key={idx}
                       className={`h-1.5 sm:h-2 rounded-full transition-all ${
-                        idx === 1
+                        idx === 0
                           ? "w-6 sm:w-8 bg-primary"
                           : "w-1.5 sm:w-2 bg-primary/30"
                       }`}
@@ -348,7 +215,7 @@ export const TabbedContent = () => {
               </div>
             </motion.div>
 
-            {/* Panel 3: Pilot */}
+            {/* Panel 2: Get Started */}
             <motion.div
               className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
               initial={{ opacity: 0 }}
@@ -363,24 +230,24 @@ export const TabbedContent = () => {
                         <Users className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-accent" />
                       </div>
                       <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-primary leading-tight font-heading">
-                        Start with a scoped <span className="text-accent">pilot.</span>
+                        Start with a <span className="text-accent">structured demo.</span>
                       </h2>
                     </div>
 
                     <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
-                      Bring a live deal or a proof dataset. We configure a lane and ship outputs fast.
+                      Get up and running quickly with our B2B SaaS platform. No complex setup required.
                     </p>
                   </div>
 
-                  {/* Pilot Process Cards */}
+                  {/* Getting Started Process Cards */}
                   <div className="grid sm:grid-cols-3 gap-4 sm:gap-6">
                     <Card className="p-4 sm:p-6 space-y-4 text-left shadow-elegant hover:shadow-hover transition-smooth">
                       <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-heading text-lg sm:text-xl">
                         1
                       </div>
-                      <h3 className="text-lg sm:text-xl font-heading text-primary">Define Scope</h3>
+                      <h3 className="text-lg sm:text-xl font-heading text-primary">Book a Demo</h3>
                       <p className="text-sm text-muted-foreground">
-                        Choose a live deal or representative dataset. We work with your team to define clear success criteria.
+                        Schedule a personalized walkthrough to see how WindShift fits your diligence workflow.
                       </p>
                     </Card>
 
@@ -388,9 +255,9 @@ export const TabbedContent = () => {
                       <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-heading text-lg sm:text-xl">
                         2
                       </div>
-                      <h3 className="text-lg sm:text-xl font-heading text-primary">Configure & Launch</h3>
+                      <h3 className="text-lg sm:text-xl font-heading text-primary">Quick Onboarding</h3>
                       <p className="text-sm text-muted-foreground">
-                        Our team sets up your workspace, configures workflows, and trains your analysts in under 2 weeks.
+                        Get your team up to speed with guided setup and intuitive workflows designed for rapid adoption.
                       </p>
                     </Card>
 
@@ -398,15 +265,15 @@ export const TabbedContent = () => {
                       <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent font-heading text-lg sm:text-xl">
                         3
                       </div>
-                      <h3 className="text-lg sm:text-xl font-heading text-primary">Deliver Results</h3>
+                      <h3 className="text-lg sm:text-xl font-heading text-primary">Start Analyzing</h3>
                       <p className="text-sm text-muted-foreground">
-                        Get board-ready outputs and measure impact. Expand to additional deal teams based on proven results.
+                        Begin using WindShift immediately to accelerate your diligence process and gain insights faster.
                       </p>
                     </Card>
                   </div>
 
                   <p className="text-center text-muted-foreground text-sm sm:text-base pt-4">
-                    Most pilots show measurable impact within 30 days
+                    Most teams are productive within days, not weeks
                   </p>
                 </div>
 
@@ -416,7 +283,7 @@ export const TabbedContent = () => {
                     <div
                       key={idx}
                       className={`h-1.5 sm:h-2 rounded-full transition-all ${
-                        idx === 2
+                        idx === 1
                           ? "w-6 sm:w-8 bg-primary"
                           : "w-1.5 sm:w-2 bg-primary/30"
                       }`}
