@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useEffect } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ScrollArrows } from "@/components/ScrollArrows";
+import { GSAPProgressBar } from "@/components/GSAPProgressBar";
 import {
   Building2,
   TrendingUp,
@@ -22,6 +23,8 @@ import problemBackground from "@/assets/problem-background.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
 import { ParticleSystem } from "@/components/ParticleSystem";
 import { Button } from "@/components/ui/button";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const customerSegments = [
   {
@@ -107,38 +110,49 @@ const customerSegments = [
 ];
 
 export default function Customers() {
-  const ref = useRef(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.1 });
-  const [currentPanel, setCurrentPanel] = useState(0);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
+    const wrapper = wrapperRef.current;
+    const container = containerRef.current;
+    if (!wrapper || !container) return;
 
-    const handleScroll = () => {
-      const scrollLeft = container.scrollLeft;
-      const panelWidth = container.clientWidth;
-      const newPanel = Math.round(scrollLeft / panelWidth);
-      setCurrentPanel(newPanel);
-    };
+    const sectionsArray = gsap.utils.toArray<HTMLElement>(".customer-section");
 
-    container.addEventListener("scroll", handleScroll);
-    return () => container.removeEventListener("scroll", handleScroll);
-  }, []);
+    const ctx = gsap.context(() => {
+      const scrollTween = gsap.to(sectionsArray, {
+        xPercent: -100 * (sectionsArray.length - 1),
+        ease: "none",
+        scrollTrigger: {
+          trigger: wrapper,
+          pin: true,
+          scrub: 1,
+          end: () => `+=${container.offsetWidth}`,
+          invalidateOnRefresh: true,
+        },
+      });
 
-  const handleNavigate = (direction: "prev" | "next") => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    const panelWidth = container.clientWidth;
-    const targetPanel = direction === "next" ? currentPanel + 1 : currentPanel - 1;
-
-    container.scrollTo({
-      left: targetPanel * panelWidth,
-      behavior: "smooth"
+      sectionsArray.forEach((section) => {
+        const animElements = section.querySelectorAll(".anim");
+        gsap.from(animElements, {
+          y: -130,
+          opacity: 0,
+          duration: 2,
+          ease: "elastic.out(1, 0.5)",
+          stagger: 0.1,
+          scrollTrigger: {
+            trigger: section,
+            containerAnimation: scrollTween,
+            start: "left center",
+            toggleActions: "play none none reverse",
+          },
+        });
+      });
     });
-  };
+
+    return () => ctx.revert();
+  }, []);
 
   return (
     <>
@@ -172,35 +186,32 @@ export default function Customers() {
           </div>
         </section>
 
-        {/* Horizontal Snap Scroll Customer Segments */}
-        <section ref={ref} className="relative min-h-screen bg-white">
+        {/* GSAP Horizontal Scroll Customer Segments */}
+        <section id="customers-scroll" className="relative bg-white overflow-hidden">
           <div
-            className="absolute inset-0 bg-cover bg-center opacity-20"
+            className="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none"
             style={{ backgroundImage: `url(${problemBackground})` }}
           />
 
-          <ScrollArrows currentIndex={currentPanel} totalCount={customerSegments.length + 1} variant="light" onNavigate={handleNavigate} />
+          <GSAPProgressBar
+            triggerId="customers-scroll"
+            variant="light"
+            position="top"
+          />
 
-          <div className="relative z-10 h-screen">
-            <div
-              ref={scrollContainerRef}
-              className="h-full overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory"
-            >
-              <div className="flex h-full">
+          <div ref={wrapperRef} className="relative">
+            <div ref={containerRef} className="flex" style={{ width: `${(customerSegments.length + 1) * 100}vw` }}>
                 {customerSegments.map((segment, segmentIndex) => {
                   const Icon = segment.icon;
 
                   return (
-                    <motion.div
+                    <div
                       key={segment.title}
-                      className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
-                      initial={{ opacity: 0 }}
-                      animate={isInView ? { opacity: 1 } : {}}
-                      transition={{ delay: segmentIndex * 0.1, duration: 0.6 }}
+                      className="customer-section w-screen h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
                     >
                       <div className="max-w-4xl w-full mx-auto flex flex-col h-full justify-start sm:justify-center">
                         {/* Segment Header */}
-                        <div className="flex items-center justify-center gap-4 mb-6 sm:mb-8">
+                        <div className="flex items-center justify-center gap-4 mb-6 sm:mb-8 anim">
                           <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                             <Icon className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-primary" />
                           </div>
@@ -209,12 +220,12 @@ export default function Customers() {
                           </h2>
                         </div>
 
-                        <p className="text-base sm:text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-6 sm:mb-8">
+                        <p className="text-base sm:text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-6 sm:mb-8 anim">
                           {segment.description}
                         </p>
 
                         {/* Content Card */}
-                        <Card className="p-6 sm:p-8 space-y-6 shadow-elegant hover:shadow-hover transition-smooth">
+                        <Card className="p-6 sm:p-8 space-y-6 shadow-elegant hover:shadow-hover transition-smooth anim">
                           {/* Benefits */}
                           <div className="space-y-4">
                             <h3 className="text-lg sm:text-xl font-heading text-primary">
@@ -222,18 +233,15 @@ export default function Customers() {
                             </h3>
                             <div className="space-y-3">
                               {segment.benefits.map((benefit, idx) => (
-                                <motion.div
+                                <div
                                   key={idx}
                                   className="flex gap-3"
-                                  initial={{ opacity: 0, x: -20 }}
-                                  animate={isInView ? { opacity: 1, x: 0 } : {}}
-                                  transition={{ delay: 0.2 + idx * 0.1, duration: 0.6 }}
                                 >
                                   <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
                                   <span className="text-sm sm:text-base text-muted-foreground">
                                     {benefit}
                                   </span>
-                                </motion.div>
+                                </div>
                               ))}
                             </div>
                           </div>
@@ -247,12 +255,7 @@ export default function Customers() {
                               {segment.capabilities.map((cap, idx) => {
                                 const CapIcon = cap.icon;
                                 return (
-                                  <motion.div
-                                    key={idx}
-                                    initial={{ opacity: 0, scale: 0.8 }}
-                                    animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                                    transition={{ delay: 0.4 + idx * 0.1, duration: 0.4 }}
-                                  >
+                                  <div key={idx}>
                                     <Badge
                                       variant="outline"
                                       className="flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2"
@@ -263,7 +266,7 @@ export default function Customers() {
                                         <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-secondary" />
                                       )}
                                     </Badge>
-                                  </motion.div>
+                                  </div>
                                 );
                               })}
                             </div>
@@ -287,24 +290,19 @@ export default function Customers() {
                         {/* Scroll Hint */}
                         {segmentIndex === 0 && (
                           <div className="text-center mt-4 sm:mt-6 text-muted-foreground text-xs sm:text-sm animate-pulse">
-                            <span className="hidden sm:inline">Scroll horizontally →</span>
-                            <span className="sm:hidden">Swipe horizontally →</span>
+                            <span className="hidden sm:inline">Scroll to explore →</span>
+                            <span className="sm:hidden">Swipe to explore →</span>
                           </div>
                         )}
                       </div>
-                    </motion.div>
+                    </div>
                   );
                 })}
 
                 {/* Final CTA Panel */}
-                <motion.div
-                  className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
-                  initial={{ opacity: 0 }}
-                  animate={isInView ? { opacity: 1 } : {}}
-                  transition={{ delay: 0.5, duration: 0.6 }}
-                >
+                <div className="customer-section w-screen h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto">
                   <div className="max-w-3xl w-full mx-auto flex flex-col h-full justify-start sm:justify-center">
-                    <Card className="p-6 sm:p-8 md:p-10 lg:p-12 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20 shadow-elegant">
+                    <Card className="p-6 sm:p-8 md:p-10 lg:p-12 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20 shadow-elegant anim">
                       <div className="flex flex-col items-center text-center gap-4 sm:gap-6">
                         <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-secondary/10 flex items-center justify-center">
                           <CheckCircle2 className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-secondary" />
@@ -349,8 +347,7 @@ export default function Customers() {
                       ))}
                     </div>
                   </div>
-                </motion.div>
-              </div>
+                </div>
             </div>
           </div>
         </section>

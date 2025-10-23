@@ -388,24 +388,24 @@ export default function Capabilities() {
                   return (
                     <motion.div
                       key={group.groupTitle}
-                      className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
+                      className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-4 overflow-y-auto"
                       initial={{ opacity: 0 }}
                       animate={isInView ? { opacity: 1 } : {}}
                       transition={{ delay: groupIndex * 0.1, duration: 0.6 }}
                     >
-                      <div className="max-w-6xl w-full mx-auto flex flex-col h-full justify-start sm:justify-center">
+                      <div className="max-w-6xl w-full mx-auto flex flex-col h-full justify-center">
                         {/* Group Header */}
-                        <div className="flex items-center justify-center gap-4 mb-6 sm:mb-8">
-                          <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                            <GroupIcon className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-primary" />
+                        <div className="flex items-center justify-center gap-3 mb-4">
+                          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <GroupIcon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                           </div>
-                          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-primary font-heading">
+                          <h2 className="text-xl sm:text-2xl md:text-3xl text-primary font-heading">
                             {group.groupTitle}
                           </h2>
                         </div>
 
                         {/* Capabilities Grid */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 md:gap-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                           {group.capabilities.map((capability, capIndex) => {
                             const Icon = capability.icon;
                             return (
@@ -418,21 +418,21 @@ export default function Capabilities() {
                                   duration: 0.6,
                                 }}
                               >
-                                <Card className="h-full p-4 sm:p-5 md:p-6 space-y-3 sm:space-y-4 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                                  <div className="w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-lg bg-secondary/10 flex items-center justify-center">
-                                    <Icon className="w-5 h-5 sm:w-5.5 sm:h-5.5 md:w-6 md:h-6 text-secondary" />
+                                <Card className="h-full p-3 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                  <div className="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center">
+                                    <Icon className="w-4 h-4 text-secondary" />
                                   </div>
 
-                                  <h3 className="text-lg sm:text-xl font-heading text-primary">
+                                  <h3 className="text-base font-heading text-primary">
                                     {capability.title}
                                   </h3>
 
-                                  <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
+                                  <p className="text-muted-foreground text-xs leading-snug">
                                     {capability.description}
                                   </p>
 
                                   <Badge
-                                    className={`w-fit ${
+                                    className={`w-fit text-xs ${
                                       capability.badgeVariant === "available"
                                         ? "bg-gradient-to-r from-primary to-secondary text-white"
                                         : capability.badgeVariant === "preview"
@@ -449,14 +449,14 @@ export default function Capabilities() {
                         </div>
 
                         {/* Page Indicator */}
-                        <div className="flex items-center justify-center gap-2 mt-6 sm:mt-8">
+                        <div className="flex items-center justify-center gap-2 mt-4">
                           {capabilityGroups.map((_, idx) => (
                             <div
                               key={idx}
-                              className={`h-1.5 sm:h-2 rounded-full transition-all ${
+                              className={`h-1.5 rounded-full transition-all ${
                                 idx === groupIndex
-                                  ? "w-6 sm:w-8 bg-primary"
-                                  : "w-1.5 sm:w-2 bg-primary/30"
+                                  ? "w-6 bg-primary"
+                                  : "w-1.5 bg-primary/30"
                               }`}
                             />
                           ))}
@@ -464,7 +464,7 @@ export default function Capabilities() {
 
                         {/* Scroll Hint */}
                         {groupIndex === 0 && (
-                          <div className="text-center mt-4 sm:mt-6 text-muted-foreground text-xs sm:text-sm animate-pulse">
+                          <div className="text-center mt-3 text-muted-foreground text-xs animate-pulse">
                             <span className="hidden sm:inline">Scroll horizontally →</span>
                             <span className="sm:hidden">Swipe horizontally →</span>
                           </div>
@@ -476,22 +476,22 @@ export default function Capabilities() {
 
                 {/* Final Callout Panel */}
                 <motion.div
-                  className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
+                  className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-4 overflow-y-auto"
                   initial={{ opacity: 0 }}
                   animate={isInView ? { opacity: 1 } : {}}
                   transition={{ delay: 0.4, duration: 0.6 }}
                 >
-                  <div className="max-w-3xl w-full mx-auto flex flex-col h-full justify-start sm:justify-center">
-                    <Card className="p-6 sm:p-8 md:p-10 lg:p-12 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20">
-                      <div className="flex flex-col items-center text-center gap-4 sm:gap-6">
-                        <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-secondary/10 flex items-center justify-center">
-                          <CheckCircle2 className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-secondary" />
+                  <div className="max-w-3xl w-full mx-auto flex flex-col h-full justify-center">
+                    <Card className="p-6 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20">
+                      <div className="flex flex-col items-center text-center gap-4">
+                        <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
+                          <CheckCircle2 className="w-6 h-6 text-secondary" />
                         </div>
-                        <div className="space-y-3 sm:space-y-4">
-                          <h3 className="text-2xl sm:text-3xl md:text-4xl font-heading text-primary">
+                        <div className="space-y-2">
+                          <h3 className="text-2xl sm:text-3xl font-heading text-primary">
                             Collaboration is visible
                           </h3>
-                          <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed">
+                          <p className="text-muted-foreground text-sm leading-relaxed">
                             Human reviewers and agents leave a trail. Every approval, every edit, every decision is recorded.
                             Approved outputs automatically land in your Project Knowledge Base, creating institutional memory
                             that compounds over time.
@@ -501,14 +501,14 @@ export default function Capabilities() {
                     </Card>
 
                     {/* Page Indicator for Callout */}
-                    <div className="flex items-center justify-center gap-2 mt-6 sm:mt-8">
+                    <div className="flex items-center justify-center gap-2 mt-4">
                       {[...capabilityGroups, { final: true }].map((_, idx) => (
                         <div
                           key={idx}
-                          className={`h-1.5 sm:h-2 rounded-full transition-all ${
+                          className={`h-1.5 rounded-full transition-all ${
                             idx === capabilityGroups.length
-                              ? "w-6 sm:w-8 bg-primary"
-                              : "w-1.5 sm:w-2 bg-primary/30"
+                              ? "w-6 bg-primary"
+                              : "w-1.5 bg-primary/30"
                           }`}
                         />
                       ))}

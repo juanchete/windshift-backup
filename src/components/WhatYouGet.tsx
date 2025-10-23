@@ -1,11 +1,13 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ShoppingCart, Users, Database, FileText } from "lucide-react";
 import whatYouGetBackground from "@/assets/what-you-get-background.png";
-import { ScrollArrows } from "@/components/ScrollArrows";
+import { GSAPProgressBar } from "@/components/GSAPProgressBar";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const capabilities = [
   {
@@ -39,150 +41,168 @@ const capabilities = [
 ];
 
 export const WhatYouGet = () => {
-  const ref = useRef(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
-  const [currentPanel, setCurrentPanel] = useState(0);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  // Track scroll position to update current panel
   useEffect(() => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
+    if (!wrapperRef.current || !containerRef.current) return;
 
-    const handleScroll = () => {
-      const scrollLeft = container.scrollLeft;
-      const panelWidth = container.clientWidth;
-      const newPanel = Math.round(scrollLeft / panelWidth);
-      setCurrentPanel(newPanel);
-    };
+    const wrapper = wrapperRef.current;
+    const sectionsArray = gsap.utils.toArray<HTMLElement>(".capability-section");
 
-    container.addEventListener("scroll", handleScroll);
-    return () => container.removeEventListener("scroll", handleScroll);
+    const ctx = gsap.context(() => {
+      const scrollTween = gsap.to(sectionsArray, {
+        xPercent: -100 * (sectionsArray.length - 1),
+        ease: "none",
+        scrollTrigger: {
+          trigger: wrapper,
+          pin: true,
+          scrub: 1,
+          end: () => `+=${containerRef.current!.offsetWidth}`,
+          invalidateOnRefresh: true
+        }
+      });
+
+      sectionsArray.forEach((section) => {
+        const icon = section.querySelector(".capability-icon");
+        const badge = section.querySelector(".capability-badge");
+        const card = section.querySelector(".capability-card");
+
+        if (icon) {
+          gsap.from(icon, {
+            rotation: -180,
+            scale: 0.5,
+            duration: 1.5,
+            ease: "back.out(1.7)",
+            scrollTrigger: {
+              trigger: section,
+              containerAnimation: scrollTween,
+              start: "left center",
+              toggleActions: "play none none reverse"
+            }
+          });
+        }
+
+        if (badge) {
+          gsap.from(badge, {
+            x: 100,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: section,
+              containerAnimation: scrollTween,
+              start: "left center",
+              toggleActions: "play none none reverse"
+            }
+          });
+        }
+
+        if (card) {
+          gsap.from(card, {
+            y: 80,
+            opacity: 0,
+            duration: 1.5,
+            ease: "elastic.out(1, 0.5)",
+            scrollTrigger: {
+              trigger: section,
+              containerAnimation: scrollTween,
+              start: "left 60%",
+              toggleActions: "play none none reverse"
+            }
+          });
+        }
+      });
+    });
+
+    return () => ctx.revert();
   }, []);
 
-  const handleNavigate = (direction: "prev" | "next") => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    const panelWidth = container.clientWidth;
-    const targetPanel = direction === "next" ? currentPanel + 1 : currentPanel - 1;
-
-    container.scrollTo({
-      left: targetPanel * panelWidth,
-      behavior: "smooth"
-    });
-  };
-
   return (
-    <section className="relative min-h-screen bg-white overflow-hidden">
-      {/* Background image with sail shapes */}
+    <section id="what-you-get-scroll" className="relative bg-white overflow-hidden">
       <div
-        className="absolute inset-0 bg-cover bg-center opacity-40"
+        className="absolute inset-0 bg-cover bg-center opacity-40 pointer-events-none"
         style={{ backgroundImage: `url(${whatYouGetBackground})` }}
       />
 
-      {/* Header */}
+      <GSAPProgressBar
+        triggerId="what-you-get-scroll"
+        variant="light"
+        position="top"
+      />
+
       <div className="container mx-auto px-6 pt-16 pb-8 relative z-10">
-        <motion.div
-          className="text-center max-w-3xl mx-auto space-y-4"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-        >
+        <div className="text-center max-w-3xl mx-auto space-y-4">
           <h2 className="text-4xl md:text-6xl text-primary">What you get</h2>
           <p className="text-xl text-muted-foreground">
             Four core capabilities, all in one workspace
           </p>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Horizontal Snap Scroll Container */}
-      <div ref={ref} className="relative h-[calc(100vh-12rem)]">
-        <ScrollArrows currentIndex={currentPanel} totalCount={capabilities.length} variant="light" onNavigate={handleNavigate} />
+      <div ref={wrapperRef} className="relative">
+        <div ref={containerRef} className="flex" style={{ width: `${capabilities.length * 100}vw` }}>
+          {capabilities.map((capability, capabilityIndex) => {
+            const Icon = capability.icon;
 
-        <div
-          ref={scrollContainerRef}
-          className="h-full overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory"
-        >
-          <div className="flex h-full">
-            {capabilities.map((capability, capabilityIndex) => {
-              const Icon = capability.icon;
-
-              return (
-                <motion.div
-                  key={capability.title}
-                  className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
-                  initial={{ opacity: 0 }}
-                  animate={isInView ? { opacity: 1 } : {}}
-                  transition={{ delay: capabilityIndex * 0.1, duration: 0.6 }}
-                >
-                  <div className="max-w-4xl w-full mx-auto flex flex-col h-full justify-start sm:justify-center">
-                    {/* Icon and Title Header */}
-                    <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
-                      <div className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl bg-secondary/10 flex items-center justify-center mb-6">
-                        <Icon className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-secondary" />
-                      </div>
-                      <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading text-primary mb-4">
-                        {capability.title}
-                      </h3>
+            return (
+              <div
+                key={capability.title}
+                className="capability-section w-screen h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
+              >
+                <div className="max-w-4xl w-full mx-auto flex flex-col h-full justify-center">
+                  <div className="flex flex-col items-center text-center mb-6 sm:mb-8">
+                    <div className="capability-icon w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 rounded-2xl bg-secondary/10 flex items-center justify-center mb-6">
+                      <Icon className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-secondary" />
                     </div>
-
-                    {/* Content Card */}
-                    <Card className="p-6 sm:p-8 md:p-10 space-y-6 shadow-elegant hover:shadow-hover transition-smooth">
-                      {/* Description */}
-                      <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed text-center">
-                        {capability.description}
-                      </p>
-
-                      {/* Badge */}
-                      <div className="flex justify-center">
-                        <Badge
-                          className={`${
-                            capability.badgeVariant === "success"
-                              ? "bg-gradient-to-r from-primary to-secondary text-white"
-                              : capability.badgeVariant === "beta"
-                              ? "bg-secondary text-white"
-                              : "bg-gradient-to-r from-primary to-secondary text-white"
-                          } px-4 py-2 text-sm sm:text-base`}
-                        >
-                          {capability.badge}
-                        </Badge>
-                      </div>
-
-                      {/* Learn more link */}
-                      <div className="flex justify-center pt-4">
-                        <button className="text-secondary font-body font-bold text-base sm:text-lg flex items-center gap-2 hover:gap-3 transition-smooth">
-                          Learn more →
-                        </button>
-                      </div>
-                    </Card>
-
-                    {/* Page Indicators */}
-                    <div className="flex items-center justify-center gap-2 mt-6 sm:mt-8">
-                      {capabilities.map((_, idx) => (
-                        <div
-                          key={idx}
-                          className={`h-1.5 sm:h-2 rounded-full transition-all ${
-                            idx === capabilityIndex
-                              ? "w-6 sm:w-8 bg-primary"
-                              : "w-1.5 sm:w-2 bg-primary/30"
-                          }`}
-                        />
-                      ))}
-                    </div>
-
-                    {/* Scroll Hint */}
-                    {capabilityIndex === 0 && (
-                      <div className="text-center mt-4 sm:mt-6 text-muted-foreground text-xs sm:text-sm animate-pulse">
-                        <span className="hidden sm:inline">Scroll horizontally →</span>
-                        <span className="sm:hidden">Swipe horizontally →</span>
-                      </div>
-                    )}
+                    <h3 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-heading text-primary mb-4">
+                      {capability.title}
+                    </h3>
                   </div>
-                </motion.div>
-              );
-            })}
-          </div>
+
+                  <Card className="capability-card p-6 sm:p-8 md:p-10 space-y-6 shadow-elegant hover:shadow-hover transition-smooth">
+                    <p className="text-base sm:text-lg md:text-xl text-muted-foreground leading-relaxed text-center">
+                      {capability.description}
+                    </p>
+
+                    <div className="flex justify-center">
+                      <Badge
+                        className="capability-badge bg-gradient-to-r from-primary to-secondary text-white px-4 py-2 text-sm sm:text-base"
+                      >
+                        {capability.badge}
+                      </Badge>
+                    </div>
+
+                    <div className="flex justify-center pt-4">
+                      <button className="text-secondary font-body font-bold text-base sm:text-lg flex items-center gap-2 hover:gap-3 transition-smooth">
+                        Learn more →
+                      </button>
+                    </div>
+                  </Card>
+
+                  <div className="flex items-center justify-center gap-2 mt-6 sm:mt-8">
+                    {capabilities.map((_, idx) => (
+                      <div
+                        key={idx}
+                        className={`h-1.5 sm:h-2 rounded-full transition-all ${
+                          idx === capabilityIndex
+                            ? "w-6 sm:w-8 bg-primary"
+                            : "w-1.5 sm:w-2 bg-primary/30"
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  {capabilityIndex === 0 && (
+                    <div className="text-center mt-4 sm:mt-6 text-muted-foreground text-xs sm:text-sm animate-pulse">
+                      <span className="hidden sm:inline">Scroll to explore →</span>
+                      <span className="sm:hidden">Swipe to explore →</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

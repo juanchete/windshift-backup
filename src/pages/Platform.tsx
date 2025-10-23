@@ -242,100 +242,97 @@ export default function Platform() {
                         )}
 
                         {section.id === "workspace" && (
-                          <div className="space-y-8">
+                          <div className="space-y-2">
                             {/* Level 1: Orchestration Layer */}
-                            <Card className="p-6 space-y-4 shadow-elegant">
-                              <h3 className="text-2xl font-heading text-primary">Level 1 - Orchestration Layer</h3>
-                              <p className="text-muted-foreground">Plan, route, and verify work</p>
-                              <div className="grid md:grid-cols-3 gap-4">
-                                <div className="space-y-2">
-                                  <h4 className="font-semibold text-primary">Conductor</h4>
-                                  <p className="text-sm text-muted-foreground">Coordinates agent teams</p>
+                            <Card className="p-2 space-y-1 shadow-elegant">
+                              <h3 className="text-base font-heading text-primary">Level 1 - Orchestration Layer</h3>
+                              <p className="text-xs text-muted-foreground">Plan, route, and verify work</p>
+                              <div className="grid md:grid-cols-3 gap-1.5">
+                                <div className="space-y-0.5">
+                                  <h4 className="text-xs font-semibold text-primary">Conductor</h4>
+                                  <p className="text-xs text-muted-foreground leading-tight">Coordinates agent teams</p>
                                 </div>
-                                <div className="space-y-2">
-                                  <h4 className="font-semibold text-primary">Arbiter</h4>
-                                  <p className="text-sm text-muted-foreground">Quality control</p>
+                                <div className="space-y-0.5">
+                                  <h4 className="text-xs font-semibold text-primary">Arbiter</h4>
+                                  <p className="text-xs text-muted-foreground leading-tight">Quality control</p>
                                 </div>
-                                <div className="space-y-2">
-                                  <h4 className="font-semibold text-primary">Archivist</h4>
-                                  <p className="text-sm text-muted-foreground">Knowledge base lineage</p>
+                                <div className="space-y-0.5">
+                                  <h4 className="text-xs font-semibold text-primary">Archivist</h4>
+                                  <p className="text-xs text-muted-foreground leading-tight">Knowledge base lineage</p>
                                 </div>
                               </div>
-                              <p className="text-xs italic text-muted-foreground">
+                              <p className="text-xs italic text-muted-foreground leading-tight">
                                 Humans set objectives and constraints; the orchestrator coordinates agent runs and toolchains, applies QA checks, and records lineage to the Knowledge Base.
                               </p>
                             </Card>
 
                             {/* Level 2: Agent Teams */}
-                            <Card className="p-6 space-y-4 bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant">
-                              <div className="flex items-center justify-between">
-                                <h3 className="text-2xl font-heading text-primary">Level 2 - Agent Teams</h3>
-                                <Badge className="bg-gradient-to-r from-primary to-secondary text-white">
-                                  Profiler Available Now
+                            <Card className="p-2 space-y-1 bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant">
+                              <div className="flex items-center justify-between gap-2">
+                                <h3 className="text-base font-heading text-primary">Level 2 - Agent Teams</h3>
+                                <Badge className="bg-gradient-to-r from-primary to-secondary text-white text-xs px-2 py-0.5">
+                                  Profiler Available
                                 </Badge>
                               </div>
-                              <p className="text-muted-foreground">Specialized diligence agents</p>
-                              <div className="text-center mb-4">
-                                <p className="text-3xl font-bold text-primary">Same-day</p>
-                                <p className="text-sm text-muted-foreground">first drafts for competitive profiles <span className="text-xs">(aerospace pilot)</span></p>
+                              <div className="text-center">
+                                <p className="text-base font-bold text-primary leading-none">Same-day</p>
+                                <p className="text-xs text-muted-foreground">first drafts for competitive profiles</p>
                               </div>
-                              <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-                                <div className="p-3 bg-white rounded-lg shadow-sm">
-                                  <h4 className="text-sm font-semibold text-primary">Rainmaker</h4>
-                                  <p className="text-xs text-muted-foreground">Lead generation, proposals</p>
+                              <div className="grid grid-cols-3 gap-1.5">
+                                <div className="p-1.5 bg-white rounded shadow-sm">
+                                  <h4 className="text-xs font-semibold text-primary">Rainmaker</h4>
+                                  <p className="text-xs text-muted-foreground leading-tight">Lead generation</p>
                                 </div>
-                                <div className="p-3 bg-white rounded-lg shadow-sm">
-                                  <h4 className="text-sm font-semibold text-primary">Surveyor</h4>
-                                  <p className="text-xs text-muted-foreground">Market modeling</p>
+                                <div className="p-1.5 bg-white rounded shadow-sm">
+                                  <h4 className="text-xs font-semibold text-primary">Surveyor</h4>
+                                  <p className="text-xs text-muted-foreground leading-tight">Market modeling</p>
                                 </div>
-                                <div className="p-3 bg-gradient-to-br from-secondary/20 to-accent/20 rounded-lg shadow-sm border-2 border-secondary">
-                                  <h4 className="text-sm font-semibold text-primary">Profiler ✓</h4>
-                                  <p className="text-xs text-muted-foreground">Competitive profiling</p>
+                                <div className="p-1.5 bg-gradient-to-br from-secondary/20 to-accent/20 rounded shadow-sm border border-secondary">
+                                  <h4 className="text-xs font-semibold text-primary">Profiler ✓</h4>
+                                  <p className="text-xs text-muted-foreground leading-tight">Competitive profiling</p>
                                 </div>
-                                <div className="p-3 bg-white rounded-lg shadow-sm">
-                                  <h4 className="text-sm font-semibold text-primary">Sounder</h4>
-                                  <p className="text-xs text-muted-foreground">Voice-of-customer</p>
+                                <div className="p-1.5 bg-white rounded shadow-sm">
+                                  <h4 className="text-xs font-semibold text-primary">Sounder</h4>
+                                  <p className="text-xs text-muted-foreground leading-tight">Voice-of-customer</p>
                                 </div>
-                                <div className="p-3 bg-white rounded-lg shadow-sm">
-                                  <h4 className="text-sm font-semibold text-primary">Oracle</h4>
-                                  <p className="text-xs text-muted-foreground">Financial forecasting</p>
+                                <div className="p-1.5 bg-white rounded shadow-sm">
+                                  <h4 className="text-xs font-semibold text-primary">Oracle</h4>
+                                  <p className="text-xs text-muted-foreground leading-tight">Financial forecasting</p>
                                 </div>
-                                <div className="p-3 bg-white rounded-lg shadow-sm">
-                                  <h4 className="text-sm font-semibold text-primary">Alchemist</h4>
-                                  <p className="text-xs text-muted-foreground">Synergies & value creation</p>
+                                <div className="p-1.5 bg-white rounded shadow-sm">
+                                  <h4 className="text-xs font-semibold text-primary">Alchemist</h4>
+                                  <p className="text-xs text-muted-foreground leading-tight">Synergies & value</p>
                                 </div>
                               </div>
-                              <p className="text-xs italic text-muted-foreground">
-                                Specialized agents aligned with diligence deliverables: market mapping, competitive profiling, financial forecasting, voice-of-customer research, etc. All read from and write to the Knowledge Base. Competitive Profiler available at launch; additional agents coming soon.
+                              <p className="text-xs italic text-muted-foreground leading-tight">
+                                Specialized agents aligned with diligence deliverables. All read from and write to the Knowledge Base. Competitive Profiler available at launch.
                               </p>
                             </Card>
 
                             {/* Level 3: Domain-Specific Tools */}
-                            <Card className="p-6 space-y-4 shadow-elegant">
-                              <div className="flex items-center justify-between">
-                                <h3 className="text-2xl font-heading text-primary">Level 3 - Domain-Specific Tools</h3>
-                                <Badge className="bg-gradient-to-r from-primary to-secondary text-white">
-                                  Deep Research Available Now
+                            <Card className="p-2 space-y-1 shadow-elegant">
+                              <div className="flex items-center justify-between gap-2">
+                                <h3 className="text-base font-heading text-primary">Level 3 - Domain-Specific Tools</h3>
+                                <Badge className="bg-gradient-to-r from-primary to-secondary text-white text-xs px-2 py-0.5">
+                                  Deep Research
                                 </Badge>
                               </div>
-                              <p className="text-muted-foreground">Professional-grade utilities</p>
-                              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
-                                <div className="p-2 bg-gray-50 rounded text-center text-sm">Web-Scraping</div>
-                                <div className="p-2 bg-gradient-to-br from-secondary/20 to-accent/20 rounded text-center text-sm border-2 border-secondary font-semibold">
-                                  Agentic Deep Research ✓
+                              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-1.5">
+                                <div className="p-1 bg-gray-50 rounded text-center text-xs">Web-Scraping</div>
+                                <div className="p-1 bg-gradient-to-br from-secondary/20 to-accent/20 rounded text-center text-xs border border-secondary font-semibold">
+                                  Deep Research ✓
                                 </div>
-                                <div className="p-2 bg-gray-50 rounded text-center text-sm">Custom Search</div>
-                                <div className="p-2 bg-gray-50 rounded text-center text-sm">Survey</div>
-                                <div className="p-2 bg-gray-50 rounded text-center text-sm">XLS Generator</div>
-                                <div className="p-2 bg-gray-50 rounded text-center text-sm">Contract Analysis</div>
-                                <div className="p-2 bg-gray-50 rounded text-center text-sm">Data Processing</div>
-                                <div className="p-2 bg-gray-50 rounded text-center text-sm">Benchmarking</div>
-                                <div className="p-2 bg-gray-50 rounded text-center text-sm">Data Visualization</div>
-                                <div className="p-2 bg-gray-50 rounded text-center text-sm">PPT Generator</div>
-                                <div className="p-2 bg-gray-50 rounded text-center text-sm">Think-Cell Integration</div>
+                                <div className="p-1 bg-gray-50 rounded text-center text-xs">Custom Search</div>
+                                <div className="p-1 bg-gray-50 rounded text-center text-xs">Survey</div>
+                                <div className="p-1 bg-gray-50 rounded text-center text-xs">XLS Generator</div>
+                                <div className="p-1 bg-gray-50 rounded text-center text-xs">Contract Analysis</div>
+                                <div className="p-1 bg-gray-50 rounded text-center text-xs">Data Processing</div>
+                                <div className="p-1 bg-gray-50 rounded text-center text-xs">Benchmarking</div>
+                                <div className="p-1 bg-gray-50 rounded text-center text-xs">Visualization</div>
+                                <div className="p-1 bg-gray-50 rounded text-center text-xs">PPT Generator</div>
                               </div>
-                              <p className="text-xs italic text-muted-foreground">
-                                Professional utilities for research, analysis, and deliverable creation. Tools can be used by humans or chained by agents with strict citation output. Agentic Deep Research operational at launch, customized for aerospace diligence. Toolkit expands based on user feedback and emerging use cases.
+                              <p className="text-xs italic text-muted-foreground leading-tight">
+                                Professional utilities for research, analysis, and deliverable creation. Tools can be used by humans or chained by agents with strict citation output.
                               </p>
                             </Card>
                           </div>

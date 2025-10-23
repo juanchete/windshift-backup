@@ -1,13 +1,14 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { GSAPProgressBar } from "@/components/GSAPProgressBar";
 import {
   TrendingUp,
   Zap,
@@ -20,10 +21,53 @@ import solutionBackground from "@/assets/solution-background.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
 import { ParticleSystem } from "@/components/ParticleSystem";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function Investors() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    const container = containerRef.current;
+    if (!wrapper || !container) return;
+
+    const sectionsArray = gsap.utils.toArray<HTMLElement>(".investor-section");
+
+    const ctx = gsap.context(() => {
+      const scrollTween = gsap.to(sectionsArray, {
+        xPercent: -100 * (sectionsArray.length - 1),
+        ease: "none",
+        scrollTrigger: {
+          trigger: wrapper,
+          pin: true,
+          scrub: 1,
+          end: () => `+=${container.offsetWidth}`,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      sectionsArray.forEach((section) => {
+        const animElements = section.querySelectorAll(".anim");
+        gsap.from(animElements, {
+          y: -130,
+          opacity: 0,
+          duration: 2,
+          ease: "elastic.out(1, 0.5)",
+          stagger: 0.1,
+          scrollTrigger: {
+            trigger: section,
+            containerAnimation: scrollTween,
+            start: "left center",
+            toggleActions: "play none none reverse",
+          },
+        });
+      });
+    });
+
+    return () => ctx.revert();
+  }, []);
 
   const handleEmailFounder = () => {
     window.location.href = "mailto:founder@windshift.io";
@@ -75,26 +119,27 @@ export default function Investors() {
           </div>
         </section>
 
-        {/* Content Sections */}
-        <section
-          ref={ref}
-          className="relative py-16 overflow-hidden bg-white"
-        >
+        {/* GSAP Horizontal Scroll Content Sections */}
+        <section id="investors-scroll" className="relative bg-white overflow-hidden">
           <div
-            className="absolute inset-0 bg-cover bg-center opacity-20"
+            className="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none"
             style={{ backgroundImage: `url(${solutionBackground})` }}
           />
 
-          <div className="container mx-auto px-6 relative z-10 max-w-5xl space-y-16">
-            {/* What's Operational Today & What's Coming Soon - Side by Side */}
-            <div className="grid md:grid-cols-2 gap-6">
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8 }}
-                className="h-full"
-              >
-                <Card className="p-10 shadow-elegant bg-gradient-to-br from-primary/5 to-secondary/5 h-full">
+          <GSAPProgressBar
+            triggerId="investors-scroll"
+            variant="light"
+            position="top"
+          />
+
+          <div ref={wrapperRef} className="relative">
+            <div ref={containerRef} className="flex" style={{ width: `${3 * 100}vw` }}>
+              {/* Panel 1: What's Operational & What's Coming */}
+              <div className="investor-section w-screen h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto">
+                <div className="max-w-5xl w-full mx-auto flex flex-col h-full justify-center">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div className="h-full anim">
+                      <Card className="p-10 shadow-elegant bg-gradient-to-br from-primary/5 to-secondary/5 h-full">
                   <h2 className="text-3xl md:text-4xl text-primary font-heading mb-6">
                     What's Operational Today
                   </h2>
@@ -123,17 +168,12 @@ export default function Investors() {
                       <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-1" />
                       <span>Project management layer</span>
                     </li>
-                  </ul>
-                </Card>
-              </motion.div>
+                      </ul>
+                      </Card>
+                    </div>
 
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.1, duration: 0.8 }}
-                className="h-full"
-              >
-                <Card className="p-10 shadow-elegant h-full">
+                    <div className="h-full anim">
+                      <Card className="p-10 shadow-elegant h-full">
                   <h2 className="text-3xl md:text-4xl text-primary font-heading mb-6">
                     What's Coming Soon
                   </h2>
@@ -154,21 +194,33 @@ export default function Investors() {
                       <span className="text-accent">→</span>
                       <span>Multi-industry datasets</span>
                     </li>
-                  </ul>
-                </Card>
-              </motion.div>
-            </div>
+                      </ul>
+                      </Card>
+                    </div>
+                  </div>
 
-            {/* The Opportunity, Business Model, and Why Now - 2-Column Grid */}
-            <div className="grid md:grid-cols-2 gap-6">
-              {/* The Opportunity */}
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.2, duration: 0.8 }}
-                className="h-full"
-              >
-                <Card className="p-10 shadow-elegant h-full">
+                  {/* Page Indicators */}
+                  <div className="flex items-center justify-center gap-2 mt-6 sm:mt-8">
+                    <div className="w-6 sm:w-8 h-1.5 sm:h-2 rounded-full bg-primary"></div>
+                    <div className="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-primary/30"></div>
+                    <div className="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-primary/30"></div>
+                  </div>
+
+                  {/* Scroll Hint */}
+                  <div className="text-center mt-4 sm:mt-6 text-muted-foreground text-xs sm:text-sm animate-pulse">
+                    <span className="hidden sm:inline">Scroll to explore →</span>
+                    <span className="sm:hidden">Swipe to explore →</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Panel 2: The Opportunity & Business Model */}
+              <div className="investor-section w-screen h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto">
+                <div className="max-w-5xl w-full mx-auto flex flex-col h-full justify-center">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    {/* The Opportunity */}
+                    <div className="h-full anim">
+                      <Card className="p-10 shadow-elegant h-full">
                   <div className="flex items-start gap-6">
                     <div className="w-16 h-16 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                       <TrendingUp className="w-8 h-8 text-primary" />
@@ -188,19 +240,14 @@ export default function Investors() {
                           <strong className="text-primary">Expansion path:</strong> $34B total CDD market, then $76B broader diligence market
                         </p>
                       </div>
+                        </div>
+                      </div>
+                      </Card>
                     </div>
-                  </div>
-                </Card>
-              </motion.div>
 
-              {/* Business Model */}
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.3, duration: 0.8 }}
-                className="h-full"
-              >
-                <Card className="p-10 shadow-elegant h-full">
+                    {/* Business Model */}
+                    <div className="h-full anim">
+                      <Card className="p-10 shadow-elegant h-full">
                   <div className="flex items-start gap-6">
                     <div className="w-16 h-16 rounded-xl bg-secondary/10 flex items-center justify-center flex-shrink-0">
                       <TrendingUp className="w-8 h-8 text-secondary" />
@@ -219,19 +266,26 @@ export default function Investors() {
                           <span><strong className="text-primary">White-label enterprise solutions</strong> for consulting firms</span>
                         </li>
                       </ul>
+                        </div>
+                      </div>
+                      </Card>
                     </div>
                   </div>
-                </Card>
-              </motion.div>
 
-              {/* Why Now - Full Width */}
-              <motion.div
-                initial={{ opacity: 0, y: 50 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ delay: 0.4, duration: 0.8 }}
-                className="md:col-span-2"
-              >
-                <Card className="p-10 shadow-elegant bg-gradient-to-br from-accent/5 to-primary/5">
+                  {/* Page Indicators */}
+                  <div className="flex items-center justify-center gap-2 mt-6 sm:mt-8">
+                    <div className="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-primary/30"></div>
+                    <div className="w-6 sm:w-8 h-1.5 sm:h-2 rounded-full bg-primary"></div>
+                    <div className="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-primary/30"></div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Panel 3: Why Now */}
+              <div className="investor-section w-screen h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto">
+                <div className="max-w-5xl w-full mx-auto flex flex-col h-full justify-center">
+                  <div className="anim">
+                    <Card className="p-10 shadow-elegant bg-gradient-to-br from-accent/5 to-primary/5">
                   <div className="flex items-start gap-6">
                     <div className="w-16 h-16 rounded-xl bg-accent/10 flex items-center justify-center flex-shrink-0">
                       <Zap className="w-8 h-8 text-accent" />
@@ -258,10 +312,19 @@ export default function Investors() {
                           <span>We're the first to combine multi-agent orchestration with marketplace and institutional memory</span>
                         </li>
                       </ul>
+                      </div>
                     </div>
+                    </Card>
                   </div>
-                </Card>
-              </motion.div>
+
+                  {/* Page Indicators */}
+                  <div className="flex items-center justify-center gap-2 mt-6 sm:mt-8">
+                    <div className="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-primary/30"></div>
+                    <div className="w-1.5 sm:w-2 h-1.5 sm:h-2 rounded-full bg-primary/30"></div>
+                    <div className="w-6 sm:w-8 h-1.5 sm:h-2 rounded-full bg-primary"></div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
