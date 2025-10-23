@@ -1,12 +1,9 @@
-import { motion } from "framer-motion";
-import { useRef, useEffect } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useRef, useState, useCallback } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { GSAPProgressBar } from "@/components/GSAPProgressBar";
+import { ScrollArrows } from "@/components/ScrollArrows";
 import {
   Building2,
   TrendingUp,
@@ -23,8 +20,7 @@ import problemBackground from "@/assets/problem-background.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
 import { ParticleSystem } from "@/components/ParticleSystem";
 import { Button } from "@/components/ui/button";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useGSAPHorizontalScroll } from "@/hooks/useGSAPHorizontalScroll";
 
 const customerSegments = [
   {
@@ -110,49 +106,37 @@ const customerSegments = [
 ];
 
 export default function Customers() {
-  const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const sectionsRef = useRef<HTMLDivElement>(null);
+  const [currentPanel, setCurrentPanel] = useState(0);
 
-  useEffect(() => {
-    const wrapper = wrapperRef.current;
-    const container = containerRef.current;
-    if (!wrapper || !container) return;
+  const totalPanels = customerSegments.length + 1;
 
-    const sectionsArray = gsap.utils.toArray<HTMLElement>(".customer-section");
+  const handleProgressUpdate = useCallback((progress: number) => {
+    const newPanel = Math.round(progress * (totalPanels - 1));
+    setCurrentPanel(newPanel);
+  }, [totalPanels]);
 
-    const ctx = gsap.context(() => {
-      const scrollTween = gsap.to(sectionsArray, {
-        xPercent: -100 * (sectionsArray.length - 1),
-        ease: "none",
-        scrollTrigger: {
-          trigger: wrapper,
-          pin: true,
-          scrub: 1,
-          end: () => `+=${container.offsetWidth}`,
-          invalidateOnRefresh: true,
-        },
-      });
+  useGSAPHorizontalScroll({
+    containerRef,
+    sectionsRef,
+    sectionCount: totalPanels,
+    scrollDistance: 4000,
+    scrub: 1.5,
+    onUpdate: handleProgressUpdate
+  });
 
-      sectionsArray.forEach((section) => {
-        const animElements = section.querySelectorAll(".anim");
-        gsap.from(animElements, {
-          y: -130,
-          opacity: 0,
-          duration: 2,
-          ease: "elastic.out(1, 0.5)",
-          stagger: 0.1,
-          scrollTrigger: {
-            trigger: section,
-            containerAnimation: scrollTween,
-            start: "left center",
-            toggleActions: "play none none reverse",
-          },
-        });
-      });
+  const handleNavigate = (direction: "prev" | "next") => {
+    if (!containerRef.current) return;
+
+    const targetPanel = direction === "next" ? currentPanel + 1 : currentPanel - 1;
+    const scrollAmount = (targetPanel / (totalPanels - 1)) * 4000;
+
+    window.scrollTo({
+      top: containerRef.current.offsetTop + scrollAmount,
+      behavior: "smooth"
     });
-
-    return () => ctx.revert();
-  }, []);
+  };
 
   return (
     <>
@@ -170,48 +154,39 @@ export default function Customers() {
           />
 
           <div className="container mx-auto px-6 py-24 relative z-10">
-            <motion.div
-              className="text-center max-w-4xl mx-auto space-y-6"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
+            <div className="text-center max-w-4xl mx-auto space-y-6">
               <h1 className="text-4xl md:text-6xl text-primary-foreground font-heading">
                 Built on Aerospace. Designed for Any Industry.
               </h1>
               <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
                 Launching in aerospace, expanding to healthcare, technology, industrials, and financial services
               </p>
-            </motion.div>
+            </div>
           </div>
         </section>
 
         {/* GSAP Horizontal Scroll Customer Segments */}
-        <section id="customers-scroll" className="relative bg-white overflow-hidden">
+        <section ref={containerRef} className="relative min-h-screen bg-white">
           <div
-            className="absolute inset-0 bg-cover bg-center opacity-20 pointer-events-none"
+            className="absolute inset-0 bg-cover bg-center opacity-20"
             style={{ backgroundImage: `url(${problemBackground})` }}
           />
 
-          <GSAPProgressBar
-            triggerId="customers-scroll"
-            variant="light"
-            position="top"
-          />
+          <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
 
-          <div ref={wrapperRef} className="relative">
-            <div ref={containerRef} className="flex" style={{ width: `${(customerSegments.length + 1) * 100}vw` }}>
+          <div className="relative z-10 h-screen overflow-hidden">
+            <div ref={sectionsRef} className="flex h-full">
                 {customerSegments.map((segment, segmentIndex) => {
                   const Icon = segment.icon;
 
                   return (
                     <div
                       key={segment.title}
-                      className="customer-section w-screen h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
+                      className="flex-shrink-0 w-screen h-full px-4 sm:px-6 md:px-12 py-8 overflow-y-auto"
                     >
                       <div className="max-w-4xl w-full mx-auto flex flex-col h-full justify-start sm:justify-center">
                         {/* Segment Header */}
-                        <div className="flex items-center justify-center gap-4 mb-6 sm:mb-8 anim">
+                        <div className="flex items-center justify-center gap-4 mb-6 sm:mb-8">
                           <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                             <Icon className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-primary" />
                           </div>
@@ -220,12 +195,12 @@ export default function Customers() {
                           </h2>
                         </div>
 
-                        <p className="text-base sm:text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-6 sm:mb-8 anim">
+                        <p className="text-base sm:text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-6 sm:mb-8">
                           {segment.description}
                         </p>
 
                         {/* Content Card */}
-                        <Card className="p-6 sm:p-8 space-y-6 shadow-elegant hover:shadow-hover transition-smooth anim">
+                        <Card className="p-6 sm:p-8 space-y-6 shadow-elegant hover:shadow-hover transition-smooth">
                           {/* Benefits */}
                           <div className="space-y-4">
                             <h3 className="text-lg sm:text-xl font-heading text-primary">
@@ -300,9 +275,9 @@ export default function Customers() {
                 })}
 
                 {/* Final CTA Panel */}
-                <div className="customer-section w-screen h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto">
+                <div className="flex-shrink-0 w-screen h-full px-4 sm:px-6 md:px-12 py-8 overflow-y-auto">
                   <div className="max-w-3xl w-full mx-auto flex flex-col h-full justify-start sm:justify-center">
-                    <Card className="p-6 sm:p-8 md:p-10 lg:p-12 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20 shadow-elegant anim">
+                    <Card className="p-6 sm:p-8 md:p-10 lg:p-12 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20 shadow-elegant">
                       <div className="flex flex-col items-center text-center gap-4 sm:gap-6">
                         <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-secondary/10 flex items-center justify-center">
                           <CheckCircle2 className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-secondary" />
@@ -354,13 +329,7 @@ export default function Customers() {
         {/* Industry Expansion Section */}
         <section className="py-16 bg-white">
           <div className="container mx-auto px-6">
-            <motion.div
-              className="max-w-5xl mx-auto"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
+            <div className="max-w-5xl mx-auto">
               <div className="text-center mb-12">
                 <h2 className="text-3xl md:text-5xl text-primary font-heading mb-4">
                   Aerospace-Grade Rigor. Built for Every Industry.
@@ -465,7 +434,7 @@ export default function Customers() {
                   </p>
                 </div>
               </Card>
-            </motion.div>
+            </div>
           </div>
         </section>
       </main>
