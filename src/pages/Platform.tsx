@@ -1,6 +1,4 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useCallback } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
@@ -27,6 +25,7 @@ import {
 import solutionBackground from "@/assets/solution-background.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
 import { ParticleSystem } from "@/components/ParticleSystem";
+import { useGSAPHorizontalScroll } from "@/hooks/useGSAPHorizontalScroll";
 
 const platformSections = [
   {
@@ -68,35 +67,34 @@ const platformSections = [
 ];
 
 export default function Platform() {
-  const ref = useRef(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const containerRef = useRef<HTMLDivElement>(null);
+  const sectionsRef = useRef<HTMLDivElement>(null);
   const [currentPanel, setCurrentPanel] = useState(0);
 
-  useEffect(() => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
+  const totalPanels = platformSections.length;
 
-    const handleScroll = () => {
-      const scrollLeft = container.scrollLeft;
-      const panelWidth = container.clientWidth;
-      const newPanel = Math.round(scrollLeft / panelWidth);
-      setCurrentPanel(newPanel);
-    };
+  const handleProgressUpdate = useCallback((progress: number) => {
+    const newPanel = Math.round(progress * (totalPanels - 1));
+    setCurrentPanel(newPanel);
+  }, [totalPanels]);
 
-    container.addEventListener("scroll", handleScroll);
-    return () => container.removeEventListener("scroll", handleScroll);
-  }, []);
+  useGSAPHorizontalScroll({
+    containerRef,
+    sectionsRef,
+    sectionCount: totalPanels,
+    scrollDistance: 4000,
+    scrub: 1.5,
+    onUpdate: handleProgressUpdate
+  });
 
   const handleNavigate = (direction: "prev" | "next") => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
+    if (!containerRef.current) return;
 
-    const panelWidth = container.clientWidth;
     const targetPanel = direction === "next" ? currentPanel + 1 : currentPanel - 1;
+    const scrollAmount = (targetPanel / (totalPanels - 1)) * 4000;
 
-    container.scrollTo({
-      left: targetPanel * panelWidth,
+    window.scrollTo({
+      top: containerRef.current.offsetTop + scrollAmount,
       behavior: "smooth"
     });
   };
@@ -114,47 +112,38 @@ export default function Platform() {
           />
 
           <div className="container mx-auto px-6 py-24 relative z-10">
-            <motion.div
-              className="text-center max-w-4xl mx-auto space-y-8"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
+            <div className="text-center max-w-4xl mx-auto space-y-8">
               <h1 className="text-4xl md:text-6xl text-primary-foreground leading-tight font-heading">
                 The Platform
               </h1>
               <p className="text-lg md:text-xl text-primary-foreground">
                 A unified workspace for full-scope diligence — from intake to IC-ready outputs
               </p>
-            </motion.div>
+            </div>
           </div>
         </section>
 
-        {/* Horizontal Snap Scroll Content */}
-        <section ref={ref} className="relative min-h-screen bg-white">
+        {/* Horizontal Scroll Content */}
+        <section ref={containerRef} className="relative min-h-screen bg-white">
           <div
             className="absolute inset-0 bg-cover bg-center opacity-20"
             style={{ backgroundImage: `url(${solutionBackground})` }}
           />
 
-          <ScrollArrows currentIndex={currentPanel} totalCount={platformSections.length} variant="light" onNavigate={handleNavigate} />
+          <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
 
-          <div className="relative z-10 h-screen">
+          <div className="relative z-10 h-screen overflow-hidden">
             <div
-              ref={scrollContainerRef}
-              className="h-full overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory"
+              ref={sectionsRef}
+              className="flex h-full"
             >
-              <div className="flex h-full">
                 {platformSections.map((section, sectionIndex) => {
                   const SectionIcon = section.icon;
 
                   return (
-                    <motion.div
+                    <div
                       key={section.id}
-                      className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-12 sm:py-8 overflow-y-auto"
-                      initial={{ opacity: 0 }}
-                      animate={isInView ? { opacity: 1 } : {}}
-                      transition={{ delay: sectionIndex * 0.1, duration: 0.6 }}
+                      className="flex-shrink-0 w-screen h-full px-4 sm:px-6 md:px-12 py-12 sm:py-8 overflow-y-auto"
                     >
                       <div className="max-w-6xl w-full mx-auto flex flex-col min-h-full justify-center">
                         {/* Section Header */}
@@ -498,10 +487,9 @@ export default function Platform() {
                           </div>
                         )}
                       </div>
-                    </motion.div>
+                    </div>
                   );
                 })}
-              </div>
             </div>
           </div>
         </section>
