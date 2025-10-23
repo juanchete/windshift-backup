@@ -1,6 +1,4 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useCallback } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
@@ -24,6 +22,7 @@ import {
 import whatYouGetBackground from "@/assets/what-you-get-background.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
 import { ParticleSystem } from "@/components/ParticleSystem";
+import { useGSAPHorizontalScroll } from "@/hooks/useGSAPHorizontalScroll";
 
 interface ICapability {
   icon: React.ComponentType<{className?: string}>;
@@ -303,35 +302,34 @@ const capabilityGroups = [
 ];
 
 export default function Capabilities() {
-  const ref = useRef(null);
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const containerRef = useRef<HTMLDivElement>(null);
+  const sectionsRef = useRef<HTMLDivElement>(null);
   const [currentPanel, setCurrentPanel] = useState(0);
 
-  useEffect(() => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
+  const totalPanels = capabilityGroups.length + 1;
 
-    const handleScroll = () => {
-      const scrollLeft = container.scrollLeft;
-      const panelWidth = container.clientWidth;
-      const newPanel = Math.round(scrollLeft / panelWidth);
-      setCurrentPanel(newPanel);
-    };
+  const handleProgressUpdate = useCallback((progress: number) => {
+    const newPanel = Math.round(progress * (totalPanels - 1));
+    setCurrentPanel(newPanel);
+  }, [totalPanels]);
 
-    container.addEventListener("scroll", handleScroll);
-    return () => container.removeEventListener("scroll", handleScroll);
-  }, []);
+  useGSAPHorizontalScroll({
+    containerRef,
+    sectionsRef,
+    sectionCount: totalPanels,
+    scrollDistance: 4000,
+    scrub: 1.5,
+    onUpdate: handleProgressUpdate
+  });
 
   const handleNavigate = (direction: "prev" | "next") => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
+    if (!containerRef.current) return;
 
-    const panelWidth = container.clientWidth;
     const targetPanel = direction === "next" ? currentPanel + 1 : currentPanel - 1;
+    const scrollAmount = (targetPanel / (totalPanels - 1)) * 4000;
 
-    container.scrollTo({
-      left: targetPanel * panelWidth,
+    window.scrollTo({
+      top: containerRef.current.offsetTop + scrollAmount,
       behavior: "smooth"
     });
   };
@@ -349,25 +347,20 @@ export default function Capabilities() {
           />
 
           <div className="container mx-auto px-6 py-24 relative z-10">
-            <motion.div
-              className="text-center max-w-4xl mx-auto space-y-6"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
+            <div className="text-center max-w-4xl mx-auto space-y-6">
               <h1 className="text-4xl md:text-6xl text-primary-foreground font-heading">
                 What You Get
               </h1>
               <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
                 The complete platform for human-AI hybrid intelligence in diligence workflows
               </p>
-            </motion.div>
+            </div>
           </div>
         </section>
 
-        {/* Capabilities Horizontal Snap Scroll */}
+        {/* Capabilities Horizontal Scroll */}
         <section
-          ref={ref}
+          ref={containerRef}
           className="relative min-h-screen bg-white"
         >
           <div
@@ -375,24 +368,20 @@ export default function Capabilities() {
             style={{ backgroundImage: `url(${whatYouGetBackground})` }}
           />
 
-          <ScrollArrows currentIndex={currentPanel} totalCount={capabilityGroups.length + 1} variant="light" onNavigate={handleNavigate} />
+          <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
 
-          <div className="relative z-10 h-screen">
+          <div className="relative z-10 h-screen overflow-hidden">
             <div
-              ref={scrollContainerRef}
-              className="h-full overflow-x-auto overflow-y-hidden scrollbar-hide snap-x snap-mandatory"
+              ref={sectionsRef}
+              className="flex h-full"
             >
-              <div className="flex h-full">
-                {capabilityGroups.map((group, groupIndex) => {
-                  const GroupIcon = group.groupIcon;
-                  return (
-                    <motion.div
-                      key={group.groupTitle}
-                      className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-4 overflow-y-auto"
-                      initial={{ opacity: 0 }}
-                      animate={isInView ? { opacity: 1 } : {}}
-                      transition={{ delay: groupIndex * 0.1, duration: 0.6 }}
-                    >
+              {capabilityGroups.map((group, groupIndex) => {
+                const GroupIcon = group.groupIcon;
+                return (
+                  <div
+                    key={group.groupTitle}
+                    className="flex-shrink-0 w-screen h-full px-4 sm:px-6 md:px-12 py-4 overflow-y-auto"
+                  >
                       <div className="max-w-6xl w-full mx-auto flex flex-col h-full justify-center">
                         {/* Group Header */}
                         <div className="flex items-center justify-center gap-3 mb-4">
@@ -406,18 +395,10 @@ export default function Capabilities() {
 
                         {/* Capabilities Grid */}
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                          {group.capabilities.map((capability, capIndex) => {
+                          {group.capabilities.map((capability) => {
                             const Icon = capability.icon;
                             return (
-                              <motion.div
-                                key={capability.title}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                                transition={{
-                                  delay: 0.2 + capIndex * 0.1,
-                                  duration: 0.6,
-                                }}
-                              >
+                              <div key={capability.title}>
                                 <Card className="h-full p-3 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
                                   <div className="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center">
                                     <Icon className="w-4 h-4 text-secondary" />
@@ -443,7 +424,7 @@ export default function Capabilities() {
                                     {capability.badge}
                                   </Badge>
                                 </Card>
-                              </motion.div>
+                              </div>
                             );
                           })}
                         </div>
@@ -470,17 +451,14 @@ export default function Capabilities() {
                           </div>
                         )}
                       </div>
-                    </motion.div>
+                    </div>
                   );
                 })}
 
-                {/* Final Callout Panel */}
-                <motion.div
-                  className="flex-shrink-0 w-screen h-full snap-center snap-always px-4 sm:px-6 md:px-12 py-4 overflow-y-auto"
-                  initial={{ opacity: 0 }}
-                  animate={isInView ? { opacity: 1 } : {}}
-                  transition={{ delay: 0.4, duration: 0.6 }}
-                >
+              {/* Final Callout Panel */}
+              <div
+                className="flex-shrink-0 w-screen h-full px-4 sm:px-6 md:px-12 py-4 overflow-y-auto"
+              >
                   <div className="max-w-3xl w-full mx-auto flex flex-col h-full justify-center">
                     <Card className="p-6 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20">
                       <div className="flex flex-col items-center text-center gap-4">
@@ -514,8 +492,7 @@ export default function Capabilities() {
                       ))}
                     </div>
                   </div>
-                </motion.div>
-              </div>
+                </div>
             </div>
           </div>
         </section>

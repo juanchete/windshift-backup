@@ -25,18 +25,21 @@ export const useGSAPHorizontalScroll = ({
     if (!containerRef.current || !sectionsRef.current) return;
 
     const ctx = gsap.context(() => {
-      const sections = gsap.utils.toArray<HTMLElement>(
-        sectionsRef.current!.children
-      );
+      const totalWidth = sectionsRef.current!.scrollWidth;
+      const viewportWidth = window.innerWidth;
+      const scrollAmount = totalWidth - viewportWidth;
 
-      const scrollTween = gsap.to(sections, {
-        xPercent: -100 * (sectionCount - 1),
+      gsap.to(sectionsRef.current, {
+        x: -scrollAmount,
         ease: "none",
         scrollTrigger: {
           trigger: containerRef.current,
           pin: true,
           scrub: scrub,
+          start: "top top",
           end: `+=${scrollDistance}`,
+          invalidateOnRefresh: true,
+          markers: false,
           onUpdate: (self) => {
             if (onUpdate) {
               onUpdate(self.progress);
@@ -44,11 +47,12 @@ export const useGSAPHorizontalScroll = ({
           }
         }
       });
+    }, containerRef);
 
-      return scrollTween;
-    });
-
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      ScrollTrigger.refresh();
+    };
   }, [containerRef, sectionsRef, sectionCount, scrollDistance, scrub, onUpdate]);
 };
 
