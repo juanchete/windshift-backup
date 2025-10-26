@@ -100,55 +100,55 @@ export const TabbedContent = () => {
         {/* Container with sections */}
         <div ref={containerRef} className="flex" style={{ width: `${sections.length * 100}vw` }}>
           {/* Panel 1: ROI Calculator */}
-          <div className="horizontal-section w-screen h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto">
-            <div className="max-w-5xl w-full mx-auto flex flex-col h-full justify-center">
-              <div className="grid md:grid-cols-2 gap-8 sm:gap-12 items-center">
+          <div className="horizontal-section w-screen h-screen flex-shrink-0 px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-8 flex items-center">
+            <div className="max-w-5xl w-full mx-auto flex flex-col">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-6 items-center">
                 {/* Left content */}
-                <div className="space-y-6 anim">
-                  <div className="flex items-center gap-4 mb-6">
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-secondary/10 flex items-center justify-center">
-                      <Calculator className="w-7 h-7 sm:w-8 sm:h-8 text-secondary" />
+                <div className="space-y-2 sm:space-y-3 md:space-y-4 anim">
+                  <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3 md:mb-4">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg sm:rounded-xl bg-secondary/10 flex items-center justify-center">
+                      <Calculator className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-secondary" />
                     </div>
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl text-primary leading-tight font-heading">
+                    <h2 className="text-base sm:text-xl md:text-2xl lg:text-3xl text-primary leading-tight font-heading">
                       Calculate your <span className="text-secondary">savings</span>
                     </h2>
                   </div>
 
-                  <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+                  <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-tight">
                     See how WindShift reduces time and costs across your diligence workflow.
                   </p>
 
-                  <div className="space-y-3 sm:space-y-4">
-                    <div className="flex items-start gap-3">
-                      <div className="w-6 h-6 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-1">
-                        <span className="text-secondary text-sm font-bold">✓</span>
+                  <div className="space-y-1.5 sm:space-y-2">
+                    <div className="flex items-start gap-2">
+                      <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span className="text-secondary text-xs font-bold">✓</span>
                       </div>
-                      <p className="text-sm sm:text-base text-muted-foreground">Reduce vendor coordination time by 40%</p>
+                      <p className="text-xs sm:text-sm md:text-base text-muted-foreground">Reduce vendor coordination time by 40%</p>
                     </div>
-                    <div className="flex items-start gap-3">
-                      <div className="w-6 h-6 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-1">
-                        <span className="text-secondary text-sm font-bold">✓</span>
+                    <div className="flex items-start gap-2">
+                      <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span className="text-secondary text-xs font-bold">✓</span>
                       </div>
-                      <p className="text-sm sm:text-base text-muted-foreground">Cut document processing from days to hours</p>
+                      <p className="text-xs sm:text-sm md:text-base text-muted-foreground">Cut document processing from days to hours</p>
                     </div>
-                    <div className="flex items-start gap-3">
-                      <div className="w-6 h-6 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-1">
-                        <span className="text-secondary text-sm font-bold">✓</span>
+                    <div className="flex items-start gap-2">
+                      <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span className="text-secondary text-xs font-bold">✓</span>
                       </div>
-                      <p className="text-sm sm:text-base text-muted-foreground">Lower operational costs by 15%</p>
+                      <p className="text-xs sm:text-sm md:text-base text-muted-foreground">Lower operational costs by 15%</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Right widget - ROI Calculator */}
-                <Card className="bg-white p-6 sm:p-8 space-y-6 shadow-elegant border-2 anim">
-                  <h3 className="text-xl sm:text-2xl font-heading text-primary">ROI Calculator</h3>
+                <Card className="bg-white p-3 sm:p-4 md:p-6 space-y-3 sm:space-y-4 shadow-elegant border-2 anim">
+                  <h3 className="text-base sm:text-lg md:text-xl font-heading text-primary">ROI Calculator</h3>
 
-                  <div className="space-y-6">
-                    <div className="space-y-3">
+                  <div className="space-y-3 sm:space-y-4">
+                    <div className="space-y-1.5 sm:space-y-2">
                       <div className="flex justify-between">
-                        <label className="text-sm font-medium text-muted-foreground">Deal Size (M)</label>
-                        <span className="text-sm font-bold text-primary">${dealSize[0]}M</span>
+                        <label className="text-xs sm:text-sm font-medium text-muted-foreground">Deal Size (M)</label>
+                        <span className="text-xs sm:text-sm font-bold text-primary">${dealSize[0]}M</span>
                       </div>
                       <Slider
                         value={dealSize}
@@ -160,10 +160,10 @@ export const TabbedContent = () => {
                       />
                     </div>
 
-                    <div className="space-y-3">
+                    <div className="space-y-1.5 sm:space-y-2">
                       <div className="flex justify-between">
-                        <label className="text-sm font-medium text-muted-foreground">Timeline (weeks)</label>
-                        <span className="text-sm font-bold text-primary">{timeline[0]} weeks</span>
+                        <label className="text-xs sm:text-sm font-medium text-muted-foreground">Timeline (weeks)</label>
+                        <span className="text-xs sm:text-sm font-bold text-primary">{timeline[0]} weeks</span>
                       </div>
                       <Slider
                         value={timeline}
@@ -175,10 +175,10 @@ export const TabbedContent = () => {
                       />
                     </div>
 
-                    <div className="space-y-3">
+                    <div className="space-y-1.5 sm:space-y-2">
                       <div className="flex justify-between">
-                        <label className="text-sm font-medium text-muted-foreground">Vendor Count</label>
-                        <span className="text-sm font-bold text-primary">{vendorCount[0]} vendors</span>
+                        <label className="text-xs sm:text-sm font-medium text-muted-foreground">Vendor Count</label>
+                        <span className="text-xs sm:text-sm font-bold text-primary">{vendorCount[0]} vendors</span>
                       </div>
                       <Slider
                         value={vendorCount}
@@ -191,41 +191,41 @@ export const TabbedContent = () => {
                     </div>
                   </div>
 
-                  <div className="pt-6 border-t border-border space-y-4">
+                  <div className="pt-3 sm:pt-4 border-t border-border space-y-2 sm:space-y-3">
                     <motion.div
-                      className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-4"
+                      className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-2 sm:p-3"
                       key={timeSavings}
                       initial={{ scale: 1 }}
                       animate={{ scale: [1, 1.05, 1] }}
                       transition={{ duration: 0.3 }}
                     >
-                      <p className="text-sm text-muted-foreground mb-1">Time Saved</p>
-                      <p className="text-2xl sm:text-3xl font-heading text-primary">{timeSavings} hours</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground mb-0.5">Time Saved</p>
+                      <p className="text-lg sm:text-xl md:text-2xl font-heading text-primary">{timeSavings} hours</p>
                     </motion.div>
 
                     <motion.div
-                      className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-4"
+                      className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-2 sm:p-3"
                       key={costSavings}
                       initial={{ scale: 1 }}
                       animate={{ scale: [1, 1.05, 1] }}
                       transition={{ duration: 0.3 }}
                     >
-                      <p className="text-sm text-muted-foreground mb-1">Cost Reduction</p>
-                      <p className="text-2xl sm:text-3xl font-heading text-primary">${costSavings}K</p>
+                      <p className="text-xs sm:text-sm text-muted-foreground mb-0.5">Cost Reduction</p>
+                      <p className="text-lg sm:text-xl md:text-2xl font-heading text-primary">${costSavings}K</p>
                     </motion.div>
                   </div>
                 </Card>
               </div>
 
               {/* Page Indicators */}
-              <div className="flex items-center justify-center gap-2 mt-8 sm:mt-12">
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2 mt-3 sm:mt-4">
                 {sections.map((_, idx) => (
                   <div
                     key={idx}
-                    className={`h-1.5 sm:h-2 rounded-full transition-all ${
+                    className={`h-1 sm:h-1.5 rounded-full transition-all ${
                       idx === 0
-                        ? "w-6 sm:w-8 bg-primary"
-                        : "w-1.5 sm:w-2 bg-primary/30"
+                        ? "w-4 sm:w-6 bg-primary"
+                        : "w-1 sm:w-1.5 bg-primary/30"
                     }`}
                   />
                 ))}
@@ -234,71 +234,71 @@ export const TabbedContent = () => {
           </div>
 
           {/* Panel 2: Get Started */}
-          <div className="horizontal-section w-screen h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto">
-            <div className="max-w-4xl w-full mx-auto flex flex-col h-full justify-center">
-              <div className="space-y-6 sm:space-y-8">
-                <div className="text-center space-y-6 anim">
-                  <div className="flex items-center justify-center gap-4">
-                    <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl bg-accent/10 flex items-center justify-center">
-                      <Users className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-accent" />
+          <div className="horizontal-section w-screen h-screen flex-shrink-0 px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-8 flex items-center">
+            <div className="max-w-4xl w-full mx-auto flex flex-col">
+              <div className="space-y-3 sm:space-y-4 md:space-y-6">
+                <div className="text-center space-y-2 sm:space-y-3 md:space-y-4 anim">
+                  <div className="flex items-center justify-center gap-2 sm:gap-3">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg sm:rounded-xl bg-accent/10 flex items-center justify-center">
+                      <Users className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-accent" />
                     </div>
-                    <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-primary leading-tight font-heading">
+                    <h2 className="text-base sm:text-xl md:text-2xl lg:text-3xl text-primary leading-tight font-heading">
                       Start with a <span className="text-accent">structured demo.</span>
                     </h2>
                   </div>
 
-                  <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto">
+                  <p className="text-xs sm:text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
                     Get up and running quickly with our B2B SaaS platform. No complex setup required.
                   </p>
                 </div>
 
                 {/* Getting Started Process Cards */}
-                <div className="grid sm:grid-cols-3 gap-4 sm:gap-6">
-                  <Card className="p-4 sm:p-6 space-y-4 text-left shadow-elegant hover:shadow-hover transition-smooth anim">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary font-heading text-lg sm:text-xl">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 md:gap-4">
+                  <Card className="p-3 sm:p-4 space-y-2 sm:space-y-3 text-left shadow-elegant hover:shadow-hover transition-smooth anim">
+                    <div className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-heading text-sm sm:text-base md:text-lg">
                       1
                     </div>
-                    <h3 className="text-lg sm:text-xl font-heading text-primary">Book a Demo</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Schedule a personalized walkthrough to see how WindShift fits your diligence workflow.
+                    <h3 className="text-sm sm:text-base md:text-lg font-heading text-primary">Book a Demo</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-tight">
+                      Schedule a personalized walkthrough to see how WindShift fits your workflow.
                     </p>
                   </Card>
 
-                  <Card className="p-4 sm:p-6 space-y-4 text-left border-2 border-secondary shadow-hover anim">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-heading text-lg sm:text-xl">
+                  <Card className="p-3 sm:p-4 space-y-2 sm:space-y-3 text-left border-2 border-secondary shadow-hover anim">
+                    <div className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-heading text-sm sm:text-base md:text-lg">
                       2
                     </div>
-                    <h3 className="text-lg sm:text-xl font-heading text-primary">Quick Onboarding</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Get your team up to speed with guided setup and intuitive workflows designed for rapid adoption.
+                    <h3 className="text-sm sm:text-base md:text-lg font-heading text-primary">Quick Onboarding</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-tight">
+                      Get your team up to speed with guided setup and intuitive workflows.
                     </p>
                   </Card>
 
-                  <Card className="p-4 sm:p-6 space-y-4 text-left shadow-elegant hover:shadow-hover transition-smooth anim">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-accent/10 flex items-center justify-center text-accent font-heading text-lg sm:text-xl">
+                  <Card className="p-3 sm:p-4 space-y-2 sm:space-y-3 text-left shadow-elegant hover:shadow-hover transition-smooth anim">
+                    <div className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent font-heading text-sm sm:text-base md:text-lg">
                       3
                     </div>
-                    <h3 className="text-lg sm:text-xl font-heading text-primary">Start Analyzing</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Begin using WindShift immediately to accelerate your diligence process and gain insights faster.
+                    <h3 className="text-sm sm:text-base md:text-lg font-heading text-primary">Start Analyzing</h3>
+                    <p className="text-xs sm:text-sm text-muted-foreground leading-tight">
+                      Begin using WindShift immediately to accelerate your diligence process.
                     </p>
                   </Card>
                 </div>
 
-                <p className="text-center text-muted-foreground text-sm sm:text-base pt-4 anim">
+                <p className="text-center text-muted-foreground text-xs sm:text-sm pt-2 sm:pt-3 anim">
                   Most teams are productive within days, not weeks
                 </p>
               </div>
 
               {/* Page Indicators */}
-              <div className="flex items-center justify-center gap-2 mt-8 sm:mt-12">
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2 mt-3 sm:mt-4">
                 {sections.map((_, idx) => (
                   <div
                     key={idx}
-                    className={`h-1.5 sm:h-2 rounded-full transition-all ${
+                    className={`h-1 sm:h-1.5 rounded-full transition-all ${
                       idx === 1
-                        ? "w-6 sm:w-8 bg-primary"
-                        : "w-1.5 sm:w-2 bg-primary/30"
+                        ? "w-4 sm:w-6 bg-primary"
+                        : "w-1 sm:w-1.5 bg-primary/30"
                     }`}
                   />
                 ))}
