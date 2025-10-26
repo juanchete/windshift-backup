@@ -182,9 +182,9 @@ export default function Customers() {
                   return (
                     <div
                       key={segment.title}
-                      className="flex-shrink-0 w-screen h-screen overflow-hidden"
+                      className="flex-shrink-0 w-screen h-screen px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-12 flex items-center"
                     >
-                      <div className="max-w-4xl w-full mx-auto flex flex-col px-3 sm:px-6 md:px-12 py-2 sm:py-4 md:py-8 h-full justify-center">
+                      <div className="max-w-4xl w-full mx-auto flex flex-col">
                         {/* Segment Header */}
                         <div className="flex items-center justify-center gap-2 sm:gap-3 md:gap-4 mb-2 sm:mb-4 md:mb-6">
                           <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -275,8 +275,8 @@ export default function Customers() {
                 })}
 
                 {/* Final CTA Panel */}
-                <div className="flex-shrink-0 w-screen h-screen overflow-hidden">
-                  <div className="max-w-3xl w-full mx-auto flex flex-col px-3 sm:px-6 md:px-12 py-2 sm:py-4 md:py-8 h-full justify-center">
+                <div className="flex-shrink-0 w-screen h-screen px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-12 flex items-center">
+                  <div className="max-w-3xl w-full mx-auto flex flex-col">
                     <Card className="p-4 sm:p-6 md:p-8 lg:p-10 xl:p-12 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20 shadow-elegant">
                       <div className="flex flex-col items-center text-center gap-3 sm:gap-4 md:gap-6">
                         <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full bg-secondary/10 flex items-center justify-center">
