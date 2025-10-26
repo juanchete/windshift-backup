@@ -29,16 +29,25 @@ export const useGSAPHorizontalScroll = ({
       const viewportWidth = window.innerWidth;
       const scrollAmount = totalWidth - viewportWidth;
 
+      const isMobile = viewportWidth < 768;
+      const isTablet = viewportWidth >= 768 && viewportWidth < 1024;
+
+      // Calcular la distancia de scroll basada en el ancho total y número de secciones
+      const calculatedDistance = scrollAmount * (isMobile ? 2.5 : isTablet ? 1.8 : 1.5);
+      const responsiveScrollDistance = Math.max(calculatedDistance, isMobile ? 3000 : isTablet ? 3500 : scrollDistance);
+      const responsiveScrub = isMobile ? 1.5 : scrub;
+
       gsap.to(sectionsRef.current, {
         x: -scrollAmount,
         ease: "none",
         scrollTrigger: {
           trigger: containerRef.current,
           pin: true,
-          scrub: scrub,
+          scrub: responsiveScrub,
           start: "top top",
-          end: `+=${scrollDistance}`,
+          end: `+=${responsiveScrollDistance}`,
           invalidateOnRefresh: true,
+          pinSpacing: true,
           markers: false,
           onUpdate: (self) => {
             if (onUpdate) {

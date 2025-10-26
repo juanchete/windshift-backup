@@ -370,50 +370,50 @@ export default function Capabilities() {
 
           <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
 
-          <div className="relative z-10 h-screen overflow-hidden">
+          <div className="relative z-10 min-h-screen overflow-hidden">
             <div
               ref={sectionsRef}
-              className="flex h-full"
+              className="flex min-h-screen"
             >
               {capabilityGroups.map((group, groupIndex) => {
                 const GroupIcon = group.groupIcon;
                 return (
                   <div
                     key={group.groupTitle}
-                    className="flex-shrink-0 w-screen h-full px-4 sm:px-6 md:px-12 py-4 overflow-y-auto"
+                    className="flex-shrink-0 w-screen h-screen px-3 sm:px-6 md:px-12 py-4 sm:py-8 md:py-12 flex items-center"
                   >
-                      <div className="max-w-6xl w-full mx-auto flex flex-col h-full justify-center">
+                      <div className="max-w-6xl w-full mx-auto flex flex-col">
                         {/* Group Header */}
-                        <div className="flex items-center justify-center gap-3 mb-4">
-                          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                            <GroupIcon className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
+                        <div className="flex items-center justify-center gap-2 mb-3 sm:mb-4">
+                          <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <GroupIcon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-primary" />
                           </div>
-                          <h2 className="text-xl sm:text-2xl md:text-3xl text-primary font-heading">
+                          <h2 className="text-base sm:text-xl md:text-2xl lg:text-3xl text-primary font-heading text-center">
                             {group.groupTitle}
                           </h2>
                         </div>
 
                         {/* Capabilities Grid */}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
                           {group.capabilities.map((capability) => {
                             const Icon = capability.icon;
                             return (
                               <div key={capability.title}>
-                                <Card className="h-full p-3 space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                                  <div className="w-8 h-8 rounded-lg bg-secondary/10 flex items-center justify-center">
-                                    <Icon className="w-4 h-4 text-secondary" />
+                                <Card className="h-full p-2 sm:p-3 space-y-1 sm:space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                  <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-secondary/10 flex items-center justify-center">
+                                    <Icon className="w-3 h-3 sm:w-4 sm:h-4 text-secondary" />
                                   </div>
 
-                                  <h3 className="text-base font-heading text-primary">
+                                  <h3 className="text-xs sm:text-sm md:text-base font-heading text-primary leading-tight">
                                     {capability.title}
                                   </h3>
 
-                                  <p className="text-muted-foreground text-xs leading-snug">
+                                  <p className="text-muted-foreground text-[10px] sm:text-xs leading-tight">
                                     {capability.description}
                                   </p>
 
                                   <Badge
-                                    className={`w-fit text-xs ${
+                                    className={`w-fit text-[9px] sm:text-xs ${
                                       capability.badgeVariant === "available"
                                         ? "bg-gradient-to-r from-primary to-secondary text-white"
                                         : capability.badgeVariant === "preview"
@@ -430,14 +430,14 @@ export default function Capabilities() {
                         </div>
 
                         {/* Page Indicator */}
-                        <div className="flex items-center justify-center gap-2 mt-4">
+                        <div className="flex items-center justify-center gap-1.5 sm:gap-2 mt-2 sm:mt-3">
                           {capabilityGroups.map((_, idx) => (
                             <div
                               key={idx}
-                              className={`h-1.5 rounded-full transition-all ${
+                              className={`h-1 sm:h-1.5 rounded-full transition-all ${
                                 idx === groupIndex
-                                  ? "w-6 bg-primary"
-                                  : "w-1.5 bg-primary/30"
+                                  ? "w-4 sm:w-6 bg-primary"
+                                  : "w-1 sm:w-1.5 bg-primary/30"
                               }`}
                             />
                           ))}
@@ -445,7 +445,7 @@ export default function Capabilities() {
 
                         {/* Scroll Hint */}
                         {groupIndex === 0 && (
-                          <div className="text-center mt-3 text-muted-foreground text-xs animate-pulse">
+                          <div className="text-center mt-1.5 sm:mt-2 text-muted-foreground text-[10px] sm:text-xs animate-pulse">
                             <span className="hidden sm:inline">Scroll horizontally →</span>
                             <span className="sm:hidden">Swipe horizontally →</span>
                           </div>
@@ -457,19 +457,19 @@ export default function Capabilities() {
 
               {/* Final Callout Panel */}
               <div
-                className="flex-shrink-0 w-screen h-full px-4 sm:px-6 md:px-12 py-4 overflow-y-auto"
+                className="flex-shrink-0 w-screen h-screen overflow-hidden"
               >
-                  <div className="max-w-3xl w-full mx-auto flex flex-col h-full justify-center">
-                    <Card className="p-6 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20">
-                      <div className="flex flex-col items-center text-center gap-4">
-                        <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center">
-                          <CheckCircle2 className="w-6 h-6 text-secondary" />
+                  <div className="max-w-3xl w-full mx-auto flex flex-col px-3 sm:px-6 md:px-12 py-2 sm:py-6 md:py-12 h-full justify-center">
+                    <Card className="p-3 sm:p-4 md:p-6 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20">
+                      <div className="flex flex-col items-center text-center gap-2 sm:gap-3 md:gap-4">
+                        <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-secondary/10 flex items-center justify-center">
+                          <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-secondary" />
                         </div>
-                        <div className="space-y-2">
-                          <h3 className="text-2xl sm:text-3xl font-heading text-primary">
+                        <div className="space-y-1 sm:space-y-1.5 md:space-y-2">
+                          <h3 className="text-base sm:text-lg md:text-2xl lg:text-3xl font-heading text-primary leading-tight">
                             Collaboration is visible
                           </h3>
-                          <p className="text-muted-foreground text-sm leading-relaxed">
+                          <p className="text-muted-foreground text-[10px] sm:text-xs md:text-sm leading-tight">
                             Human reviewers and agents leave a trail. Every approval, every edit, every decision is recorded.
                             Approved outputs automatically land in your Project Knowledge Base, creating institutional memory
                             that compounds over time.
@@ -479,14 +479,14 @@ export default function Capabilities() {
                     </Card>
 
                     {/* Page Indicator for Callout */}
-                    <div className="flex items-center justify-center gap-2 mt-4">
+                    <div className="flex items-center justify-center gap-1 sm:gap-1.5 md:gap-2 mt-1.5 sm:mt-2 md:mt-3">
                       {[...capabilityGroups, { final: true }].map((_, idx) => (
                         <div
                           key={idx}
-                          className={`h-1.5 rounded-full transition-all ${
+                          className={`h-0.5 sm:h-1 md:h-1.5 rounded-full transition-all ${
                             idx === capabilityGroups.length
-                              ? "w-6 bg-primary"
-                              : "w-1.5 bg-primary/30"
+                              ? "w-3 sm:w-4 md:w-6 bg-primary"
+                              : "w-0.5 sm:w-1 md:w-1.5 bg-primary/30"
                           }`}
                         />
                       ))}

@@ -132,10 +132,10 @@ export default function Platform() {
 
           <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
 
-          <div className="relative z-10 h-screen overflow-hidden">
+          <div className="relative z-10 min-h-screen overflow-hidden">
             <div
               ref={sectionsRef}
-              className="flex h-full"
+              className="flex min-h-screen"
             >
                 {platformSections.map((section, sectionIndex) => {
                   const SectionIcon = section.icon;
@@ -143,20 +143,20 @@ export default function Platform() {
                   return (
                     <div
                       key={section.id}
-                      className="flex-shrink-0 w-screen h-full px-4 sm:px-6 md:px-12 py-12 sm:py-8 overflow-y-auto"
+                      className="flex-shrink-0 w-screen h-screen overflow-hidden"
                     >
-                      <div className="max-w-6xl w-full mx-auto flex flex-col min-h-full justify-center">
+                      <div className="max-w-6xl w-full mx-auto flex flex-col px-3 sm:px-6 md:px-12 py-2 sm:py-4 md:py-8 h-full justify-center">
                         {/* Section Header */}
-                        <div className="flex items-center justify-center gap-4 mb-6 sm:mb-8 mt-4">
-                          <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                            <SectionIcon className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 text-primary" />
+                        <div className="flex items-center justify-center gap-2 sm:gap-3 md:gap-4 mb-2 sm:mb-4 md:mb-6">
+                          <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <SectionIcon className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 text-primary" />
                           </div>
                           <div className="text-center">
-                            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl text-primary font-heading">
+                            <h2 className="text-base sm:text-xl md:text-2xl lg:text-4xl xl:text-5xl text-primary font-heading leading-tight">
                               {section.title}
                             </h2>
                             {section.subtitle && (
-                              <p className="text-base sm:text-lg text-muted-foreground mt-2">
+                              <p className="text-[10px] sm:text-xs md:text-sm lg:text-base xl:text-lg text-muted-foreground mt-0.5 sm:mt-1 md:mt-2 leading-tight">
                                 {section.subtitle}
                               </p>
                             )}
