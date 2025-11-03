@@ -4,7 +4,8 @@ import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArrows } from "@/components/ScrollArrows";
-import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
+import { PlatformDiagram } from "@/components/PlatformDiagram";
+import { LayerDiagram } from "@/components/LayerDiagram";
 import {
   ArrowRight,
   Users,
@@ -35,6 +36,12 @@ const platformSections = [
     icon: Brain,
   },
   {
+    id: "command-center",
+    title: "Project Command Center",
+    subtitle: "Secure Collaboration with Complete Oversight",
+    icon: Shield,
+  },
+  {
     id: "exchange",
     title: "Exchange",
     subtitle: "Gateway for Experts, Data, Tools and Services",
@@ -57,12 +64,6 @@ const platformSections = [
     title: "Document Intelligence",
     subtitle: "The Foundation Layer - AI That Understands Your Documents",
     icon: FileText,
-  },
-  {
-    id: "command-center",
-    title: "Project Command Center",
-    subtitle: "Secure Collaboration with Complete Oversight",
-    icon: Shield,
   },
 ];
 
@@ -145,11 +146,27 @@ export default function Platform() {
                       key={section.id}
                       className="flex-shrink-0 w-screen h-screen px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-12 flex items-center"
                     >
-                      <div className="max-w-6xl w-full mx-auto flex flex-col">
+                      <div className="max-w-6xl w-full mx-auto flex flex-col relative">
+                        {/* Layer Diagram Indicator - Top Right Corner - Hide for architecture section */}
+                        {section.id !== "architecture" && (
+                          <div className="absolute -top-12 sm:-top-10 md:-top-8 lg:-top-6 right-0 sm:right-2 md:right-4 z-10">
+                            <LayerDiagram
+                              highlightedLayer={
+                                section.id === "command-center" ? "command-center" :
+                                section.id === "exchange" ? "exchange" :
+                                section.id === "workspace" ? "workspace" :
+                                section.id === "knowledge-base" ? "knowledge-base" :
+                                section.id === "document-intelligence" ? "document-intelligence" :
+                                "command-center"
+                              }
+                            />
+                          </div>
+                        )}
+
                         {/* Section Header */}
-                        <div className="flex items-center justify-center gap-2 mb-3 sm:mb-4">
-                          <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                            <SectionIcon className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-primary" />
+                        <div className="flex flex-col items-center justify-center mb-3 sm:mb-4">
+                          <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mb-2 sm:mb-3">
+                            <SectionIcon className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 text-primary" />
                           </div>
                           <div className="text-center">
                             <h2 className="text-base sm:text-xl md:text-2xl lg:text-3xl text-primary font-heading leading-tight">
@@ -166,12 +183,15 @@ export default function Platform() {
                         {/* Section Content */}
                         {section.id === "architecture" && (
                           <div className="space-y-1 sm:space-y-2">
-                            <ArchitectureDiagram />
+                            <PlatformDiagram />
                           </div>
                         )}
 
                         {section.id === "exchange" && (
                           <div className="space-y-2 sm:space-y-3">
+                            {/* Spacer to match badge height in document-intelligence section */}
+                            <div className="text-center mb-2 h-[28px] sm:h-[32px]"></div>
+
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                               {/* External Vendors */}
                               <Card className="p-3 sm:p-4 space-y-2 shadow-elegant hover:shadow-hover transition-smooth">
@@ -232,6 +252,9 @@ export default function Platform() {
 
                         {section.id === "workspace" && (
                           <div className="space-y-1.5 sm:space-y-2">
+                            {/* Spacer to match badge height in document-intelligence section */}
+                            <div className="text-center mb-2 h-[28px] sm:h-[32px]"></div>
+
                             {/* Level 1: Orchestration Layer */}
                             <Card className="p-1.5 sm:p-2 space-y-0.5 sm:space-y-1 shadow-elegant">
                               <h3 className="text-xs sm:text-sm md:text-base font-heading text-primary">Level 1 - Orchestration</h3>
@@ -329,6 +352,9 @@ export default function Platform() {
 
                         {section.id === "knowledge-base" && (
                           <div className="space-y-2 sm:space-y-3">
+                            {/* Spacer to match badge height in document-intelligence section */}
+                            <div className="text-center mb-2 h-[28px] sm:h-[32px]"></div>
+
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                               {/* Custom Knowledge Graph */}
                               <Card className="p-3 sm:p-4 space-y-2 shadow-elegant hover:shadow-hover transition-smooth">
@@ -433,6 +459,9 @@ export default function Platform() {
 
                         {section.id === "command-center" && (
                           <div className="space-y-2 sm:space-y-3">
+                            {/* Spacer to match badge height in document-intelligence section */}
+                            <div className="text-center mb-2 h-[28px] sm:h-[32px]"></div>
+
                             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
                               <Card className="p-3 sm:p-4 space-y-1.5 shadow-elegant hover:shadow-hover transition-smooth">
                                 <h3 className="text-sm sm:text-base md:text-lg font-heading text-primary">Project Collections</h3>

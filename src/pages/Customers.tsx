@@ -24,7 +24,7 @@ import { useGSAPHorizontalScroll } from "@/hooks/useGSAPHorizontalScroll";
 
 const customerSegments = [
   {
-    title: "Investors (LPs, Family Offices)",
+    title: "Private Investors & Family Offices",
     icon: Building2,
     description: "Faster, clearer visibility into deal progress and risks",
     benefits: [
@@ -40,7 +40,7 @@ const customerSegments = [
     ],
   },
   {
-    title: "Private Equity",
+    title: "Private Equity  & Institutional Investors",
     icon: TrendingUp,
     description: "Win speed to thesis with fewer vendors to coordinate",
     benefits: [
@@ -72,6 +72,22 @@ const customerSegments = [
     ],
   },
   {
+    title: "Advisors \n(Consultants, Lawyers, Accountants)",
+    icon: Users,
+    description: "Standardize workflows without losing rigor",
+    benefits: [
+      "Standardize workflows without losing rigor",
+      "Centralize sources; accelerate artifact generation",
+      "Approvals and governance built in",
+    ],
+    capabilities: [
+      { icon: FileText, label: "Domain Tools", available: true },
+      { icon: Shield, label: "Orchestration", available: true },
+      { icon: Database, label: "Collections", available: true },
+      { icon: BarChart3, label: "Agent Teams", available: true },
+    ],
+  },
+  {
     title: "Investment Banking",
     icon: Briefcase,
     description: "Sharper CIMs and faster buyer Q&A",
@@ -85,22 +101,6 @@ const customerSegments = [
       { icon: BarChart3, label: "Agent Teams", available: true },
       { icon: Database, label: "Collections", available: true },
       { icon: Shield, label: "Orchestration", available: true },
-    ],
-  },
-  {
-    title: "Advisors (Consultants, Lawyers, Accountants)",
-    icon: Users,
-    description: "Standardize workflows without losing rigor",
-    benefits: [
-      "Standardize workflows without losing rigor",
-      "Centralize sources; accelerate artifact generation",
-      "Approvals and governance built in",
-    ],
-    capabilities: [
-      { icon: FileText, label: "Domain Tools", available: true },
-      { icon: Shield, label: "Orchestration", available: true },
-      { icon: Database, label: "Collections", available: true },
-      { icon: BarChart3, label: "Agent Teams", available: true },
     ],
   },
 ];
@@ -184,14 +184,18 @@ export default function Customers() {
                       key={segment.title}
                       className="flex-shrink-0 w-screen h-screen px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-12 flex items-center"
                     >
-                      <div className="max-w-4xl w-full mx-auto flex flex-col">
+                      <div className="max-w-5xl w-full mx-auto flex flex-col">
                         {/* Segment Header */}
                         <div className="flex items-center justify-center gap-2 sm:gap-3 md:gap-4 mb-2 sm:mb-4 md:mb-6">
                           <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
                             <Icon className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 text-primary" />
                           </div>
-                          <h2 className="text-sm sm:text-lg md:text-2xl lg:text-4xl xl:text-5xl text-primary font-heading text-center leading-tight">
-                            {segment.title}
+                          <h2 className="text-sm sm:text-lg md:text-2xl lg:text-4xl xl:text-5xl text-primary font-heading text-center leading-tight max-w-3xl">
+                            {segment.title.split('\n').map((line, idx) => (
+                              <div key={idx} className={idx > 0 ? 'whitespace-nowrap' : ''}>
+                                {line}
+                              </div>
+                            ))}
                           </h2>
                         </div>
 
@@ -323,117 +327,6 @@ export default function Customers() {
                     </div>
                   </div>
                 </div>
-            </div>
-          </div>
-        </section>
-        {/* Industry Expansion Section */}
-        <section className="py-16 bg-white">
-          <div className="container mx-auto px-6">
-            <div className="max-w-5xl mx-auto">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-5xl text-primary font-heading mb-4">
-                  Aerospace-Grade Rigor. Built for Every Industry.
-                </h2>
-                <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
-                  We're launching in aerospace because we know it deeply—but the platform is designed to scale across industries
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-8 mb-12">
-                <Card className="p-8 space-y-4 shadow-elegant">
-                  <h3 className="text-2xl font-heading text-primary">
-                    Why Aerospace First
-                  </h3>
-                  <ul className="space-y-3 text-muted-foreground">
-                    <li className="flex gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Deep expertise:</strong> 25+ years in aerospace M&A, supply chain, and competitive intelligence</span>
-                    </li>
-                    <li className="flex gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Toughest requirements:</strong> Complex regulations, global supply chains, technical depth forces robust architecture</span>
-                    </li>
-                    <li className="flex gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Proven relationships:</strong> Established network across PE firms, primes, suppliers, and industry experts</span>
-                    </li>
-                  </ul>
-                </Card>
-
-                <Card className="p-8 space-y-4 bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant">
-                  <h3 className="text-2xl font-heading text-primary">
-                    Platform Advantages for Other Industries
-                  </h3>
-                  <ul className="space-y-3 text-muted-foreground">
-                    <li className="flex gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Regulatory rigor:</strong> Built to handle complex compliance requirements</span>
-                    </li>
-                    <li className="flex gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Technical depth:</strong> Handles complex technical documents and data structures</span>
-                    </li>
-                    <li className="flex gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Global scale:</strong> Designed for international operations and multi-jurisdiction requirements</span>
-                    </li>
-                  </ul>
-                </Card>
-              </div>
-
-              {/* Expansion Roadmap */}
-              <Card className="p-8 space-y-6">
-                <h3 className="text-2xl font-heading text-primary text-center">
-                  Industry Expansion Roadmap
-                </h3>
-                <div className="grid md:grid-cols-4 gap-6">
-                  <div className="space-y-2">
-                    <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
-                      <span className="text-lg font-bold text-secondary">Q1</span>
-                    </div>
-                    <h4 className="font-semibold text-primary text-center">Healthcare</h4>
-                    <p className="text-sm text-muted-foreground text-center">
-                      Regulatory documents, clinical trial analysis, provider due diligence
-                    </p>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
-                      <span className="text-lg font-bold text-secondary">Q2</span>
-                    </div>
-                    <h4 className="font-semibold text-primary text-center">Technology</h4>
-                    <p className="text-sm text-muted-foreground text-center">
-                      IP analysis, competitive positioning, product roadmap assessment
-                    </p>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
-                      <span className="text-lg font-bold text-secondary">Q3</span>
-                    </div>
-                    <h4 className="font-semibold text-primary text-center">Industrials</h4>
-                    <p className="text-sm text-muted-foreground text-center">
-                      Supply chain mapping, manufacturing operations, quality systems
-                    </p>
-                  </div>
-
-                  <div className="space-y-2">
-                    <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
-                      <span className="text-lg font-bold text-secondary">Q4</span>
-                    </div>
-                    <h4 className="font-semibold text-primary text-center">Financial Services</h4>
-                    <p className="text-sm text-muted-foreground text-center">
-                      Transaction analysis, portfolio company assessment, regulatory review
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-6 border-t border-border text-center">
-                  <p className="text-muted-foreground leading-relaxed">
-                    <strong className="text-primary">Modular architecture means new industries require domain-specific datasets and agent training—not platform rebuilds.</strong> The core capabilities (Document Intelligence, Knowledge Base, Workspace) are industry-agnostic by design.
-                  </p>
-                </div>
-              </Card>
             </div>
           </div>
         </section>

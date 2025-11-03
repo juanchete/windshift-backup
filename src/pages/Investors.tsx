@@ -162,10 +162,6 @@ export default function Investors() {
                     </li>
                     <li className="flex gap-1.5 sm:gap-2">
                       <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span>Knowledge Base infrastructure</span>
-                    </li>
-                    <li className="flex gap-1.5 sm:gap-2">
-                      <CheckCircle2 className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 text-secondary flex-shrink-0 mt-0.5" />
                       <span>Project management layer</span>
                     </li>
                       </ul>
@@ -193,6 +189,10 @@ export default function Investors() {
                     <li className="flex gap-1.5 sm:gap-2">
                       <span className="text-accent">→</span>
                       <span>Multi-industry datasets</span>
+                    </li>
+                    <li className="flex gap-1.5 sm:gap-2">
+                      <span className="text-accent">→</span>
+                      <span>Knowledge Base infrastructure</span>
                     </li>
                       </ul>
                       </Card>
@@ -258,12 +258,13 @@ export default function Investors() {
                       </h2>
                       <ul className="space-y-1 sm:space-y-1.5 md:space-y-2 text-xs sm:text-sm md:text-base text-muted-foreground">
                         <li className="flex gap-1.5 sm:gap-2">
-                          <span className="text-primary font-semibold">•</span>
                           <span><strong className="text-primary">SaaS:</strong> Value-based pricing</span>
                         </li>
                         <li className="flex gap-1.5 sm:gap-2">
-                          <span className="text-primary font-semibold">•</span>
                           <span><strong className="text-primary">White-label:</strong> Enterprise solutions</span>
+                        </li>
+                        <li className="flex gap-1.5 sm:gap-2">
+                          <span><strong className="text-primary">Customized:</strong> Customer-specific solutions</span>
                         </li>
                       </ul>
                         </div>

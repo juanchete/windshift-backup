@@ -1,8 +1,10 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { ShoppingCart, Users, Database, FileText } from "lucide-react";
+import { ShoppingCart, Users, Database, FileText, Shield } from "lucide-react";
 import solutionBackground from "@/assets/solution-background.png";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 export const Solution = () => {
   const ref = useRef(null);
@@ -42,6 +44,26 @@ export const Solution = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <div className="flex flex-col items-center">
+              {/* Project Command Center Row */}
+              <motion.div
+                className="w-full mb-6"
+                initial={{ opacity: 0, y: -20 }}
+                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                transition={{ delay: 0.5, duration: 0.6 }}
+              >
+                <div className="bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 rounded-lg p-4 shadow-elegant border border-secondary/20">
+                  <div className="flex items-center justify-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                      <Shield className="w-5 h-5 text-white" />
+                    </div>
+                    <div className="text-center">
+                      <h3 className="text-lg font-heading text-primary font-bold">Project Command Center</h3>
+                      <p className="text-sm text-muted-foreground">Secure Collaboration with Complete Oversight</p>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+
               {/* Three Pillars */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mb-8">
                 {/* Pillar 1: WindShift Exchange */}
@@ -51,7 +73,7 @@ export const Solution = () => {
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 0.6, duration: 0.6 }}
                 >
-                  <div className="bg-white rounded-t-2xl shadow-elegant p-6 space-y-4 border-4 border-b-0 border-secondary h-64 flex flex-col items-center justify-center">
+                  <div className="bg-white rounded-2xl shadow-elegant p-6 space-y-4 border-4 border-secondary h-64 flex flex-col items-center justify-center">
                     <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
                       <ShoppingCart className="w-8 h-8 text-white" />
                     </div>
@@ -67,7 +89,7 @@ export const Solution = () => {
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 0.8, duration: 0.6 }}
                 >
-                  <div className="bg-white rounded-t-2xl shadow-elegant p-6 space-y-4 border-4 border-b-0 border-secondary h-64 flex flex-col items-center justify-center">
+                  <div className="bg-white rounded-2xl shadow-elegant p-6 space-y-4 border-4 border-secondary h-64 flex flex-col items-center justify-center">
                     <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
                       <Users className="w-8 h-8 text-white" />
                     </div>
@@ -83,7 +105,7 @@ export const Solution = () => {
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ delay: 1.0, duration: 0.6 }}
                 >
-                  <div className="bg-white rounded-t-2xl shadow-elegant p-6 space-y-4 border-4 border-b-0 border-secondary h-64 flex flex-col items-center justify-center">
+                  <div className="bg-white rounded-2xl shadow-elegant p-6 space-y-4 border-4 border-secondary h-64 flex flex-col items-center justify-center">
                     <div className="w-16 h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
                       <Database className="w-8 h-8 text-white" />
                     </div>

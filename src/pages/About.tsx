@@ -167,7 +167,7 @@ export default function About() {
                     </li>
                     <li className="flex gap-2">
                       <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">WindShift Data:</strong> Conversational analytics on aviation datasets. Minutes, not hours for data queries <span className="text-xs">(conversational analytics)</span></span>
+                      <span><strong className="text-primary">WindShift Data:</strong> Conversational analytics on aviation datasets. Minutes, not hours for data queries</span>
                     </li>
                     <li className="flex gap-2">
                       <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
@@ -176,10 +176,6 @@ export default function About() {
                     <li className="flex gap-2">
                       <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
                       <span><strong className="text-primary">Competitive Profiler:</strong> Same-day first drafts for competitive profiles <span className="text-xs">(aerospace pilot)</span></span>
-                    </li>
-                    <li className="flex gap-2">
-                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Project Knowledge Base:</strong> Custom knowledge graphs with Graph RAG architecture</span>
                     </li>
                     <li className="flex gap-2">
                       <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
@@ -214,6 +210,10 @@ export default function About() {
                     <li className="flex gap-2">
                       <ArrowRight className="w-5 h-5 text-blue-700 flex-shrink-0 mt-0.5" />
                       <span><strong className="text-primary">Exchange Expansion:</strong> External vendor integration marketplace</span>
+                    </li>
+                    <li className="flex gap-2">
+                      <CheckCircle2 className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Project Knowledge Base:</strong> Custom knowledge graphs with Graph RAG architecture</span>
                     </li>
                   </ul>
                 </Card>
@@ -253,19 +253,20 @@ export default function About() {
               </p>
             </motion.div>
 
-            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-              {[
-                {
-                  name: "[Team Member 1]",
-                  role: "Data Engineering Lead",
-                  bio: "Ex-[Company]. Built data pipelines processing 100M+ documents. Expert in distributed systems and real-time processing.",
-                },
-                {
-                  name: "[Team Member 2]",
-                  role: "ML Engineering Lead",
-                  bio: "Ex-[Company]. PhD in NLP. Shipped production ML systems serving 10M+ users. Specialized in document understanding.",
-                },
-              ].map((member, index) => (
+            <div className="flex justify-center">
+              <div className="grid md:grid-cols-2 gap-8 max-w-3xl">
+                {[
+                  {
+                    name: "Jordan Pfost",
+                    role: "AI Architect",
+                    bio: "Specializes in AI architecture and machine learning systems, building intelligent solutions for complex diligence workflows.",
+                  },
+                  {
+                    name: "Bobby Estes",
+                    role: "DevOps / MLOps",
+                    bio: "Expert in DevOps and MLOps, ensuring robust infrastructure and seamless deployment of ML systems at scale.",
+                  },
+                ].map((member, index) => (
                 <motion.div
                   key={member.name}
                   initial={{ opacity: 0, y: 50 }}
@@ -296,81 +297,8 @@ export default function About() {
                   </Card>
                 </motion.div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Collaboration Proof Timeline */}
-        <section className="py-16 bg-white">
-          <div className="container mx-auto px-6">
-            <motion.div
-              className="max-w-4xl mx-auto"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-              viewport={{ once: true }}
-            >
-              <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-5xl text-primary font-heading mb-4">
-                  How We Work
-                </h2>
-                <p className="text-lg text-muted-foreground">
-                  Human × Agent collaboration in action
-                </p>
               </div>
-
-              <Card className="p-8 bg-gradient-to-br from-primary/5 to-secondary/5">
-                <div className="space-y-6">
-                  {[
-                    {
-                      icon: Bot,
-                      actor: "Agent",
-                      action: "Processes documents and generates competitive profile",
-                      badge: "Automated",
-                    },
-                    {
-                      icon: ArrowRight,
-                      actor: "Handoff",
-                      action: "Output sent for human review with full audit trail",
-                      badge: "Visible",
-                    },
-                    {
-                      icon: Users,
-                      actor: "Reviewer",
-                      action: "Validates insights, adds context, approves for Knowledge Base",
-                      badge: "Human judgment",
-                    },
-                    {
-                      icon: CheckCircle2,
-                      actor: "System",
-                      action: "Approved work saved to Project Knowledge Base",
-                      badge: "Institutional memory",
-                    },
-                  ].map((step, index) => {
-                    const Icon = step.icon;
-                    return (
-                      <div
-                        key={index}
-                        className="flex items-start gap-4 pb-6 last:pb-0 border-b last:border-0 border-border"
-                      >
-                        <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0">
-                          <Icon className="w-6 h-6 text-secondary" />
-                        </div>
-                        <div className="flex-1">
-                          <div className="flex items-center gap-3 mb-2">
-                            <h3 className="font-heading text-primary">{step.actor}</h3>
-                            <Badge variant="outline" className="text-xs">
-                              {step.badge}
-                            </Badge>
-                          </div>
-                          <p className="text-sm text-muted-foreground">{step.action}</p>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </Card>
-            </motion.div>
+            </div>
           </div>
         </section>
       </main>

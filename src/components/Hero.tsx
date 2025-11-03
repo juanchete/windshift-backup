@@ -6,13 +6,20 @@ import platformDark from "@/assets/platform-dark.png";
 import platformLight from "@/assets/platform-light.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
 import { useState, useEffect } from "react";
+import { ArrowRight } from "lucide-react";
 export const Hero = () => {
-  const capabilities = [
-    "Project Command Center (Team Collaboration)",
-    "WindShift Exchange (Data & Expertise)",
-    "WindShift Workspace (Human-AI Collaboration)",
-    "Project Knowledge Base (Institutional Memory)",
-    "Document Intelligence (Foundation Layer)"
+  const projectCommandCenter = [
+    "WindShift Exchange",
+    "WindShift Workspace",
+    "Project Knowledge Base",
+    "Document Intelligence"
+  ];
+
+  const teamCollaboration = [
+    "Data & Expertise",
+    "Human-AI Collaboration",
+    "Institutional Memory",
+    "Foundation Layer"
   ];
   const [currentImage, setCurrentImage] = useState(0);
   const platformImages = [platformDark, platformLight];
@@ -59,20 +66,84 @@ export const Hero = () => {
           </p>
           
           {/* Capability chips */}
-          <div className="inline-flex flex-col gap-3 pt-4">
-            {capabilities.map((capability, index) => <motion.div key={capability} initial={{
-            opacity: 0,
-            y: 20
-          }} animate={{
-            opacity: 1,
-            y: 0
-          }} transition={{
-            delay: 0.5 + index * 0.1
-          }} className="w-full">
-                <Badge variant="secondary" className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-left w-full whitespace-nowrap">
-                  {capability}
-                </Badge>
-              </motion.div>)}
+          <div className="pt-4">
+            <div className="grid md:grid-cols-[1fr_auto_1fr] gap-4 md:gap-6 items-center">
+              {/* Project Command Center - Left Column */}
+              <div className="flex flex-col gap-3">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="w-full"
+                >
+                  <Badge
+                    variant="secondary"
+                    className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-center w-full justify-center"
+                  >
+                    Project Command Center
+                  </Badge>
+                </motion.div>
+                {projectCommandCenter.map((capability, index) => (
+                  <motion.div
+                    key={capability}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5 + index * 0.1 }}
+                    className="w-full"
+                  >
+                    <Badge
+                      variant="secondary"
+                      className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-center w-full justify-center"
+                    >
+                      {capability}
+                    </Badge>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Arrow */}
+              <motion.div
+                className="hidden md:flex items-center justify-center"
+                initial={{ opacity: 0, scale: 0.5 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.9 }}
+              >
+                <ArrowRight className="w-8 h-8 text-secondary" />
+              </motion.div>
+
+              {/* Team Collaboration - Right Column */}
+              <div className="flex flex-col gap-3">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="w-full"
+                >
+                  <Badge
+                    variant="secondary"
+                    className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-center w-full justify-center"
+                  >
+                    Team Collaboration
+                  </Badge>
+                </motion.div>
+                {teamCollaboration.map((capability, index) => (
+                  <motion.div
+                    key={`collab-${capability}`}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5 + index * 0.1 }}
+                    className="w-full"
+                  >
+                    <Badge
+                      variant="secondary"
+                      className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-center w-full justify-center"
+                    >
+                      {capability}
+                    </Badge>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
           </div>
           
           {/* CTAs */}
