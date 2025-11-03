@@ -99,7 +99,7 @@ export default function SignIn() {
             </h2>
             <p className="text-muted-foreground">
               {isCreatingAccount
-                ? "Create an account to explore the demo workspace. No credit card required."
+                ? <>Create an account to explore the demo workspace.<br />No credit card required.</>
                 : "Sign in to continue to your workspace"}
             </p>
           </div>
