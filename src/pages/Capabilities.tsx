@@ -35,7 +35,7 @@ interface ICapability {
 
 const capabilityGroups = [
   {
-    groupTitle: "Project Command Center\n ",
+    groupTitle: "Project Command Center",
     groupIcon: Shield,
     layerId: "command-center" as const,
     capabilities: [
@@ -70,7 +70,7 @@ const capabilityGroups = [
     ],
   },
   {
-    groupTitle: "Exchange Capabilities\n ",
+    groupTitle: "Exchange Capabilities",
     groupIcon: Globe,
     layerId: "exchange" as const,
     capabilities: [
@@ -252,7 +252,7 @@ const capabilityGroups = [
     ],
   },
   {
-    groupTitle: "Knowledge Base Capabilities\n ",
+    groupTitle: "Knowledge Base Capabilities",
     groupIcon: Database,
     layerId: "knowledge-base" as const,
     capabilities: [
@@ -444,8 +444,8 @@ export default function Capabilities() {
                     className="flex-shrink-0 w-screen h-screen px-3 sm:px-6 md:px-12 py-4 sm:py-8 md:py-12 flex items-center"
                   >
                       <div className="max-w-6xl w-full mx-auto flex flex-col relative">
-                        {/* Layer Diagram - Top Right Corner */}
-                        <div className="absolute -top-12 sm:-top-10 md:-top-8 lg:-top-6 right-0 sm:right-2 md:right-4 lg:right-8 z-10">
+                        {/* Layer Diagram - Top Right Corner - Hidden on mobile */}
+                        <div className="hidden md:block absolute -top-12 sm:-top-10 md:-top-8 lg:-top-6 right-0 sm:right-2 md:right-4 lg:right-8 z-10">
                           <LayerDiagram highlightedLayer={group.layerId} />
                         </div>
 
@@ -463,8 +463,8 @@ export default function Capabilities() {
                           </h2>
                         </div>
 
-                        {/* Spacer to maintain consistent alignment across all sections */}
-                        <div className="h-[28px] sm:h-[32px]"></div>
+                        {/* Spacer to maintain consistent alignment across all sections - Only on larger screens */}
+                        <div className="hidden md:block md:h-[28px] lg:h-[32px]"></div>
 
                         {/* Capabilities Grid - Paired Layout */}
                         <div className={`grid gap-2 sm:gap-3 ${

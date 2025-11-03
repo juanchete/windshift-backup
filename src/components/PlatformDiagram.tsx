@@ -24,32 +24,32 @@ export const PlatformDiagram = ({ className }: IPlatformDiagramProps) => {
         </div>
 
         {/* Three Pillars */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 md:gap-6 w-full">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 md:gap-4 lg:gap-6 w-full">
           {/* Pillar 1: WindShift Exchange */}
-          <div className="bg-white rounded-xl sm:rounded-2xl shadow-elegant p-4 sm:p-6 space-y-2 sm:space-y-4 border-2 sm:border-4 border-secondary h-48 sm:h-56 md:h-64 flex flex-col items-center justify-center">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
-              <ShoppingCart className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
+          <div className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-elegant p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 lg:space-y-4 border sm:border-2 md:border-4 border-secondary min-h-[140px] sm:min-h-[180px] md:min-h-[224px] lg:min-h-[256px] flex flex-col items-center justify-center">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
+              <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-8 lg:h-8 text-white" />
             </div>
-            <h3 className="font-heading text-base sm:text-lg md:text-xl text-primary font-bold text-center">WindShift Exchange</h3>
-            <p className="text-xs sm:text-sm text-muted-foreground text-center">Access external vendors and WindShift data sources</p>
+            <h3 className="font-heading text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-primary font-bold text-center leading-tight">WindShift Exchange</h3>
+            <p className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm text-muted-foreground text-center leading-tight">Access external vendors and WindShift data sources</p>
           </div>
 
           {/* Pillar 2: WindShift Workspace */}
-          <div className="bg-white rounded-xl sm:rounded-2xl shadow-elegant p-4 sm:p-6 space-y-2 sm:space-y-4 border-2 sm:border-4 border-secondary h-48 sm:h-56 md:h-64 flex flex-col items-center justify-center">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
-              <Users className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
+          <div className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-elegant p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 lg:space-y-4 border sm:border-2 md:border-4 border-secondary min-h-[140px] sm:min-h-[180px] md:min-h-[224px] lg:min-h-[256px] flex flex-col items-center justify-center">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
+              <Users className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-8 lg:h-8 text-white" />
             </div>
-            <h3 className="font-heading text-base sm:text-lg md:text-xl text-primary font-bold text-center">WindShift Workspace</h3>
-            <p className="text-xs sm:text-sm text-muted-foreground text-center">Orchestrate workflows with agent teams and domain-specific tools</p>
+            <h3 className="font-heading text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-primary font-bold text-center leading-tight">WindShift Workspace</h3>
+            <p className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm text-muted-foreground text-center leading-tight">Orchestrate workflows with agent teams and domain-specific tools</p>
           </div>
 
           {/* Pillar 3: Project Knowledge Base */}
-          <div className="bg-white rounded-xl sm:rounded-2xl shadow-elegant p-4 sm:p-6 space-y-2 sm:space-y-4 border-2 sm:border-4 border-secondary h-48 sm:h-56 md:h-64 flex flex-col items-center justify-center">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
-              <Database className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-white" />
+          <div className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-elegant p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 lg:space-y-4 border sm:border-2 md:border-4 border-secondary min-h-[140px] sm:min-h-[180px] md:min-h-[224px] lg:min-h-[256px] flex flex-col items-center justify-center">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
+              <Database className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-8 lg:h-8 text-white" />
             </div>
-            <h3 className="font-heading text-base sm:text-lg md:text-xl text-primary font-bold text-center">Project Knowledge Base</h3>
-            <p className="text-xs sm:text-sm text-muted-foreground text-center">Centralized repository for documents and insights</p>
+            <h3 className="font-heading text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl text-primary font-bold text-center leading-tight">Project Knowledge Base</h3>
+            <p className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm text-muted-foreground text-center leading-tight">Centralized repository for documents and insights</p>
           </div>
         </div>
 

@@ -147,9 +147,9 @@ export default function Platform() {
                       className="flex-shrink-0 w-screen h-screen px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-12 flex items-center"
                     >
                       <div className="max-w-6xl w-full mx-auto flex flex-col relative">
-                        {/* Layer Diagram Indicator - Top Right Corner - Hide for architecture section */}
+                        {/* Layer Diagram Indicator - Top Right Corner - Hide for architecture section and mobile */}
                         {section.id !== "architecture" && (
-                          <div className="absolute -top-12 sm:-top-10 md:-top-8 lg:-top-6 right-0 sm:right-2 md:right-4 z-10">
+                          <div className="hidden md:block absolute -top-12 sm:-top-10 md:-top-8 lg:-top-6 right-0 sm:right-2 md:right-4 z-10">
                             <LayerDiagram
                               highlightedLayer={
                                 section.id === "command-center" ? "command-center" :
@@ -189,8 +189,8 @@ export default function Platform() {
 
                         {section.id === "exchange" && (
                           <div className="space-y-2 sm:space-y-3">
-                            {/* Spacer to match badge height in document-intelligence section */}
-                            <div className="text-center mb-2 h-[28px] sm:h-[32px]"></div>
+                            {/* Spacer to match badge height in document-intelligence section - Only on larger screens */}
+                            <div className="hidden md:block text-center mb-2 md:h-[28px] lg:h-[32px]"></div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                               {/* External Vendors */}
@@ -252,8 +252,8 @@ export default function Platform() {
 
                         {section.id === "workspace" && (
                           <div className="space-y-1.5 sm:space-y-2">
-                            {/* Spacer to match badge height in document-intelligence section */}
-                            <div className="text-center mb-2 h-[28px] sm:h-[32px]"></div>
+                            {/* Spacer to match badge height in document-intelligence section - Only on larger screens */}
+                            <div className="hidden md:block text-center mb-2 md:h-[28px] lg:h-[32px]"></div>
 
                             {/* Level 1: Orchestration Layer */}
                             <Card className="p-1.5 sm:p-2 space-y-0.5 sm:space-y-1 shadow-elegant">
@@ -352,8 +352,8 @@ export default function Platform() {
 
                         {section.id === "knowledge-base" && (
                           <div className="space-y-2 sm:space-y-3">
-                            {/* Spacer to match badge height in document-intelligence section */}
-                            <div className="text-center mb-2 h-[28px] sm:h-[32px]"></div>
+                            {/* Spacer to match badge height in document-intelligence section - Only on larger screens */}
+                            <div className="hidden md:block text-center mb-2 md:h-[28px] lg:h-[32px]"></div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
                               {/* Custom Knowledge Graph */}
@@ -459,8 +459,8 @@ export default function Platform() {
 
                         {section.id === "command-center" && (
                           <div className="space-y-2 sm:space-y-3">
-                            {/* Spacer to match badge height in document-intelligence section */}
-                            <div className="text-center mb-2 h-[28px] sm:h-[32px]"></div>
+                            {/* Spacer to match badge height in document-intelligence section - Only on larger screens */}
+                            <div className="hidden md:block text-center mb-2 md:h-[28px] lg:h-[32px]"></div>
 
                             <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
                               <Card className="p-3 sm:p-4 space-y-1.5 shadow-elegant hover:shadow-hover transition-smooth">
