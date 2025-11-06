@@ -36,53 +36,19 @@ export const DayOneValue = () => {
     if (!wrapperRef.current || !containerRef.current) return;
 
     const wrapper = wrapperRef.current;
-    const sectionsArray = gsap.utils.toArray<HTMLElement>(".pilot-section");
+    const container = containerRef.current;
 
     const ctx = gsap.context(() => {
-      const scrollTween = gsap.to(sectionsArray, {
-        xPercent: -100 * (sectionsArray.length - 1),
+      gsap.to(container, {
+        x: () => -(container.scrollWidth - window.innerWidth),
         ease: "none",
         scrollTrigger: {
           trigger: wrapper,
           pin: true,
           scrub: 1,
-          end: () => `+=${containerRef.current!.offsetWidth}`,
-          invalidateOnRefresh: true
-        }
-      });
-
-      sectionsArray.forEach((section) => {
-        const headline = section.querySelector(".pilot-headline");
-        const card = section.querySelector(".pilot-card");
-
-        if (headline) {
-          gsap.from(headline, {
-            y: -100,
-            opacity: 0,
-            duration: 2,
-            ease: "elastic.out(1, 0.5)",
-            scrollTrigger: {
-              trigger: section,
-              containerAnimation: scrollTween,
-              start: "left center",
-              toggleActions: "play none none reverse"
-            }
-          });
-        }
-
-        if (card) {
-          gsap.from(card, {
-            scale: 0.8,
-            opacity: 0,
-            duration: 1.5,
-            ease: "back.out(1.7)",
-            scrollTrigger: {
-              trigger: section,
-              containerAnimation: scrollTween,
-              start: "left 60%",
-              toggleActions: "play none none reverse"
-            }
-          });
+          end: () => `+=${container.scrollWidth - window.innerWidth}`,
+          invalidateOnRefresh: true,
+          anticipatePin: 1
         }
       });
     });
@@ -106,8 +72,8 @@ export const DayOneValue = () => {
       />
 
       <div ref={wrapperRef} className="relative">
-        <div ref={containerRef} className="flex" style={{ width: `${sections.length * 100}vw` }}>
-          <div className="pilot-section w-screen h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto">
+        <div ref={containerRef} className="flex gap-6 sm:gap-8 md:gap-12 pl-[10vw]">
+          <div className="pilot-section h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto" style={{ width: 'calc(80vw - 3rem)' }}>
             <div className="max-w-4xl w-full mx-auto flex flex-col h-full justify-center">
               <div className="space-y-6 sm:space-y-8 text-white text-center">
                 <h2 className="pilot-headline text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight font-heading">
@@ -139,7 +105,7 @@ export const DayOneValue = () => {
             </div>
           </div>
 
-          <div className="pilot-section w-screen h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto">
+          <div className="pilot-section h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto" style={{ width: 'calc(80vw - 3rem)' }}>
             <div className="max-w-4xl w-full mx-auto flex flex-col h-full justify-center">
               <div className="space-y-6 sm:space-y-8">
                 <h2 className="text-3xl sm:text-4xl md:text-5xl text-white text-center font-heading">

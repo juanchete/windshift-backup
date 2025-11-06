@@ -42,40 +42,19 @@ export const TabbedContent = () => {
 
     const wrapper = wrapperRef.current;
     const container = containerRef.current;
-    const sectionsArray = gsap.utils.toArray<HTMLElement>(".horizontal-section");
 
     const ctx = gsap.context(() => {
       // Main horizontal scroll animation
-      const scrollTween = gsap.to(sectionsArray, {
-        xPercent: -100 * (sectionsArray.length - 1),
+      gsap.to(container, {
+        x: () => -(container.scrollWidth - window.innerWidth),
         ease: "none",
         scrollTrigger: {
           trigger: wrapper,
           pin: true,
           scrub: 1,
-          end: () => `+=${container.offsetWidth}`,
-          invalidateOnRefresh: true
-        }
-      });
-
-      // Animate content inside each section
-      sectionsArray.forEach((section) => {
-        const animElements = section.querySelectorAll(".anim");
-
-        if (animElements.length > 0) {
-          gsap.from(animElements, {
-            y: -130,
-            opacity: 0,
-            duration: 2,
-            ease: "elastic.out(1, 0.5)",
-            stagger: 0.1,
-            scrollTrigger: {
-              trigger: section,
-              containerAnimation: scrollTween,
-              start: "left center",
-              toggleActions: "play none none reverse"
-            }
-          });
+          end: () => `+=${container.scrollWidth - window.innerWidth}`,
+          invalidateOnRefresh: true,
+          anticipatePin: 1
         }
       });
     });
@@ -101,10 +80,10 @@ export const TabbedContent = () => {
       {/* Wrapper for GSAP pinning */}
       <div ref={wrapperRef} className="relative">
         {/* Container with sections */}
-        <div ref={containerRef} className="flex" style={{ width: `${sections.length * 100}vw` }}>
+        <div ref={containerRef} className="flex gap-6 sm:gap-8 md:gap-12 pl-[10vw]">
 
-          {/* Panel 3: Industry Expansion */}
-          <div className="horizontal-section w-screen h-screen flex-shrink-0 px-2 sm:px-4 md:px-8 lg:px-12 py-2 sm:py-3 md:py-4 lg:py-6 flex items-center overflow-y-auto">
+          {/* Panel 1: Industry Expansion */}
+          <div className="horizontal-section h-screen flex-shrink-0 px-2 sm:px-4 md:px-8 lg:px-12 py-2 sm:py-3 md:py-4 lg:py-6 flex items-center overflow-y-auto" style={{ width: 'calc(80vw - 3rem)' }}>
             <div className="max-w-5xl w-full mx-auto flex flex-col">
               <div className="text-center mb-2 sm:mb-3 md:mb-4 lg:mb-6 anim">
                 <div className="flex items-center justify-center gap-1.5 sm:gap-2 md:gap-3 mb-1 sm:mb-1.5 md:mb-2">
@@ -222,7 +201,7 @@ export const TabbedContent = () => {
                   <div
                     key={idx}
                     className={`h-1 sm:h-1.5 rounded-full transition-all ${
-                      idx === 2
+                      idx === 0
                         ? "w-4 sm:w-6 bg-primary"
                         : "w-1 sm:w-1.5 bg-primary/30"
                     }`}
@@ -233,7 +212,7 @@ export const TabbedContent = () => {
           </div>
 
           {/* Panel 2: ROI Calculator */}
-          <div className="horizontal-section w-screen h-screen flex-shrink-0 px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-8 flex items-center">
+          <div className="horizontal-section h-screen flex-shrink-0 px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-8 flex items-center" style={{ width: 'calc(80vw - 3rem)' }}>
             <div className="max-w-5xl w-full mx-auto flex flex-col">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-6 items-center">
                 {/* Left content */}
@@ -356,7 +335,7 @@ export const TabbedContent = () => {
                   <div
                     key={idx}
                     className={`h-1 sm:h-1.5 rounded-full transition-all ${
-                      idx === 0
+                      idx === 1
                         ? "w-4 sm:w-6 bg-primary"
                         : "w-1 sm:w-1.5 bg-primary/30"
                     }`}
@@ -367,7 +346,7 @@ export const TabbedContent = () => {
           </div>
 
           {/* Panel 3: Get Started */}
-          <div className="horizontal-section w-screen h-screen flex-shrink-0 px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-8 flex items-center">
+          <div className="horizontal-section h-screen flex-shrink-0 px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-8 flex items-center" style={{ width: 'calc(80vw - 3rem)' }}>
             <div className="max-w-4xl w-full mx-auto flex flex-col">
               <div className="space-y-3 sm:space-y-4 md:space-y-6">
                 <div className="text-center space-y-2 sm:space-y-3 md:space-y-4 anim">
@@ -429,7 +408,7 @@ export const TabbedContent = () => {
                   <div
                     key={idx}
                     className={`h-1 sm:h-1.5 rounded-full transition-all ${
-                      idx === 1
+                      idx === 2
                         ? "w-4 sm:w-6 bg-primary"
                         : "w-1 sm:w-1.5 bg-primary/30"
                     }`}

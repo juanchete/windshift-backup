@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback } from "react";
+import { useRef, useState, useCallback, useEffect } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
@@ -73,6 +73,10 @@ export default function Platform() {
   const [currentPanel, setCurrentPanel] = useState(0);
 
   const totalPanels = platformSections.length;
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
 
   const handleProgressUpdate = useCallback((progress: number) => {
     const newPanel = Math.round(progress * (totalPanels - 1));
