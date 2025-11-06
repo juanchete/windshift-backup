@@ -51,7 +51,7 @@ export const Solution = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.5, duration: 0.6 }}
               >
-                <div className="bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 rounded-lg p-4 shadow-elegant border border-secondary/20">
+                <div className="bg-gradient-to-r from-primary/10 via-secondary/10 to-primary/10 rounded-lg p-4 shadow-elegant border-4 border-secondary">
                   <div className="flex items-center justify-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
                       <Shield className="w-5 h-5 text-white" />

@@ -67,9 +67,9 @@ export const Hero = () => {
           
           {/* Capability chips */}
           <div className="pt-4">
-            <div className="grid md:grid-cols-[1fr_auto_1fr] gap-4 md:gap-6 items-center">
-              {/* Project Command Center - Left Column */}
-              <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3">
+              {/* Headers Row */}
+              <div className="grid md:grid-cols-[1fr_auto_1fr] gap-4 md:gap-6 items-center">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -78,41 +78,21 @@ export const Hero = () => {
                 >
                   <Badge
                     variant="secondary"
-                    className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-center w-full justify-center"
+                    className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-2 border-secondary hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-center w-full justify-center font-semibold"
                   >
                     Project Command Center
                   </Badge>
                 </motion.div>
-                {projectCommandCenter.map((capability, index) => (
-                  <motion.div
-                    key={capability}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.5 + index * 0.1 }}
-                    className="w-full"
-                  >
-                    <Badge
-                      variant="secondary"
-                      className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-center w-full justify-center"
-                    >
-                      {capability}
-                    </Badge>
-                  </motion.div>
-                ))}
-              </div>
 
-              {/* Arrow */}
-              <motion.div
-                className="hidden md:flex items-center justify-center"
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.9 }}
-              >
-                <ArrowRight className="w-8 h-8 text-secondary" />
-              </motion.div>
+                <motion.div
+                  className="hidden md:flex items-center justify-center"
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.5 }}
+                >
+                  <ArrowRight className="w-6 h-6 text-secondary" />
+                </motion.div>
 
-              {/* Team Collaboration - Right Column */}
-              <div className="flex flex-col gap-3">
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -121,14 +101,17 @@ export const Hero = () => {
                 >
                   <Badge
                     variant="secondary"
-                    className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-center w-full justify-center"
+                    className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-2 border-secondary hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-center w-full justify-center font-semibold"
                   >
                     Team Collaboration
                   </Badge>
                 </motion.div>
-                {teamCollaboration.map((capability, index) => (
+              </div>
+
+              {/* Pills with arrows */}
+              {projectCommandCenter.map((leftCapability, index) => (
+                <div key={leftCapability} className="grid md:grid-cols-[1fr_auto_1fr] gap-4 md:gap-6 items-center">
                   <motion.div
-                    key={`collab-${capability}`}
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.5 + index * 0.1 }}
@@ -138,34 +121,61 @@ export const Hero = () => {
                       variant="secondary"
                       className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-center w-full justify-center"
                     >
-                      {capability}
+                      {leftCapability}
                     </Badge>
                   </motion.div>
-                ))}
-              </div>
+
+                  <motion.div
+                    className="hidden md:flex items-center justify-center"
+                    initial={{ opacity: 0, scale: 0.5 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.6 + index * 0.1 }}
+                  >
+                    <ArrowRight className="w-6 h-6 text-secondary" />
+                  </motion.div>
+
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.5 + index * 0.1 }}
+                    className="w-full"
+                  >
+                    <Badge
+                      variant="secondary"
+                      className="px-5 py-3 text-sm bg-secondary/20 text-primary-foreground border-secondary/30 hover:bg-secondary/30 transition-smooth backdrop-blur-sm text-center w-full justify-center"
+                    >
+                      {teamCollaboration[index]}
+                    </Badge>
+                  </motion.div>
+                </div>
+              ))}
             </div>
           </div>
           
           {/* CTAs */}
-          <motion.div className="flex flex-wrap gap-4 pt-6 justify-center lg:justify-start" initial={{
-          opacity: 0
-        }} animate={{
-          opacity: 1
-        }} transition={{
-          delay: 0.9
-        }}>
-            <Button
-              size="lg"
-              className="bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-smooth text-base px-8 py-6 w-48"
-            >
-              Request a demo
-            </Button>
-            <Button
-              size="lg"
-              className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6 w-48"
-            >
-              Try It
-            </Button>
+          <motion.div
+            className="pt-6"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.9 }}
+          >
+            <div className="grid md:grid-cols-[1fr_auto_1fr] gap-4 md:gap-6 items-center">
+              <Button
+                size="lg"
+                className="bg-secondary text-secondary-foreground hover:bg-secondary/90 transition-smooth text-base px-8 py-6 w-full"
+              >
+                Request a demo
+              </Button>
+
+              <div className="hidden md:block w-6" />
+
+              <Button
+                size="lg"
+                className="bg-accent text-accent-foreground hover:bg-accent/90 transition-smooth text-base px-8 py-6 w-full"
+              >
+                Try It
+              </Button>
+            </div>
           </motion.div>
         </motion.div>
 

@@ -102,7 +102,137 @@ export const TabbedContent = () => {
       <div ref={wrapperRef} className="relative">
         {/* Container with sections */}
         <div ref={containerRef} className="flex" style={{ width: `${sections.length * 100}vw` }}>
-          {/* Panel 1: ROI Calculator */}
+
+          {/* Panel 3: Industry Expansion */}
+          <div className="horizontal-section w-screen h-screen flex-shrink-0 px-2 sm:px-4 md:px-8 lg:px-12 py-2 sm:py-3 md:py-4 lg:py-6 flex items-center overflow-y-auto">
+            <div className="max-w-5xl w-full mx-auto flex flex-col">
+              <div className="text-center mb-2 sm:mb-3 md:mb-4 lg:mb-6 anim">
+                <div className="flex items-center justify-center gap-1.5 sm:gap-2 md:gap-3 mb-1 sm:mb-1.5 md:mb-2">
+                  <div className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-lg sm:rounded-xl bg-secondary/10 flex items-center justify-center">
+                    <Globe className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 lg:w-6 lg:h-6 text-secondary" />
+                  </div>
+                  <h2 className="text-xs sm:text-sm md:text-base lg:text-xl xl:text-2xl text-primary leading-tight font-heading">
+                    Aerospace-Grade Rigor. <span className="text-secondary">Built for Every Industry.</span>
+                  </h2>
+                </div>
+                <p className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm text-muted-foreground max-w-3xl mx-auto leading-tight">
+                  We're launching in aerospace because we know it deeply—but the platform is designed to scale across industries
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-1.5 sm:gap-2 md:gap-3 lg:gap-4 mb-2 sm:mb-3 md:mb-4 lg:mb-6 anim">
+                <Card className="p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 shadow-elegant">
+                  <h3 className="text-[11px] sm:text-xs md:text-sm lg:text-base xl:text-lg font-heading text-primary">
+                    Why Aerospace First
+                  </h3>
+                  <ul className="space-y-1 sm:space-y-1.5 md:space-y-2 text-muted-foreground">
+                    <li className="flex gap-1 sm:gap-1.5 md:gap-2 text-[9px] sm:text-[10px] md:text-xs lg:text-sm">
+                      <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Deep expertise:</strong> 25+ years in aerospace M&A, supply chain, and competitive intelligence</span>
+                    </li>
+                    <li className="flex gap-1 sm:gap-1.5 md:gap-2 text-[9px] sm:text-[10px] md:text-xs lg:text-sm">
+                      <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Toughest requirements:</strong> Complex regulations, global supply chains, technical depth forces robust architecture</span>
+                    </li>
+                    <li className="flex gap-1 sm:gap-1.5 md:gap-2 text-[9px] sm:text-[10px] md:text-xs lg:text-sm">
+                      <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Proven relationships:</strong> Established network across PE firms, primes, suppliers, and industry experts</span>
+                    </li>
+                  </ul>
+                </Card>
+
+                <Card className="p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant">
+                  <h3 className="text-[11px] sm:text-xs md:text-sm lg:text-base xl:text-lg font-heading text-primary">
+                    Platform Advantages for Other Industries
+                  </h3>
+                  <ul className="space-y-1 sm:space-y-1.5 md:space-y-2 text-muted-foreground">
+                    <li className="flex gap-1 sm:gap-1.5 md:gap-2 text-[9px] sm:text-[10px] md:text-xs lg:text-sm">
+                      <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Regulatory rigor:</strong> Built to handle complex compliance requirements</span>
+                    </li>
+                    <li className="flex gap-1 sm:gap-1.5 md:gap-2 text-[9px] sm:text-[10px] md:text-xs lg:text-sm">
+                      <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Technical depth:</strong> Handles complex technical documents and data structures</span>
+                    </li>
+                    <li className="flex gap-1 sm:gap-1.5 md:gap-2 text-[9px] sm:text-[10px] md:text-xs lg:text-sm">
+                      <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 text-secondary flex-shrink-0 mt-0.5" />
+                      <span><strong className="text-primary">Global scale:</strong> Designed for international operations and multi-jurisdiction requirements</span>
+                    </li>
+                  </ul>
+                </Card>
+              </div>
+
+              {/* Expansion Roadmap */}
+              <Card className="p-2 sm:p-3 md:p-4 lg:p-6 space-y-1.5 sm:space-y-2 md:space-y-3 lg:space-y-4 anim">
+                <h3 className="text-[11px] sm:text-xs md:text-sm lg:text-base xl:text-lg font-heading text-primary text-center">
+                  Industry Expansion Roadmap
+                </h3>
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-2 md:gap-3 lg:gap-4">
+                  <div className="space-y-0.5 sm:space-y-1 md:space-y-1.5">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
+                      <span className="text-xs sm:text-sm md:text-base font-bold text-secondary">Q1</span>
+                    </div>
+                    <h4 className="font-semibold text-primary text-center text-[10px] sm:text-xs md:text-sm">Healthcare</h4>
+                    <p className="text-[8px] sm:text-[9px] md:text-[10px] lg:text-xs text-muted-foreground text-center leading-tight">
+                      Regulatory documents, clinical trial analysis, provider due diligence
+                    </p>
+                  </div>
+
+                  <div className="space-y-0.5 sm:space-y-1 md:space-y-1.5">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
+                      <span className="text-xs sm:text-sm md:text-base font-bold text-secondary">Q2</span>
+                    </div>
+                    <h4 className="font-semibold text-primary text-center text-[10px] sm:text-xs md:text-sm">Technology</h4>
+                    <p className="text-[8px] sm:text-[9px] md:text-[10px] lg:text-xs text-muted-foreground text-center leading-tight">
+                      IP analysis, competitive positioning, product roadmap assessment
+                    </p>
+                  </div>
+
+                  <div className="space-y-0.5 sm:space-y-1 md:space-y-1.5">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
+                      <span className="text-xs sm:text-sm md:text-base font-bold text-secondary">Q3</span>
+                    </div>
+                    <h4 className="font-semibold text-primary text-center text-[10px] sm:text-xs md:text-sm">Industrials</h4>
+                    <p className="text-[8px] sm:text-[9px] md:text-[10px] lg:text-xs text-muted-foreground text-center leading-tight">
+                      Supply chain mapping, manufacturing operations, quality systems
+                    </p>
+                  </div>
+
+                  <div className="space-y-0.5 sm:space-y-1 md:space-y-1.5">
+                    <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
+                      <span className="text-xs sm:text-sm md:text-base font-bold text-secondary">Q4</span>
+                    </div>
+                    <h4 className="font-semibold text-primary text-center text-[10px] sm:text-xs md:text-sm">Financial Services</h4>
+                    <p className="text-[8px] sm:text-[9px] md:text-[10px] lg:text-xs text-muted-foreground text-center leading-tight">
+                      Transaction analysis, portfolio company assessment, regulatory review
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-1.5 sm:pt-2 md:pt-3 lg:pt-4 border-t border-border text-center">
+                  <p className="text-muted-foreground text-[9px] sm:text-[10px] md:text-xs lg:text-sm leading-tight">
+                    <strong className="text-primary">Modular architecture means new industries require domain-specific datasets and agent training—not platform rebuilds.</strong> The core capabilities (Document Intelligence, Knowledge Base, Workspace) are industry-agnostic by design.
+                  </p>
+                </div>
+              </Card>
+
+              {/* Page Indicators */}
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2 mt-3 sm:mt-4">
+                {sections.map((_, idx) => (
+                  <div
+                    key={idx}
+                    className={`h-1 sm:h-1.5 rounded-full transition-all ${
+                      idx === 2
+                        ? "w-4 sm:w-6 bg-primary"
+                        : "w-1 sm:w-1.5 bg-primary/30"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Panel 2: ROI Calculator */}
           <div className="horizontal-section w-screen h-screen flex-shrink-0 px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-8 flex items-center">
             <div className="max-w-5xl w-full mx-auto flex flex-col">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-6 items-center">
@@ -236,7 +366,7 @@ export const TabbedContent = () => {
             </div>
           </div>
 
-          {/* Panel 2: Get Started */}
+          {/* Panel 3: Get Started */}
           <div className="horizontal-section w-screen h-screen flex-shrink-0 px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-8 flex items-center">
             <div className="max-w-4xl w-full mx-auto flex flex-col">
               <div className="space-y-3 sm:space-y-4 md:space-y-6">
@@ -300,135 +430,6 @@ export const TabbedContent = () => {
                     key={idx}
                     className={`h-1 sm:h-1.5 rounded-full transition-all ${
                       idx === 1
-                        ? "w-4 sm:w-6 bg-primary"
-                        : "w-1 sm:w-1.5 bg-primary/30"
-                    }`}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Panel 3: Industry Expansion */}
-          <div className="horizontal-section w-screen h-screen flex-shrink-0 px-2 sm:px-4 md:px-8 lg:px-12 py-2 sm:py-3 md:py-4 lg:py-6 flex items-center overflow-y-auto">
-            <div className="max-w-5xl w-full mx-auto flex flex-col">
-              <div className="text-center mb-2 sm:mb-3 md:mb-4 lg:mb-6 anim">
-                <div className="flex items-center justify-center gap-1.5 sm:gap-2 md:gap-3 mb-1 sm:mb-1.5 md:mb-2">
-                  <div className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-lg sm:rounded-xl bg-secondary/10 flex items-center justify-center">
-                    <Globe className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 lg:w-6 lg:h-6 text-secondary" />
-                  </div>
-                  <h2 className="text-xs sm:text-sm md:text-base lg:text-xl xl:text-2xl text-primary leading-tight font-heading">
-                    Aerospace-Grade Rigor. <span className="text-secondary">Built for Every Industry.</span>
-                  </h2>
-                </div>
-                <p className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm text-muted-foreground max-w-3xl mx-auto leading-tight">
-                  We're launching in aerospace because we know it deeply—but the platform is designed to scale across industries
-                </p>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-1.5 sm:gap-2 md:gap-3 lg:gap-4 mb-2 sm:mb-3 md:mb-4 lg:mb-6 anim">
-                <Card className="p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 shadow-elegant">
-                  <h3 className="text-[11px] sm:text-xs md:text-sm lg:text-base xl:text-lg font-heading text-primary">
-                    Why Aerospace First
-                  </h3>
-                  <ul className="space-y-1 sm:space-y-1.5 md:space-y-2 text-muted-foreground">
-                    <li className="flex gap-1 sm:gap-1.5 md:gap-2 text-[9px] sm:text-[10px] md:text-xs lg:text-sm">
-                      <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Deep expertise:</strong> 25+ years in aerospace M&A, supply chain, and competitive intelligence</span>
-                    </li>
-                    <li className="flex gap-1 sm:gap-1.5 md:gap-2 text-[9px] sm:text-[10px] md:text-xs lg:text-sm">
-                      <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Toughest requirements:</strong> Complex regulations, global supply chains, technical depth forces robust architecture</span>
-                    </li>
-                    <li className="flex gap-1 sm:gap-1.5 md:gap-2 text-[9px] sm:text-[10px] md:text-xs lg:text-sm">
-                      <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Proven relationships:</strong> Established network across PE firms, primes, suppliers, and industry experts</span>
-                    </li>
-                  </ul>
-                </Card>
-
-                <Card className="p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant">
-                  <h3 className="text-[11px] sm:text-xs md:text-sm lg:text-base xl:text-lg font-heading text-primary">
-                    Platform Advantages for Other Industries
-                  </h3>
-                  <ul className="space-y-1 sm:space-y-1.5 md:space-y-2 text-muted-foreground">
-                    <li className="flex gap-1 sm:gap-1.5 md:gap-2 text-[9px] sm:text-[10px] md:text-xs lg:text-sm">
-                      <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Regulatory rigor:</strong> Built to handle complex compliance requirements</span>
-                    </li>
-                    <li className="flex gap-1 sm:gap-1.5 md:gap-2 text-[9px] sm:text-[10px] md:text-xs lg:text-sm">
-                      <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Technical depth:</strong> Handles complex technical documents and data structures</span>
-                    </li>
-                    <li className="flex gap-1 sm:gap-1.5 md:gap-2 text-[9px] sm:text-[10px] md:text-xs lg:text-sm">
-                      <CheckCircle2 className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 text-secondary flex-shrink-0 mt-0.5" />
-                      <span><strong className="text-primary">Global scale:</strong> Designed for international operations and multi-jurisdiction requirements</span>
-                    </li>
-                  </ul>
-                </Card>
-              </div>
-
-              {/* Expansion Roadmap */}
-              <Card className="p-2 sm:p-3 md:p-4 lg:p-6 space-y-1.5 sm:space-y-2 md:space-y-3 lg:space-y-4 anim">
-                <h3 className="text-[11px] sm:text-xs md:text-sm lg:text-base xl:text-lg font-heading text-primary text-center">
-                  Industry Expansion Roadmap
-                </h3>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-1.5 sm:gap-2 md:gap-3 lg:gap-4">
-                  <div className="space-y-0.5 sm:space-y-1 md:space-y-1.5">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
-                      <span className="text-xs sm:text-sm md:text-base font-bold text-secondary">Q1</span>
-                    </div>
-                    <h4 className="font-semibold text-primary text-center text-[10px] sm:text-xs md:text-sm">Healthcare</h4>
-                    <p className="text-[8px] sm:text-[9px] md:text-[10px] lg:text-xs text-muted-foreground text-center leading-tight">
-                      Regulatory documents, clinical trial analysis, provider due diligence
-                    </p>
-                  </div>
-
-                  <div className="space-y-0.5 sm:space-y-1 md:space-y-1.5">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
-                      <span className="text-xs sm:text-sm md:text-base font-bold text-secondary">Q2</span>
-                    </div>
-                    <h4 className="font-semibold text-primary text-center text-[10px] sm:text-xs md:text-sm">Technology</h4>
-                    <p className="text-[8px] sm:text-[9px] md:text-[10px] lg:text-xs text-muted-foreground text-center leading-tight">
-                      IP analysis, competitive positioning, product roadmap assessment
-                    </p>
-                  </div>
-
-                  <div className="space-y-0.5 sm:space-y-1 md:space-y-1.5">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
-                      <span className="text-xs sm:text-sm md:text-base font-bold text-secondary">Q3</span>
-                    </div>
-                    <h4 className="font-semibold text-primary text-center text-[10px] sm:text-xs md:text-sm">Industrials</h4>
-                    <p className="text-[8px] sm:text-[9px] md:text-[10px] lg:text-xs text-muted-foreground text-center leading-tight">
-                      Supply chain mapping, manufacturing operations, quality systems
-                    </p>
-                  </div>
-
-                  <div className="space-y-0.5 sm:space-y-1 md:space-y-1.5">
-                    <div className="w-7 h-7 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-full bg-secondary/20 flex items-center justify-center mx-auto">
-                      <span className="text-xs sm:text-sm md:text-base font-bold text-secondary">Q4</span>
-                    </div>
-                    <h4 className="font-semibold text-primary text-center text-[10px] sm:text-xs md:text-sm">Financial Services</h4>
-                    <p className="text-[8px] sm:text-[9px] md:text-[10px] lg:text-xs text-muted-foreground text-center leading-tight">
-                      Transaction analysis, portfolio company assessment, regulatory review
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-1.5 sm:pt-2 md:pt-3 lg:pt-4 border-t border-border text-center">
-                  <p className="text-muted-foreground text-[9px] sm:text-[10px] md:text-xs lg:text-sm leading-tight">
-                    <strong className="text-primary">Modular architecture means new industries require domain-specific datasets and agent training—not platform rebuilds.</strong> The core capabilities (Document Intelligence, Knowledge Base, Workspace) are industry-agnostic by design.
-                  </p>
-                </div>
-              </Card>
-
-              {/* Page Indicators */}
-              <div className="flex items-center justify-center gap-1.5 sm:gap-2 mt-3 sm:mt-4">
-                {sections.map((_, idx) => (
-                  <div
-                    key={idx}
-                    className={`h-1 sm:h-1.5 rounded-full transition-all ${
-                      idx === 2
                         ? "w-4 sm:w-6 bg-primary"
                         : "w-1 sm:w-1.5 bg-primary/30"
                     }`}
