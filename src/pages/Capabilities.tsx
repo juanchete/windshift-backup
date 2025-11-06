@@ -365,6 +365,7 @@ export default function Capabilities() {
       <Navigation />
       <main className="overflow-x-hidden">
         {/* Hero Section */}
+        {/* Hero Section */}
         <section className="relative min-h-[50vh] flex items-center bg-primary overflow-hidden">
           <ParticleSystem count={40} />
           <div
@@ -380,6 +381,27 @@ export default function Capabilities() {
               <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
                 The complete platform for human-AI hybrid intelligence in diligence workflows
               </p>
+
+              {/* Collaboration Callout */}
+              <div className="pt-8 max-w-3xl mx-auto">
+                <Card className="p-4 sm:p-6 md:p-8 bg-white/95 backdrop-blur-md border-white shadow-xl">
+                  <div className="flex flex-col items-center text-center gap-3 sm:gap-4 md:gap-5">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-secondary/10 flex items-center justify-center">
+                      <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-secondary" />
+                    </div>
+                    <div className="space-y-2 sm:space-y-3">
+                      <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-heading text-primary leading-tight">
+                        Collaboration is visible
+                      </h3>
+                      <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+                        Human reviewers and agents leave a trail. Every approval, every edit, every decision is recorded.
+                        Approved outputs automatically land in your Project Knowledge Base, creating institutional memory
+                        that compounds over time.
+                      </p>
+                    </div>
+                  </div>
+                </Card>
+              </div>
             </div>
           </div>
         </section>
@@ -401,44 +423,6 @@ export default function Capabilities() {
               ref={sectionsRef}
               className="flex min-h-screen"
             >
-              {/* Final Callout Panel - First */}
-              <div
-                className="flex-shrink-0 w-screen h-screen overflow-hidden"
-              >
-                  <div className="max-w-3xl w-full mx-auto flex flex-col px-3 sm:px-6 md:px-12 py-2 sm:py-6 md:py-12 h-full justify-center">
-                    <Card className="p-3 sm:p-4 md:p-6 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20">
-                      <div className="flex flex-col items-center text-center gap-2 sm:gap-3 md:gap-4">
-                        <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-secondary/10 flex items-center justify-center">
-                          <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-secondary" />
-                        </div>
-                        <div className="space-y-1 sm:space-y-1.5 md:space-y-2">
-                          <h3 className="text-base sm:text-lg md:text-2xl lg:text-3xl font-heading text-primary leading-tight">
-                            Collaboration is visible
-                          </h3>
-                          <p className="text-muted-foreground text-[10px] sm:text-xs md:text-sm leading-tight">
-                            Human reviewers and agents leave a trail. Every approval, every edit, every decision is recorded.
-                            Approved outputs automatically land in your Project Knowledge Base, creating institutional memory
-                            that compounds over time.
-                          </p>
-                        </div>
-                      </div>
-                    </Card>
-
-                    {/* Page Indicator for Callout */}
-                    <div className="flex items-center justify-center gap-1 sm:gap-1.5 md:gap-2 mt-1.5 sm:mt-2 md:mt-3">
-                      {[{ final: true }, ...capabilityGroups].map((_, idx) => (
-                        <div
-                          key={idx}
-                          className={`h-0.5 sm:h-1 md:h-1.5 rounded-full transition-all ${
-                            idx === 0
-                              ? "w-3 sm:w-4 md:w-6 bg-primary"
-                              : "w-0.5 sm:w-1 md:w-1.5 bg-primary/30"
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-              </div>
 
               {capabilityGroups.map((group, groupIndex) => {
                 const GroupIcon = group.groupIcon;
@@ -447,9 +431,9 @@ export default function Capabilities() {
                     key={group.groupTitle}
                     className="flex-shrink-0 w-screen h-screen px-3 sm:px-6 md:px-12 py-4 sm:py-8 md:py-12 flex items-center"
                   >
-                      <div className="max-w-6xl w-full mx-auto flex flex-col relative">
-                        {/* Layer Diagram - Top Right Corner - Hidden on mobile */}
-                        <div className="hidden md:block absolute -top-12 sm:-top-10 md:-top-8 lg:-top-6 right-0 sm:right-2 md:right-4 lg:right-8 z-10">
+                      <div className="max-w-6xl w-full mx-auto flex flex-col">
+                        {/* Layer Diagram - Top Center */}
+                        <div className="flex justify-center mb-3 sm:mb-4 md:mb-6">
                           <LayerDiagram highlightedLayer={group.layerId} />
                         </div>
 
@@ -467,9 +451,6 @@ export default function Capabilities() {
                           </h2>
                         </div>
 
-                        {/* Spacer to maintain consistent alignment across all sections - Only on larger screens */}
-                        <div className="hidden md:block md:h-[28px] lg:h-[32px]"></div>
-
                         {/* Capabilities Grid - Paired Layout */}
                         <div className={`grid gap-2 sm:gap-3 ${
                           group.capabilities.length <= 2 ? 'grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto' :
@@ -477,7 +458,7 @@ export default function Capabilities() {
                           group.capabilities.length <= 6 ? 'grid-cols-2 md:grid-cols-3 max-w-5xl mx-auto' :
                           'grid-cols-2 md:grid-cols-3 lg:grid-cols-4 max-w-6xl mx-auto'
                         }`}>
-                          {group.capabilities.map((capability) => {
+                          {group.capabilities.map((capability: ICapability) => {
                             const Icon = capability.icon;
                             return (
                               <div key={capability.title}>
