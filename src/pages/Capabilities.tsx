@@ -327,12 +327,45 @@ export default function Capabilities() {
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionsRef = useRef<HTMLDivElement>(null);
   const [currentPanel, setCurrentPanel] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollStart, setScrollStart] = useState(0);
 
   const totalPanels = capabilityGroups.length + 1;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (!containerRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX);
+    setScrollStart(window.scrollY);
+  };
+
+  const handleMouseMove = useCallback((e: MouseEvent) => {
+    if (!isDragging || !containerRef.current) return;
+    e.preventDefault();
+    const x = e.pageX;
+    const walk = (startX - x) * 2; // Multiply for faster scrolling
+    window.scrollTo({ top: scrollStart + walk, behavior: "auto" });
+  }, [isDragging, startX, scrollStart]);
+
+  const handleMouseUp = useCallback(() => {
+    setIsDragging(false);
+  }, []);
+
+  useEffect(() => {
+    if (isDragging) {
+      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseup", handleMouseUp);
+      return () => {
+        document.removeEventListener("mousemove", handleMouseMove);
+        document.removeEventListener("mouseup", handleMouseUp);
+      };
+    }
+  }, [isDragging, handleMouseMove, handleMouseUp]);
 
   const handleProgressUpdate = useCallback((progress: number) => {
     const newPanel = Math.round(progress * (totalPanels - 1));
@@ -352,10 +385,22 @@ export default function Capabilities() {
     if (!containerRef.current) return;
 
     const targetPanel = direction === "next" ? currentPanel + 1 : currentPanel - 1;
-    const scrollAmount = (targetPanel / (totalPanels - 1)) * 4000;
+
+    // Clamp targetPanel to valid range
+    const clampedPanel = Math.max(0, Math.min(targetPanel, totalPanels - 1));
+
+    // Calculate scroll position relative to container
+    const scrollDistance = 4000;
+    const scrollAmount = (clampedPanel / (totalPanels - 1)) * scrollDistance;
+
+    // Get the container's position from the top of the page
+    const containerTop = containerRef.current.getBoundingClientRect().top + window.scrollY;
+
+    // Target scroll is container start position plus the scroll amount within the horizontal section
+    const targetScrollTop = containerTop + scrollAmount;
 
     window.scrollTo({
-      top: containerRef.current.offsetTop + scrollAmount,
+      top: targetScrollTop,
       behavior: "smooth"
     });
   };
@@ -409,11 +454,29 @@ export default function Capabilities() {
         {/* Capabilities Horizontal Scroll */}
         <section
           ref={containerRef}
-          className="relative min-h-screen bg-white"
+          className="relative min-h-screen bg-white overflow-hidden"
         >
           <div
             className="absolute inset-0 bg-cover bg-center opacity-30"
             style={{ backgroundImage: `url(${whatYouGetBackground})` }}
+          />
+
+          {/* Gradient and blur overlays for edges - creates blurred effect on adjacent content */}
+          <div
+            className="absolute left-0 top-0 bottom-0 w-24 sm:w-36 md:w-48 z-10 pointer-events-none"
+            style={{
+              background: 'linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,255,255,0.7), transparent)',
+              backdropFilter: 'blur(4px)',
+              WebkitBackdropFilter: 'blur(4px)'
+            }}
+          />
+          <div
+            className="absolute right-0 top-0 bottom-0 w-24 sm:w-36 md:w-48 z-10 pointer-events-none"
+            style={{
+              background: 'linear-gradient(to left, rgba(255,255,255,0.95), rgba(255,255,255,0.7), transparent)',
+              backdropFilter: 'blur(4px)',
+              WebkitBackdropFilter: 'blur(4px)'
+            }}
           />
 
           <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
@@ -421,15 +484,18 @@ export default function Capabilities() {
           <div className="relative z-10 min-h-screen overflow-hidden">
             <div
               ref={sectionsRef}
-              className="flex min-h-screen"
+              className="flex min-h-screen cursor-grab active:cursor-grabbing select-none"
+              onMouseDown={handleMouseDown}
             >
+              {/* Starting spacer panel */}
+              <div className="flex-shrink-0 w-[10vw] sm:w-[15vw] md:w-[20vw] h-screen" />
 
               {capabilityGroups.map((group, groupIndex) => {
                 const GroupIcon = group.groupIcon;
                 return (
                   <div
                     key={group.groupTitle}
-                    className="flex-shrink-0 w-screen h-screen px-3 sm:px-6 md:px-12 py-4 sm:py-8 md:py-12 flex items-center"
+                    className="flex-shrink-0 w-[85vw] sm:w-[80vw] md:w-[75vw] h-screen px-3 sm:px-6 md:px-12 py-4 sm:py-8 md:py-12 flex items-center"
                   >
                       <div className="max-w-6xl w-full mx-auto flex flex-col">
                         {/* Layer Diagram - Top Center */}
@@ -517,6 +583,9 @@ export default function Capabilities() {
                     </div>
                   );
                 })}
+
+              {/* Ending spacer panel */}
+              <div className="flex-shrink-0 w-[10vw] sm:w-[15vw] md:w-[20vw] h-screen" />
             </div>
           </div>
         </section>

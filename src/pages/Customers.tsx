@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback } from "react";
+import { useRef, useState, useCallback, useEffect } from "react";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
@@ -24,22 +24,6 @@ import { useGSAPHorizontalScroll } from "@/hooks/useGSAPHorizontalScroll";
 
 const customerSegments = [
   {
-    title: "Private Investors & Family Offices",
-    icon: Building2,
-    description: "Faster, clearer visibility into deal progress and risks",
-    benefits: [
-      "Faster, clearer visibility into deal progress and risks",
-      "Consistent artifacts and audit trail",
-      "On-demand answers from the Knowledge Base",
-    ],
-    capabilities: [
-      { icon: Users, label: "Workspace", available: true },
-      { icon: BarChart3, label: "Agent Teams", available: true },
-      { icon: Database, label: "Domain Tools", available: true },
-      { icon: Shield, label: "Collections", available: true },
-    ],
-  },
-  {
     title: "Private Equity  & Institutional Investors",
     icon: TrendingUp,
     description: "Win speed to thesis with fewer vendors to coordinate",
@@ -54,8 +38,7 @@ const customerSegments = [
       { icon: FileText, label: "Domain Tools", available: true },
       { icon: Shield, label: "Collections", available: true },
     ],
-  },
-  {
+  },{
     title: "Venture Capital",
     icon: Zap,
     description: "From signal to conviction — faster",
@@ -86,6 +69,21 @@ const customerSegments = [
       { icon: Database, label: "Collections", available: true },
       { icon: BarChart3, label: "Agent Teams", available: true },
     ],
+  },{
+    title: "Private Investors & Family Offices",
+    icon: Building2,
+    description: "Faster, clearer visibility into deal progress and risks",
+    benefits: [
+      "Faster, clearer visibility into deal progress and risks",
+      "Consistent artifacts and audit trail",
+      "On-demand answers from the Knowledge Base",
+    ],
+    capabilities: [
+      { icon: Users, label: "Workspace", available: true },
+      { icon: BarChart3, label: "Agent Teams", available: true },
+      { icon: Database, label: "Domain Tools", available: true },
+      { icon: Shield, label: "Collections", available: true },
+    ],
   },
   {
     title: "Investment Banking",
@@ -111,6 +109,10 @@ export default function Customers() {
   const [currentPanel, setCurrentPanel] = useState(0);
 
   const totalPanels = customerSegments.length + 1;
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, []);
 
   const handleProgressUpdate = useCallback((progress: number) => {
     const newPanel = Math.round(progress * (totalPanels - 1));
@@ -161,6 +163,30 @@ export default function Customers() {
               <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
                 Launching in aerospace, expanding to healthcare, technology, industrials, and financial services
               </p>
+
+              {/* Who It's Built For */}
+              <div className="pt-8">
+                <p className="text-lg md:text-xl text-primary-foreground/90 font-medium mb-4">
+                  Built for deal teams who need speed, rigor, and institutional memory
+                </p>
+                <div className="flex flex-wrap justify-center gap-3 md:gap-4 max-w-3xl mx-auto">
+                  <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30 text-sm md:text-base px-4 py-2">
+                    Private Equity
+                  </Badge>
+                  <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30 text-sm md:text-base px-4 py-2">
+                    Venture Capital
+                  </Badge>
+                  <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30 text-sm md:text-base px-4 py-2">
+                    Family Offices
+                  </Badge>
+                  <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30 text-sm md:text-base px-4 py-2">
+                    Investment Banking
+                  </Badge>
+                  <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30 text-sm md:text-base px-4 py-2">
+                    Advisors & Consultants
+                  </Badge>
+                </div>
+              </div>
             </div>
           </div>
         </section>
