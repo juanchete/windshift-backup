@@ -7,19 +7,13 @@ import { ScrollArrows } from "@/components/ScrollArrows";
 import { PlatformDiagram } from "@/components/PlatformDiagram";
 import { LayerDiagram } from "@/components/LayerDiagram";
 import {
-  ArrowRight,
-  Users,
   Bot,
   Database,
   FileText,
-  BarChart3,
   Shield,
   CheckCircle2,
   Workflow,
   Brain,
-  Lock,
-  TrendingUp,
-  Search,
   Globe,
   Code,
 } from "lucide-react";
@@ -48,10 +42,22 @@ const platformSections = [
     icon: Globe,
   },
   {
-    id: "workspace",
-    title: "WindShift Workspace",
-    subtitle: "Human-AI Hybrid Intelligence Collaborative Platform",
-    icon: Brain,
+    id: "workspace-orchestration",
+    title: "Workspace - Orchestration Layer",
+    subtitle: "Coordinates agents, applies QA, records lineage",
+    icon: Workflow,
+  },
+  {
+    id: "workspace-agents",
+    title: "Workspace - Agent Teams",
+    subtitle: "Specialized agents for diligence workflows",
+    icon: Bot,
+  },
+  {
+    id: "workspace-tools",
+    title: "Workspace - Domain Tools",
+    subtitle: "Professional utilities for research and analysis",
+    icon: Code,
   },
   {
     id: "knowledge-base",
@@ -71,12 +77,45 @@ export default function Platform() {
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionsRef = useRef<HTMLDivElement>(null);
   const [currentPanel, setCurrentPanel] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollStart, setScrollStart] = useState(0);
 
   const totalPanels = platformSections.length;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (!containerRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX);
+    setScrollStart(window.scrollY);
+  };
+
+  const handleMouseMove = useCallback((e: MouseEvent) => {
+    if (!isDragging || !containerRef.current) return;
+    e.preventDefault();
+    const x = e.pageX;
+    const walk = (startX - x) * 2; // Multiply for faster scrolling
+    window.scrollTo({ top: scrollStart + walk, behavior: "auto" });
+  }, [isDragging, startX, scrollStart]);
+
+  const handleMouseUp = useCallback(() => {
+    setIsDragging(false);
+  }, []);
+
+  useEffect(() => {
+    if (isDragging) {
+      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseup", handleMouseUp);
+      return () => {
+        document.removeEventListener("mousemove", handleMouseMove);
+        document.removeEventListener("mouseup", handleMouseUp);
+      };
+    }
+  }, [isDragging, handleMouseMove, handleMouseUp]);
 
   const handleProgressUpdate = useCallback((progress: number) => {
     const newPanel = Math.round(progress * (totalPanels - 1));
@@ -96,10 +135,22 @@ export default function Platform() {
     if (!containerRef.current) return;
 
     const targetPanel = direction === "next" ? currentPanel + 1 : currentPanel - 1;
-    const scrollAmount = (targetPanel / (totalPanels - 1)) * 4000;
+
+    // Clamp targetPanel to valid range
+    const clampedPanel = Math.max(0, Math.min(targetPanel, totalPanels - 1));
+
+    // Calculate scroll position relative to container
+    const scrollDistance = 4000;
+    const scrollAmount = (clampedPanel / (totalPanels - 1)) * scrollDistance;
+
+    // Get the container's position from the top of the page
+    const containerTop = containerRef.current.getBoundingClientRect().top + window.scrollY;
+
+    // Target scroll is container start position plus the scroll amount within the horizontal section
+    const targetScrollTop = containerTop + scrollAmount;
 
     window.scrollTo({
-      top: containerRef.current.offsetTop + scrollAmount,
+      top: targetScrollTop,
       behavior: "smooth"
     });
   };
@@ -129,10 +180,28 @@ export default function Platform() {
         </section>
 
         {/* Horizontal Scroll Content */}
-        <section ref={containerRef} className="relative min-h-screen bg-white">
+        <section ref={containerRef} className="relative min-h-screen bg-white overflow-hidden">
           <div
             className="absolute inset-0 bg-cover bg-center opacity-20"
             style={{ backgroundImage: `url(${solutionBackground})` }}
+          />
+
+          {/* Gradient and blur overlays for edges - creates blurred effect on adjacent content */}
+          <div
+            className="absolute left-0 top-0 bottom-0 w-24 sm:w-36 md:w-48 z-10 pointer-events-none"
+            style={{
+              background: 'linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,255,255,0.7), transparent)',
+              backdropFilter: 'blur(4px)',
+              WebkitBackdropFilter: 'blur(4px)'
+            }}
+          />
+          <div
+            className="absolute right-0 top-0 bottom-0 w-24 sm:w-36 md:w-48 z-10 pointer-events-none"
+            style={{
+              background: 'linear-gradient(to left, rgba(255,255,255,0.95), rgba(255,255,255,0.7), transparent)',
+              backdropFilter: 'blur(4px)',
+              WebkitBackdropFilter: 'blur(4px)'
+            }}
           />
 
           <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
@@ -140,25 +209,29 @@ export default function Platform() {
           <div className="relative z-10 min-h-screen overflow-hidden">
             <div
               ref={sectionsRef}
-              className="flex min-h-screen"
+              className="flex min-h-screen cursor-grab active:cursor-grabbing select-none"
+              onMouseDown={handleMouseDown}
             >
-                {platformSections.map((section, sectionIndex) => {
+              {/* Starting spacer panel */}
+              <div className="flex-shrink-0 w-[10vw] sm:w-[15vw] md:w-[20vw] h-screen" />
+
+              {platformSections.map((section, sectionIndex) => {
                   const SectionIcon = section.icon;
 
                   return (
                     <div
                       key={section.id}
-                      className="flex-shrink-0 w-screen h-screen px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-12 flex items-center"
+                      className="flex-shrink-0 w-[85vw] sm:w-[80vw] md:w-[75vw] h-screen px-3 sm:px-6 md:px-12 py-8 sm:py-12 md:py-16 flex items-center"
                     >
-                      <div className="max-w-6xl w-full mx-auto flex flex-col relative">
-                        {/* Layer Diagram Indicator - Top Right Corner - Hide for architecture section and mobile */}
+                      <div className="max-w-6xl w-full mx-auto flex flex-col">
+                        {/* Layer Diagram - Top Center (skip for architecture section) */}
                         {section.id !== "architecture" && (
-                          <div className="hidden md:block absolute -top-12 sm:-top-10 md:-top-8 lg:-top-6 right-0 sm:right-2 md:right-4 z-10">
+                          <div className="flex justify-center mb-4 sm:mb-6 md:mb-8">
                             <LayerDiagram
                               highlightedLayer={
                                 section.id === "command-center" ? "command-center" :
                                 section.id === "exchange" ? "exchange" :
-                                section.id === "workspace" ? "workspace" :
+                                section.id.startsWith("workspace") ? "workspace" :
                                 section.id === "knowledge-base" ? "knowledge-base" :
                                 section.id === "document-intelligence" ? "document-intelligence" :
                                 "command-center"
@@ -254,100 +327,148 @@ export default function Platform() {
                           </div>
                         )}
 
-                        {section.id === "workspace" && (
-                          <div className="space-y-1.5 sm:space-y-2">
+                        {section.id === "workspace-orchestration" && (
+                          <div className="space-y-2 sm:space-y-3">
                             {/* Spacer to match badge height in document-intelligence section - Only on larger screens */}
                             <div className="hidden md:block text-center mb-2 md:h-[28px] lg:h-[32px]"></div>
 
-                            {/* Level 1: Orchestration Layer */}
-                            <Card className="p-1.5 sm:p-2 space-y-0.5 sm:space-y-1 shadow-elegant">
-                              <h3 className="text-xs sm:text-sm md:text-base font-heading text-primary">Level 1 - Orchestration</h3>
-                              <p className="text-[10px] sm:text-xs text-muted-foreground">Plan, route, verify</p>
-                              <div className="grid grid-cols-3 gap-1 sm:gap-1.5">
-                                <div className="space-y-0.5">
-                                  <h4 className="text-[10px] sm:text-xs font-semibold text-primary">Conductor</h4>
-                                  <p className="text-[9px] sm:text-[10px] text-muted-foreground leading-tight">Coordinates teams</p>
+                            <Card className="p-4 sm:p-6 space-y-3 sm:space-y-4 shadow-elegant">
+                              <div>
+                                <h3 className="text-base sm:text-lg md:text-xl font-heading text-primary mb-1">Level 1 - Orchestration</h3>
+                                <p className="text-xs sm:text-sm text-muted-foreground">Plan, route, verify</p>
+                              </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+                                <div className="space-y-1">
+                                  <h4 className="text-sm sm:text-base font-semibold text-primary">Conductor</h4>
+                                  <p className="text-xs sm:text-sm text-primary/70">Coordinates teams</p>
                                 </div>
-                                <div className="space-y-0.5">
-                                  <h4 className="text-[10px] sm:text-xs font-semibold text-primary">Arbiter</h4>
-                                  <p className="text-[9px] sm:text-[10px] text-muted-foreground leading-tight">Quality control</p>
+                                <div className="space-y-1">
+                                  <h4 className="text-sm sm:text-base font-semibold text-primary">Arbiter</h4>
+                                  <p className="text-xs sm:text-sm text-primary/70">Quality control</p>
                                 </div>
-                                <div className="space-y-0.5">
-                                  <h4 className="text-[10px] sm:text-xs font-semibold text-primary">Archivist</h4>
-                                  <p className="text-[9px] sm:text-[10px] text-muted-foreground leading-tight">KB lineage</p>
+                                <div className="space-y-1">
+                                  <h4 className="text-sm sm:text-base font-semibold text-primary">Archivist</h4>
+                                  <p className="text-xs sm:text-sm text-primary/70">KB lineage</p>
                                 </div>
                               </div>
-                              <p className="text-[9px] sm:text-[10px] italic text-muted-foreground leading-tight">
+
+                              <p className="text-xs sm:text-sm text-muted-foreground italic">
                                 Orchestrator coordinates agent runs, applies QA, records lineage.
                               </p>
                             </Card>
+                          </div>
+                        )}
 
-                            {/* Level 2: Agent Teams */}
-                            <Card className="p-1.5 sm:p-2 space-y-0.5 sm:space-y-1 bg-gradient-to-br from-primary/5 to-secondary/5 shadow-elegant">
-                              <div className="flex items-center justify-between gap-1 sm:gap-2">
-                                <h3 className="text-xs sm:text-sm md:text-base font-heading text-primary">Level 2 - Agent Teams</h3>
-                                <Badge className="bg-gradient-to-r from-primary to-secondary text-white text-[9px] sm:text-xs px-1 sm:px-1.5 py-0.5">
-                                  Profiler Available
-                                </Badge>
-                              </div>
+                        {section.id === "workspace-agents" && (
+                          <div className="space-y-2 sm:space-y-3">
+                            <div className="text-center mb-1">
+                              <Badge className="bg-primary text-white text-xs px-2 py-0.5 rounded-full">
+                                Profiler Available
+                              </Badge>
+                            </div>
+
+                            <Card className="p-3 sm:p-4 space-y-2 sm:space-y-3 shadow-elegant">
+                              <h3 className="text-sm sm:text-base md:text-lg font-heading text-primary">Level 2 - Agent Teams</h3>
+
                               <div className="text-center">
-                                <p className="text-xs sm:text-sm font-bold text-primary leading-none">Same-day</p>
-                                <p className="text-[9px] sm:text-[10px] text-muted-foreground">competitive profiles</p>
+                                <p className="text-xs sm:text-sm font-bold text-primary leading-tight">Same-day</p>
+                                <p className="text-[10px] sm:text-xs text-primary/70">competitive profiles</p>
                               </div>
-                              <div className="grid grid-cols-3 gap-1 sm:gap-1.5">
-                                <div className="p-1 sm:p-1.5 bg-white rounded shadow-sm">
-                                  <h4 className="text-[9px] sm:text-[10px] font-semibold text-primary">Rainmaker</h4>
-                                  <p className="text-[8px] sm:text-[9px] text-muted-foreground leading-tight">Lead gen</p>
-                                </div>
-                                <div className="p-1 sm:p-1.5 bg-white rounded shadow-sm">
-                                  <h4 className="text-[9px] sm:text-[10px] font-semibold text-primary">Surveyor</h4>
-                                  <p className="text-[8px] sm:text-[9px] text-muted-foreground leading-tight">Market</p>
-                                </div>
-                                <div className="p-1 sm:p-1.5 bg-gradient-to-br from-secondary/20 to-accent/20 rounded shadow-sm border border-secondary">
-                                  <h4 className="text-[9px] sm:text-[10px] font-semibold text-primary">Profiler ✓</h4>
-                                  <p className="text-[8px] sm:text-[9px] text-muted-foreground leading-tight">Profiles</p>
-                                </div>
-                                <div className="p-1 sm:p-1.5 bg-white rounded shadow-sm">
-                                  <h4 className="text-[9px] sm:text-[10px] font-semibold text-primary">Sounder</h4>
-                                  <p className="text-[8px] sm:text-[9px] text-muted-foreground leading-tight">Voice</p>
-                                </div>
-                                <div className="p-1 sm:p-1.5 bg-white rounded shadow-sm">
-                                  <h4 className="text-[9px] sm:text-[10px] font-semibold text-primary">Oracle</h4>
-                                  <p className="text-[8px] sm:text-[9px] text-muted-foreground leading-tight">Financial</p>
-                                </div>
-                                <div className="p-1 sm:p-1.5 bg-white rounded shadow-sm">
-                                  <h4 className="text-[9px] sm:text-[10px] font-semibold text-primary">Alchemist</h4>
-                                  <p className="text-[8px] sm:text-[9px] text-muted-foreground leading-tight">Synergies</p>
-                                </div>
+
+                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-1.5 sm:gap-2">
+                                <Card className="p-2 sm:p-2.5 space-y-0.5 bg-white shadow-sm">
+                                  <h4 className="text-xs sm:text-sm font-semibold text-primary">Rainmaker</h4>
+                                  <p className="text-[10px] sm:text-xs text-primary/70">Lead gen</p>
+                                </Card>
+
+                                <Card className="p-2 sm:p-2.5 space-y-0.5 bg-white shadow-sm">
+                                  <h4 className="text-xs sm:text-sm font-semibold text-primary">Surveyor</h4>
+                                  <p className="text-[10px] sm:text-xs text-primary/70">Market</p>
+                                </Card>
+
+                                <Card className="p-2 sm:p-2.5 space-y-0.5 bg-gradient-to-br from-secondary/10 to-accent/10 shadow-sm border-2 border-secondary">
+                                  <h4 className="text-xs sm:text-sm font-semibold text-primary">Profiler ✓</h4>
+                                  <p className="text-[10px] sm:text-xs text-primary/70">Profiles</p>
+                                </Card>
+
+                                <Card className="p-2 sm:p-2.5 space-y-0.5 bg-white shadow-sm">
+                                  <h4 className="text-xs sm:text-sm font-semibold text-primary">Sounder</h4>
+                                  <p className="text-[10px] sm:text-xs text-primary/70">Voice</p>
+                                </Card>
+
+                                <Card className="p-2 sm:p-2.5 space-y-0.5 bg-white shadow-sm">
+                                  <h4 className="text-xs sm:text-sm font-semibold text-primary">Oracle</h4>
+                                  <p className="text-[10px] sm:text-xs text-primary/70">Financial</p>
+                                </Card>
+
+                                <Card className="p-2 sm:p-2.5 space-y-0.5 bg-white shadow-sm">
+                                  <h4 className="text-xs sm:text-sm font-semibold text-primary">Alchemist</h4>
+                                  <p className="text-[10px] sm:text-xs text-primary/70">Synergies</p>
+                                </Card>
                               </div>
-                              <p className="text-[9px] sm:text-[10px] italic text-muted-foreground leading-tight">
+
+                              <p className="text-[10px] sm:text-xs text-muted-foreground italic">
                                 Specialized agents for diligence. Profiler available at launch.
                               </p>
                             </Card>
+                          </div>
+                        )}
 
-                            {/* Level 3: Domain-Specific Tools */}
-                            <Card className="p-1.5 sm:p-2 space-y-0.5 sm:space-y-1 shadow-elegant">
-                              <div className="flex items-center justify-between gap-1 sm:gap-2">
-                                <h3 className="text-xs sm:text-sm md:text-base font-heading text-primary">Level 3 - Tools</h3>
-                                <Badge className="bg-gradient-to-r from-primary to-secondary text-white text-[9px] sm:text-xs px-1 sm:px-1.5 py-0.5">
-                                  Deep Research
-                                </Badge>
-                              </div>
-                              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-0.5 sm:gap-1">
-                                <div className="p-0.5 sm:p-1 bg-gray-50 rounded text-center text-[8px] sm:text-[9px]">Web</div>
-                                <div className="p-0.5 sm:p-1 bg-gradient-to-br from-secondary/20 to-accent/20 rounded text-center text-[8px] sm:text-[9px] border border-secondary font-semibold">
-                                  Research ✓
+                        {section.id === "workspace-tools" && (
+                          <div className="space-y-2 sm:space-y-3">
+                            <div className="text-center mb-2">
+                              <Badge className="bg-primary text-white text-xs sm:text-sm px-3 py-1 rounded-full">
+                                Deep Research
+                              </Badge>
+                            </div>
+
+                            <Card className="p-4 sm:p-6 space-y-3 sm:space-y-4 shadow-elegant">
+                              <h3 className="text-base sm:text-lg md:text-xl font-heading text-primary">Level 3 - Tools</h3>
+
+                              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-3">
+                                <div className="p-2 sm:p-3 bg-gray-50 rounded text-center">
+                                  <p className="text-xs sm:text-sm text-primary">Web</p>
                                 </div>
-                                <div className="p-0.5 sm:p-1 bg-gray-50 rounded text-center text-[8px] sm:text-[9px]">Search</div>
-                                <div className="p-0.5 sm:p-1 bg-gray-50 rounded text-center text-[8px] sm:text-[9px]">Survey</div>
-                                <div className="p-0.5 sm:p-1 bg-gray-50 rounded text-center text-[8px] sm:text-[9px]">XLS</div>
-                                <div className="p-0.5 sm:p-1 bg-gray-50 rounded text-center text-[8px] sm:text-[9px]">Contract</div>
-                                <div className="p-0.5 sm:p-1 bg-gray-50 rounded text-center text-[8px] sm:text-[9px]">Data</div>
-                                <div className="p-0.5 sm:p-1 bg-gray-50 rounded text-center text-[8px] sm:text-[9px]">Bench</div>
-                                <div className="p-0.5 sm:p-1 bg-gray-50 rounded text-center text-[8px] sm:text-[9px]">Visual</div>
-                                <div className="p-0.5 sm:p-1 bg-gray-50 rounded text-center text-[8px] sm:text-[9px]">PPT</div>
+
+                                <div className="p-2 sm:p-3 bg-gradient-to-br from-secondary/10 to-accent/10 rounded text-center border-2 border-secondary">
+                                  <p className="text-xs sm:text-sm text-primary font-semibold">Research ✓</p>
+                                </div>
+
+                                <div className="p-2 sm:p-3 bg-gray-50 rounded text-center">
+                                  <p className="text-xs sm:text-sm text-primary">Search</p>
+                                </div>
+
+                                <div className="p-2 sm:p-3 bg-gray-50 rounded text-center">
+                                  <p className="text-xs sm:text-sm text-primary">Survey</p>
+                                </div>
+
+                                <div className="p-2 sm:p-3 bg-gray-50 rounded text-center">
+                                  <p className="text-xs sm:text-sm text-primary">XLS</p>
+                                </div>
+
+                                <div className="p-2 sm:p-3 bg-gray-50 rounded text-center">
+                                  <p className="text-xs sm:text-sm text-primary">Contract</p>
+                                </div>
+
+                                <div className="p-2 sm:p-3 bg-gray-50 rounded text-center">
+                                  <p className="text-xs sm:text-sm text-primary">Data</p>
+                                </div>
+
+                                <div className="p-2 sm:p-3 bg-gray-50 rounded text-center">
+                                  <p className="text-xs sm:text-sm text-primary">Bench</p>
+                                </div>
+
+                                <div className="p-2 sm:p-3 bg-gray-50 rounded text-center">
+                                  <p className="text-xs sm:text-sm text-primary">Visual</p>
+                                </div>
+
+                                <div className="p-2 sm:p-3 bg-gray-50 rounded text-center">
+                                  <p className="text-xs sm:text-sm text-primary">PPT</p>
+                                </div>
                               </div>
-                              <p className="text-[9px] sm:text-[10px] italic text-muted-foreground leading-tight">
+
+                              <p className="text-xs sm:text-sm text-muted-foreground italic">
                                 Professional utilities for research, analysis, deliverables.
                               </p>
                             </Card>
@@ -523,6 +644,9 @@ export default function Platform() {
                     </div>
                   );
                 })}
+
+              {/* Ending spacer panel */}
+              <div className="flex-shrink-0 w-[10vw] sm:w-[15vw] md:w-[20vw] h-screen" />
             </div>
           </div>
         </section>

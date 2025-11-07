@@ -292,31 +292,59 @@ const capabilityGroups = [
     layerId: "document-intelligence" as const,
     capabilities: [
       {
-        icon: FileSearch,
-        title: "Smart Processing & Extraction",
-        description: "Vision-enabled parsing for complex documents, charts, tables",
-        badge: "✓ All Features Operational",
+        icon: FileText,
+        title: "Built for Complex Documents",
+        description: "Handles PDFs, Excel models, and pitch decks—even password-protected files",
+        badge: "✓ Operational",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: TrendingUp,
+        title: "Investment Intelligence",
+        description: "Automatically extracts project codenames and target companies from your deal docs",
+        badge: "✓ Operational",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: BarChart3,
+        title: "Never Miss a Chart",
+        description: "AI reads graphs, tables, and diagrams that traditional tools skip over",
+        badge: "✓ Operational",
         badgeVariant: "available" as const,
       },
       {
         icon: Lock,
-        title: "Collections Management",
-        description: "Organize documents with sharing and permission controls",
-        badge: "✓ All Features Operational",
+        title: "Bank-Grade Security",
+        description: "Password-protected documents with granular sharing controls for sensitive deals",
+        badge: "✓ Operational",
         badgeVariant: "available" as const,
       },
       {
         icon: Search,
-        title: "Agentic Retrieval",
-        description: "Query hundreds of thousands of documents with citations",
-        badge: "✓ All Features Operational",
+        title: "Find Anything Instantly",
+        description: "Search across thousands of documents with exact citations back to source pages",
+        badge: "✓ Operational",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: FileSearch,
+        title: "Upload Hundreds, Search in Minutes",
+        description: "Parallel processing pipeline handles entire data rooms without breaking a sweat",
+        badge: "✓ Operational",
         badgeVariant: "available" as const,
       },
       {
         icon: CheckCircle2,
-        title: "Citation Tracking",
-        description: "Full source traceability across all retrieved information",
-        badge: "✓ All Features Operational",
+        title: "Complete Visibility",
+        description: "Always know which documents are ready to search and which are still processing",
+        badge: "✓ Operational",
+        badgeVariant: "available" as const,
+      },
+      {
+        icon: Database,
+        title: "Preserves Every Detail",
+        description: "Extracts and stores complex tables and images for deep analysis when you need them",
+        badge: "✓ Operational",
         badgeVariant: "available" as const,
       },
     ],
@@ -518,7 +546,7 @@ export default function Capabilities() {
                         </div>
 
                         {/* Capabilities Grid - Paired Layout */}
-                        <div className={`grid gap-2 sm:gap-3 ${
+                        <div className={`grid gap-1.5 sm:gap-2 ${
                           group.capabilities.length <= 2 ? 'grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto' :
                           group.capabilities.length <= 4 ? 'grid-cols-2 max-w-4xl mx-auto' :
                           group.capabilities.length <= 6 ? 'grid-cols-2 md:grid-cols-3 max-w-5xl mx-auto' :
@@ -528,21 +556,21 @@ export default function Capabilities() {
                             const Icon = capability.icon;
                             return (
                               <div key={capability.title}>
-                                <Card className="h-full p-2 sm:p-3 space-y-1 sm:space-y-2 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                                  <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-md sm:rounded-lg bg-secondary/10 flex items-center justify-center">
-                                    <Icon className="w-3 h-3 sm:w-4 sm:h-4 text-secondary" />
+                                <Card className="h-full p-1.5 sm:p-2 space-y-0.5 sm:space-y-1 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-secondary/10 flex items-center justify-center">
+                                    <Icon className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-secondary" />
                                   </div>
 
-                                  <h3 className="text-xs sm:text-sm md:text-base font-heading text-primary leading-tight">
+                                  <h3 className="text-[10px] sm:text-xs md:text-sm font-heading text-primary leading-tight">
                                     {capability.title}
                                   </h3>
 
-                                  <p className="text-muted-foreground text-[10px] sm:text-xs leading-tight">
+                                  <p className="text-muted-foreground text-[9px] sm:text-[10px] leading-tight">
                                     {capability.description}
                                   </p>
 
                                   <Badge
-                                    className={`w-fit text-[9px] sm:text-xs ${
+                                    className={`w-fit text-[8px] sm:text-[9px] px-1 py-0 ${
                                       capability.badgeVariant === "available"
                                         ? "bg-gradient-to-r from-primary to-secondary text-white"
                                         : capability.badgeVariant === "preview"
