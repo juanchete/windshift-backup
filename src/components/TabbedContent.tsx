@@ -208,44 +208,44 @@ export const TabbedContent = () => {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-6 items-center">
                 {/* Left content */}
                 <div className="space-y-2 sm:space-y-3 md:space-y-4 anim">
-                  <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-3 md:mb-4">
-                    <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-lg sm:rounded-xl bg-secondary/10 flex items-center justify-center">
-                      <Calculator className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-secondary" />
+                  <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3 mb-2 sm:mb-3 md:mb-4">
+                    <div className="w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 rounded-lg sm:rounded-xl bg-secondary/10 flex items-center justify-center">
+                      <Calculator className="w-3 h-3 sm:w-4 sm:h-4 md:w-5 md:h-5 lg:w-6 lg:h-6 text-secondary" />
                     </div>
-                    <h2 className="text-base sm:text-xl md:text-2xl lg:text-3xl text-primary leading-tight font-heading">
+                    <h2 className="text-xs sm:text-sm md:text-base lg:text-xl xl:text-2xl text-primary leading-tight font-heading">
                       Calculate your <span className="text-secondary">savings</span>
                     </h2>
                   </div>
 
-                  <p className="text-xs sm:text-sm md:text-base text-muted-foreground leading-tight">
+                  <p className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm text-muted-foreground leading-tight">
                     See how WindShift reduces time and costs across your diligence workflow.
                   </p>
 
-                  <div className="space-y-1.5 sm:space-y-2">
-                    <div className="flex items-start gap-2">
-                      <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <span className="text-secondary text-xs font-bold">✓</span>
+                  <div className="space-y-1 sm:space-y-1.5 md:space-y-2">
+                    <div className="flex items-start gap-1 sm:gap-1.5 md:gap-2">
+                      <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span className="text-secondary text-[8px] sm:text-[9px] md:text-xs font-bold">✓</span>
                       </div>
-                      <p className="text-xs sm:text-sm md:text-base text-muted-foreground">Reduce vendor coordination time by 40%</p>
+                      <p className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm text-muted-foreground">Reduce vendor coordination time by 40%</p>
                     </div>
-                    <div className="flex items-start gap-2">
-                      <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <span className="text-secondary text-xs font-bold">✓</span>
+                    <div className="flex items-start gap-1 sm:gap-1.5 md:gap-2">
+                      <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span className="text-secondary text-[8px] sm:text-[9px] md:text-xs font-bold">✓</span>
                       </div>
-                      <p className="text-xs sm:text-sm md:text-base text-muted-foreground">Cut document processing from days to hours</p>
+                      <p className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm text-muted-foreground">Cut document processing from days to hours</p>
                     </div>
-                    <div className="flex items-start gap-2">
-                      <div className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
-                        <span className="text-secondary text-xs font-bold">✓</span>
+                    <div className="flex items-start gap-1 sm:gap-1.5 md:gap-2">
+                      <div className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 lg:w-5 lg:h-5 rounded-full bg-secondary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <span className="text-secondary text-[8px] sm:text-[9px] md:text-xs font-bold">✓</span>
                       </div>
-                      <p className="text-xs sm:text-sm md:text-base text-muted-foreground">Lower operational costs by 15%</p>
+                      <p className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm text-muted-foreground">Lower operational costs by 15%</p>
                     </div>
                   </div>
                 </div>
 
                 {/* Right widget - ROI Calculator */}
-                <Card className="bg-white p-3 sm:p-4 md:p-6 shadow-elegant border-2 anim max-h-[calc(100vh-12rem)] overflow-y-auto">
-                  <h3 className="text-base sm:text-lg md:text-xl font-heading text-primary mb-3 sm:mb-4">
+                <Card className="bg-white p-2 sm:p-3 md:p-4 lg:p-6 shadow-elegant border-2 anim max-h-[calc(100vh-12rem)] overflow-y-auto">
+                  <h3 className="text-[11px] sm:text-xs md:text-sm lg:text-base xl:text-lg font-heading text-primary mb-2 sm:mb-3 md:mb-4">
                     WindShift Savings Calculator
                   </h3>
                   <ROICalculatorWidget />

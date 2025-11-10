@@ -73,13 +73,13 @@ export const ROICalculatorWidget = () => {
   return (
     <div className="space-y-3 sm:space-y-4">
       {/* INPUTS */}
-      <div className="space-y-3 sm:space-y-4">
-        <div className="space-y-1.5 sm:space-y-2">
+      <div className="space-y-2 sm:space-y-3 md:space-y-4">
+        <div className="space-y-1 sm:space-y-1.5">
           <div className="flex justify-between">
-            <label className="text-xs sm:text-sm font-medium text-muted-foreground">
+            <label className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm font-medium text-muted-foreground">
               Deal Size ($M)
             </label>
-            <span className="text-xs sm:text-sm font-bold text-primary">
+            <span className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-primary">
               ${fmtMoney(dealSizeM[0])}M
             </span>
           </div>
@@ -93,12 +93,12 @@ export const ROICalculatorWidget = () => {
           />
         </div>
 
-        <div className="space-y-1.5 sm:space-y-2">
+        <div className="space-y-1 sm:space-y-1.5">
           <div className="flex justify-between">
-            <label className="text-xs sm:text-sm font-medium text-muted-foreground">
+            <label className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm font-medium text-muted-foreground">
               Timeline (weeks)
             </label>
-            <span className="text-xs sm:text-sm font-bold text-primary">
+            <span className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-primary">
               {weeks[0]} weeks
             </span>
           </div>
@@ -112,12 +112,12 @@ export const ROICalculatorWidget = () => {
           />
         </div>
 
-        <div className="space-y-1.5 sm:space-y-2">
+        <div className="space-y-1 sm:space-y-1.5">
           <div className="flex justify-between">
-            <label className="text-xs sm:text-sm font-medium text-muted-foreground">
+            <label className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm font-medium text-muted-foreground">
               Platform Maturity
             </label>
-            <span className="text-xs sm:text-sm font-bold text-primary">
+            <span className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-primary">
               Phase {phase[0]}
             </span>
           </div>
@@ -129,17 +129,17 @@ export const ROICalculatorWidget = () => {
             step={1}
             className="w-full"
           />
-          <p className="text-[10px] sm:text-xs text-muted-foreground">
+          <p className="text-[8px] sm:text-[9px] md:text-[10px] lg:text-xs text-muted-foreground">
             {Math.round(savingsPct * 100)}% savings achievable
           </p>
         </div>
 
-        <div className="space-y-1.5 sm:space-y-2">
+        <div className="space-y-1 sm:space-y-1.5">
           <div className="flex justify-between">
-            <label className="text-xs sm:text-sm font-medium text-muted-foreground">
+            <label className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm font-medium text-muted-foreground">
               Vendors
             </label>
-            <span className="text-xs sm:text-sm font-bold text-primary">
+            <span className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-primary">
               {vendorCount[0]} vendors
             </span>
           </div>
@@ -155,52 +155,52 @@ export const ROICalculatorWidget = () => {
       </div>
 
       {/* RESULTS */}
-      <div className="pt-3 sm:pt-4 border-t border-border space-y-2 sm:space-y-3">
+      <div className="pt-2 sm:pt-3 border-t border-border space-y-1.5 sm:space-y-2">
         {/* Internal Savings */}
         <motion.div
-          className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-2 sm:p-3 border border-primary/20"
+          className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-2 sm:p-2.5 md:p-3 border border-primary/20"
           key={internalSavings}
           initial={{ scale: 1 }}
           animate={{ scale: [1, 1.02, 1] }}
           transition={{ duration: 0.3 }}
         >
-          <p className="text-xs sm:text-sm text-muted-foreground mb-0.5">
+          <p className="text-[9px] sm:text-[10px] md:text-xs text-muted-foreground mb-0.5">
             Internal Cost Savings
           </p>
-          <p className="text-lg sm:text-xl md:text-2xl font-heading text-primary">
+          <p className="text-sm sm:text-base md:text-lg lg:text-xl font-heading text-primary">
             ${fmtMoney(internalSavings)}
           </p>
-          <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">
+          <p className="text-[8px] sm:text-[9px] md:text-[10px] text-muted-foreground mt-0.5">
             {Math.round(savingsPct * 100)}% reduction from baseline
           </p>
         </motion.div>
 
         {/* Time Savings */}
         <motion.div
-          className="bg-gradient-to-r from-secondary/10 to-accent/10 rounded-lg p-2 sm:p-3 border border-secondary/20"
+          className="bg-gradient-to-r from-secondary/10 to-accent/10 rounded-lg p-2 sm:p-2.5 md:p-3 border border-secondary/20"
           key={fteDaysSaved}
           initial={{ scale: 1 }}
           animate={{ scale: [1, 1.02, 1] }}
           transition={{ duration: 0.3 }}
         >
-          <p className="text-xs sm:text-sm text-muted-foreground mb-0.5">
+          <p className="text-[9px] sm:text-[10px] md:text-xs text-muted-foreground mb-0.5">
             Time Saved
           </p>
-          <p className="text-lg sm:text-xl md:text-2xl font-heading text-secondary">
+          <p className="text-sm sm:text-base md:text-lg lg:text-xl font-heading text-secondary">
             {Math.round(fteDaysSaved)} FTE days
           </p>
-          <p className="text-[10px] sm:text-xs text-muted-foreground mt-0.5">
+          <p className="text-[8px] sm:text-[9px] md:text-[10px] text-muted-foreground mt-0.5">
             ~{Math.round(hoursSaved)} hours
           </p>
         </motion.div>
 
         {/* Baseline Cost (subtle reference) */}
-        <div className="pt-2 border-t border-border/50">
-          <div className="flex justify-between items-baseline text-[10px] sm:text-xs text-muted-foreground">
+        <div className="pt-1.5 sm:pt-2 border-t border-border/50">
+          <div className="flex justify-between items-baseline text-[8px] sm:text-[9px] md:text-[10px] text-muted-foreground">
             <span>Internal baseline cost:</span>
             <span className="font-semibold">${fmtMoney(internalBase)}</span>
           </div>
-          <div className="flex justify-between items-baseline text-[10px] sm:text-xs text-muted-foreground">
+          <div className="flex justify-between items-baseline text-[8px] sm:text-[9px] md:text-[10px] text-muted-foreground">
             <span>With WindShift:</span>
             <span className="font-semibold text-accent">${fmtMoney(internalWithWS)}</span>
           </div>
@@ -208,11 +208,11 @@ export const ROICalculatorWidget = () => {
       </div>
 
       {/* Methodology note */}
-      <details className="text-[9px] sm:text-[10px]">
+      <details className="text-[8px] sm:text-[9px] md:text-[10px]">
         <summary className="cursor-pointer text-muted-foreground hover:text-primary transition-smooth">
           How this is calculated
         </summary>
-        <div className="mt-2 space-y-1 text-muted-foreground pl-2 border-l-2 border-primary/20">
+        <div className="mt-1.5 sm:mt-2 space-y-0.5 sm:space-y-1 text-muted-foreground pl-2 border-l-2 border-primary/20">
           <p>• Weekly billed ≈ 40,448 × (dealSizeM)^0.231, clamped $60k–$300k</p>
           <p>• Internal baseline = billed × 34%</p>
           <p>• Savings% = 50% × phase factor (phase 1=10%, 5=50%)</p>
