@@ -1,6 +1,6 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import { Card } from "@/components/ui/card";
-import { Slider } from "@/components/ui/slider";
+import { ROICalculator } from "@/components/ROICalculator";
 import sailBackground from "@/assets/sail-background.png";
 import { GSAPProgressBar } from "@/components/GSAPProgressBar";
 import gsap from "gsap";
@@ -11,13 +11,6 @@ gsap.registerPlugin(ScrollTrigger);
 export const DayOneValue = () => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-
-  const [dealSize, setDealSize] = useState([50]);
-  const [timeline, setTimeline] = useState([8]);
-  const [vendorCount, setVendorCount] = useState([5]);
-
-  const timeSavings = Math.round((timeline[0] * vendorCount[0] * 0.4));
-  const costSavings = Math.round((dealSize[0] * vendorCount[0] * 0.15));
 
   const sections = [
     {
@@ -106,71 +99,17 @@ export const DayOneValue = () => {
           </div>
 
           <div className="pilot-section h-screen flex-shrink-0 px-4 sm:px-6 md:px-12 py-8 overflow-y-auto" style={{ width: 'calc(80vw - 3rem)' }}>
-            <div className="max-w-4xl w-full mx-auto flex flex-col h-full justify-center">
+            <div className="max-w-5xl w-full mx-auto flex flex-col h-full justify-center py-8">
               <div className="space-y-6 sm:space-y-8">
                 <h2 className="text-3xl sm:text-4xl md:text-5xl text-white text-center font-heading">
-                  ROI Calculator
+                  WindShift Savings Calculator
                 </h2>
+                <p className="text-sm sm:text-base text-neutral text-center max-w-2xl mx-auto">
+                  See your potential savings with WindShift's platform
+                </p>
 
-                <Card className="pilot-card bg-white p-6 sm:p-8 md:p-10 space-y-6 shadow-elegant">
-                  <div className="space-y-6">
-                    <div className="space-y-3">
-                      <div className="flex justify-between">
-                        <label className="text-sm sm:text-base font-body text-muted-foreground">Deal Size (M)</label>
-                        <span className="text-sm sm:text-base font-bold text-primary">${dealSize[0]}M</span>
-                      </div>
-                      <Slider
-                        value={dealSize}
-                        onValueChange={setDealSize}
-                        min={10}
-                        max={500}
-                        step={10}
-                        className="w-full"
-                      />
-                    </div>
-
-                    <div className="space-y-3">
-                      <div className="flex justify-between">
-                        <label className="text-sm sm:text-base font-body text-muted-foreground">Timeline (weeks)</label>
-                        <span className="text-sm sm:text-base font-bold text-primary">{timeline[0]} weeks</span>
-                      </div>
-                      <Slider
-                        value={timeline}
-                        onValueChange={setTimeline}
-                        min={1}
-                        max={24}
-                        step={1}
-                        className="w-full"
-                      />
-                    </div>
-
-                    <div className="space-y-3">
-                      <div className="flex justify-between">
-                        <label className="text-sm sm:text-base font-body text-muted-foreground">Vendor Count</label>
-                        <span className="text-sm sm:text-base font-bold text-primary">{vendorCount[0]} vendors</span>
-                      </div>
-                      <Slider
-                        value={vendorCount}
-                        onValueChange={setVendorCount}
-                        min={1}
-                        max={15}
-                        step={1}
-                        className="w-full"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="pt-6 border-t border-border space-y-4">
-                    <div className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-4 sm:p-6">
-                      <p className="text-sm sm:text-base text-muted-foreground mb-1">Time Saved</p>
-                      <p className="text-2xl sm:text-3xl md:text-4xl font-heading text-primary">{timeSavings} hours</p>
-                    </div>
-
-                    <div className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-4 sm:p-6">
-                      <p className="text-sm sm:text-base text-muted-foreground mb-1">Cost Reduction</p>
-                      <p className="text-2xl sm:text-3xl md:text-4xl font-heading text-primary">${costSavings}K</p>
-                    </div>
-                  </div>
+                <Card className="pilot-card bg-white p-6 sm:p-8 md:p-10 shadow-elegant max-h-[calc(100vh-16rem)] overflow-y-auto">
+                  <ROICalculator />
                 </Card>
               </div>
 

@@ -1,8 +1,7 @@
-import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import { Card } from "@/components/ui/card";
-import { Slider } from "@/components/ui/slider";
+import { ROICalculatorWidget } from "@/components/ROICalculatorWidget";
 import {
   Calculator,
   Users,
@@ -21,14 +20,6 @@ export const TabbedContent = () => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
-
-  // ROI Calculator state
-  const [dealSize, setDealSize] = useState([50]);
-  const [timeline, setTimeline] = useState([8]);
-  const [vendorCount, setVendorCount] = useState([5]);
-
-  const timeSavings = Math.round((timeline[0] * vendorCount[0] * 0.4));
-  const costSavings = Math.round((dealSize[0] * vendorCount[0] * 0.15));
 
   const sections = [
     { id: "roi", icon: Calculator, title: "ROI Calculator" },
@@ -253,79 +244,11 @@ export const TabbedContent = () => {
                 </div>
 
                 {/* Right widget - ROI Calculator */}
-                <Card className="bg-white p-3 sm:p-4 md:p-6 space-y-3 sm:space-y-4 shadow-elegant border-2 anim">
-                  <h3 className="text-base sm:text-lg md:text-xl font-heading text-primary">ROI Calculator</h3>
-
-                  <div className="space-y-3 sm:space-y-4">
-                    <div className="space-y-1.5 sm:space-y-2">
-                      <div className="flex justify-between">
-                        <label className="text-xs sm:text-sm font-medium text-muted-foreground">Deal Size (M)</label>
-                        <span className="text-xs sm:text-sm font-bold text-primary">${dealSize[0]}M</span>
-                      </div>
-                      <Slider
-                        value={dealSize}
-                        onValueChange={setDealSize}
-                        min={10}
-                        max={500}
-                        step={10}
-                        className="w-full"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5 sm:space-y-2">
-                      <div className="flex justify-between">
-                        <label className="text-xs sm:text-sm font-medium text-muted-foreground">Timeline (weeks)</label>
-                        <span className="text-xs sm:text-sm font-bold text-primary">{timeline[0]} weeks</span>
-                      </div>
-                      <Slider
-                        value={timeline}
-                        onValueChange={setTimeline}
-                        min={1}
-                        max={24}
-                        step={1}
-                        className="w-full"
-                      />
-                    </div>
-
-                    <div className="space-y-1.5 sm:space-y-2">
-                      <div className="flex justify-between">
-                        <label className="text-xs sm:text-sm font-medium text-muted-foreground">Vendor Count</label>
-                        <span className="text-xs sm:text-sm font-bold text-primary">{vendorCount[0]} vendors</span>
-                      </div>
-                      <Slider
-                        value={vendorCount}
-                        onValueChange={setVendorCount}
-                        min={1}
-                        max={15}
-                        step={1}
-                        className="w-full"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="pt-3 sm:pt-4 border-t border-border space-y-2 sm:space-y-3">
-                    <motion.div
-                      className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-2 sm:p-3"
-                      key={timeSavings}
-                      initial={{ scale: 1 }}
-                      animate={{ scale: [1, 1.05, 1] }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <p className="text-xs sm:text-sm text-muted-foreground mb-0.5">Time Saved</p>
-                      <p className="text-lg sm:text-xl md:text-2xl font-heading text-primary">{timeSavings} hours</p>
-                    </motion.div>
-
-                    <motion.div
-                      className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-lg p-2 sm:p-3"
-                      key={costSavings}
-                      initial={{ scale: 1 }}
-                      animate={{ scale: [1, 1.05, 1] }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      <p className="text-xs sm:text-sm text-muted-foreground mb-0.5">Cost Reduction</p>
-                      <p className="text-lg sm:text-xl md:text-2xl font-heading text-primary">${costSavings}K</p>
-                    </motion.div>
-                  </div>
+                <Card className="bg-white p-3 sm:p-4 md:p-6 shadow-elegant border-2 anim max-h-[calc(100vh-12rem)] overflow-y-auto">
+                  <h3 className="text-base sm:text-lg md:text-xl font-heading text-primary mb-3 sm:mb-4">
+                    WindShift Savings Calculator
+                  </h3>
+                  <ROICalculatorWidget />
                 </Card>
               </div>
 
