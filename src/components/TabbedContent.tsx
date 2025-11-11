@@ -245,9 +245,6 @@ export const TabbedContent = () => {
 
                 {/* Right widget - ROI Calculator */}
                 <Card className="bg-white p-2 sm:p-3 md:p-4 lg:p-6 shadow-elegant border-2 anim max-h-[calc(100vh-12rem)] overflow-y-auto">
-                  <h3 className="text-[11px] sm:text-xs md:text-sm lg:text-base xl:text-lg font-heading text-primary mb-2 sm:mb-3 md:mb-4">
-                    WindShift Savings Calculator
-                  </h3>
                   <ROICalculatorWidget />
                 </Card>
               </div>

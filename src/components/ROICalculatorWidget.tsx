@@ -72,7 +72,43 @@ export const ROICalculatorWidget = () => {
      ========================= */
   return (
     <div className="space-y-3 sm:space-y-4">
-      {/* INPUTS */}
+      {/* WINDSHIFT PLATFORM MATURITY - TOP SECTION */}
+      <div className="space-y-2 sm:space-y-3">
+        <h3 className="text-[11px] sm:text-xs md:text-sm lg:text-base xl:text-lg font-heading text-primary text-center">
+          Windshift Platform Maturity
+        </h3>
+
+        <div className="space-y-1 sm:space-y-1.5">
+          <div className="flex justify-between">
+            <label className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm font-medium text-muted-foreground">
+              Platform Maturity
+            </label>
+            <span className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-primary">
+              Phase {phase[0]}
+            </span>
+          </div>
+          <Slider
+            value={phase}
+            onValueChange={setPhase}
+            min={1}
+            max={5}
+            step={1}
+            className="w-full"
+          />
+          <p className="text-[8px] sm:text-[9px] md:text-[10px] lg:text-xs text-muted-foreground">
+            {Math.round(savingsPct * 100)}% savings achievable
+          </p>
+        </div>
+      </div>
+
+      {/* WINDSHIFT SAVINGS CALCULATOR - DIVIDER & TITLE */}
+      <div className="pt-2 sm:pt-3 border-t border-border">
+        <h3 className="text-[11px] sm:text-xs md:text-sm lg:text-base xl:text-lg font-heading text-primary text-center mb-2 sm:mb-3">
+          Windshift Savings Calculator
+        </h3>
+      </div>
+
+      {/* REMAINING INPUTS */}
       <div className="space-y-2 sm:space-y-3 md:space-y-4">
         <div className="space-y-1 sm:space-y-1.5">
           <div className="flex justify-between">
@@ -110,28 +146,6 @@ export const ROICalculatorWidget = () => {
             step={1}
             className="w-full"
           />
-        </div>
-
-        <div className="space-y-1 sm:space-y-1.5">
-          <div className="flex justify-between">
-            <label className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm font-medium text-muted-foreground">
-              Platform Maturity
-            </label>
-            <span className="text-[9px] sm:text-[10px] md:text-xs lg:text-sm font-bold text-primary">
-              Phase {phase[0]}
-            </span>
-          </div>
-          <Slider
-            value={phase}
-            onValueChange={setPhase}
-            min={1}
-            max={5}
-            step={1}
-            className="w-full"
-          />
-          <p className="text-[8px] sm:text-[9px] md:text-[10px] lg:text-xs text-muted-foreground">
-            {Math.round(savingsPct * 100)}% savings achievable
-          </p>
         </div>
 
         <div className="space-y-1 sm:space-y-1.5">
