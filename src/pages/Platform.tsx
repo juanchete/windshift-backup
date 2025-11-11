@@ -272,11 +272,11 @@ export default function Platform() {
                         {/* Section Content */}
                         {section.id === "architecture" && (
                           <motion.div
-                            initial={{ opacity: 1, scale: 1 }}
+                            initial={{ opacity: 1, scale: 1, y: 0 }}
                             animate={{
-                              opacity: currentPanel === 0 ? 1 : 0.2,
-                              scale: currentPanel === 0 ? 1 : 0.92,
-                              y: currentPanel === 0 ? 0 : 30
+                              opacity: currentPanel === 0 ? 1 : 0,
+                              scale: currentPanel === 0 ? 1 : 0.7,
+                              y: currentPanel === 0 ? 0 : -100
                             }}
                             transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
                             className="space-y-1 sm:space-y-2"
