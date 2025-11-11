@@ -6,7 +6,7 @@ import platformDark from "@/assets/platform-dark.png";
 import platformLight from "@/assets/platform-light.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
 import { useState, useEffect } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowDown } from "lucide-react";
 export const Hero = () => {
   const projectCommandCenter = [
     "WindShift Exchange",
@@ -67,7 +67,7 @@ export const Hero = () => {
           
           {/* Capability chips */}
           <div className="pt-4">
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-6 md:gap-3">
               {/* Headers Row */}
               <div className="grid md:grid-cols-[1fr_auto_1fr] gap-4 md:gap-6 items-center">
                 <motion.div
@@ -84,6 +84,14 @@ export const Hero = () => {
                   </Badge>
                 </motion.div>
 
+                <motion.div
+                  className="flex md:hidden items-center justify-center -my-3"
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.5 }}
+                >
+                  <ArrowDown className="w-6 h-6 text-secondary" />
+                </motion.div>
                 <motion.div
                   className="hidden md:flex items-center justify-center"
                   initial={{ opacity: 0, scale: 0.5 }}
@@ -125,6 +133,14 @@ export const Hero = () => {
                     </Badge>
                   </motion.div>
 
+                  <motion.div
+                    className="flex md:hidden items-center justify-center -my-3"
+                    initial={{ opacity: 0, scale: 0.5 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.6 + index * 0.1 }}
+                  >
+                    <ArrowDown className="w-6 h-6 text-secondary" />
+                  </motion.div>
                   <motion.div
                     className="hidden md:flex items-center justify-center"
                     initial={{ opacity: 0, scale: 0.5 }}
