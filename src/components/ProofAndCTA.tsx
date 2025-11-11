@@ -58,7 +58,7 @@ export const ProofAndCTA = () => {
               Ready to transform your diligence workflow?
             </h2>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
 
               <Button
                 size="lg"

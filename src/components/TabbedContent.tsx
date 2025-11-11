@@ -1,5 +1,5 @@
 import { useInView } from "framer-motion";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState, useCallback } from "react";
 import { Card } from "@/components/ui/card";
 import { ROICalculatorWidget } from "@/components/ROICalculatorWidget";
 import {
@@ -20,6 +20,11 @@ export const TabbedContent = () => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
+
+  // Dragging state
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollStart, setScrollStart] = useState(0);
 
   const sections = [
     { id: "roi", icon: Calculator, title: "ROI Calculator" },
@@ -53,6 +58,37 @@ export const TabbedContent = () => {
     return () => ctx.revert();
   }, []);
 
+  // Mouse dragging handlers
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (!wrapperRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX);
+    setScrollStart(window.scrollY);
+  };
+
+  const handleMouseMove = useCallback((e: MouseEvent) => {
+    if (!isDragging || !wrapperRef.current) return;
+    e.preventDefault();
+    const x = e.pageX;
+    const walk = (startX - x) * 2; // Multiply for faster scrolling
+    window.scrollTo({ top: scrollStart + walk, behavior: "auto" });
+  }, [isDragging, startX, scrollStart]);
+
+  const handleMouseUp = useCallback(() => {
+    setIsDragging(false);
+  }, []);
+
+  useEffect(() => {
+    if (isDragging) {
+      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseup", handleMouseUp);
+      return () => {
+        document.removeEventListener("mousemove", handleMouseMove);
+        document.removeEventListener("mouseup", handleMouseUp);
+      };
+    }
+  }, [isDragging, handleMouseMove, handleMouseUp]);
+
   return (
     <section ref={ref} id="tabbed-content-scroll" className="relative bg-white overflow-hidden">
       {/* Background image */}
@@ -71,7 +107,11 @@ export const TabbedContent = () => {
       {/* Wrapper for GSAP pinning */}
       <div ref={wrapperRef} className="relative">
         {/* Container with sections */}
-        <div ref={containerRef} className="flex gap-6 sm:gap-8 md:gap-12 pl-[10vw]">
+        <div
+          ref={containerRef}
+          className="flex gap-6 sm:gap-8 md:gap-12 pl-[10vw] cursor-grab active:cursor-grabbing select-none"
+          onMouseDown={handleMouseDown}
+        >
 
           {/* Panel 1: Industry Expansion */}
           <div className="horizontal-section h-screen flex-shrink-0 px-2 sm:px-4 md:px-8 lg:px-12 py-2 sm:py-3 md:py-4 lg:py-6 flex items-center overflow-y-auto" style={{ width: 'calc(80vw - 3rem)' }}>
