@@ -31,7 +31,7 @@ export const LayerDiagram = ({ highlightedLayer }: ILayerDiagramProps) => {
       </div>
 
       {/* Arrow Down */}
-      <div className="flex justify-center -my-0.5">
+      <div className="flex justify-center my-1">
         <ArrowDown className="w-3 h-3 text-gray-400" />
       </div>
 
@@ -93,7 +93,7 @@ export const LayerDiagram = ({ highlightedLayer }: ILayerDiagramProps) => {
       </div>
 
       {/* Arrow Down */}
-      <div className="flex justify-center -my-0.5">
+      <div className="flex justify-center my-1">
         <ArrowDown className="w-3 h-3 text-gray-400" />
       </div>
 
