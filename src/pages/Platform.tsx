@@ -187,7 +187,7 @@ export default function Platform() {
             style={{ backgroundImage: `url(${solutionBackground})` }}
           />
 
-          {/* Fixed Layer Diagram at Top - Only sticky on desktop (lg and up) */}
+          {/* Fixed Layer Diagram at Top - Only sticky on desktop (lg and up), hidden on mobile */}
           <AnimatePresence>
             {currentPanel > 0 && (
               <motion.div
@@ -195,7 +195,7 @@ export default function Platform() {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: -30 }}
                 transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-                className="relative lg:sticky lg:top-[60px] z-20 bg-white py-4 md:py-2 border-b border-gray-200 shadow-sm overflow-visible"
+                className="hidden lg:block relative lg:sticky lg:top-[60px] z-20 bg-white py-4 md:py-2 border-b border-gray-200 shadow-sm overflow-visible"
               >
                 <div className="container mx-auto px-6">
                   <div className="flex justify-center py-2">
@@ -249,7 +249,9 @@ export default function Platform() {
                   return (
                     <div
                       key={section.id}
-                      className="flex-shrink-0 w-[85vw] sm:w-[80vw] md:w-[75vw] h-screen px-3 sm:px-6 md:px-12 pt-8 lg:pt-16 xl:pt-20 pb-2 flex items-start"
+                      className={`flex-shrink-0 w-[85vw] sm:w-[80vw] md:w-[75vw] h-screen px-3 sm:px-6 md:px-12 flex items-start ${
+                        section.id === 'architecture' ? 'py-8 lg:pt-16 xl:pt-20 lg:pb-2' : 'pt-24 sm:pt-32 pb-8 lg:pt-16 xl:pt-20 lg:pb-2'
+                      }`}
                     >
                       <div className="max-w-6xl w-full mx-auto flex flex-col">
                         {/* Section Header */}
@@ -271,18 +273,25 @@ export default function Platform() {
 
                         {/* Section Content */}
                         {section.id === "architecture" && (
-                          <motion.div
-                            initial={{ opacity: 1, scale: 1, y: 0 }}
-                            animate={{
-                              opacity: currentPanel === 0 ? 1 : 0,
-                              scale: currentPanel === 0 ? 1 : 0.7,
-                              y: currentPanel === 0 ? 0 : -100
-                            }}
-                            transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
-                            className="space-y-1 sm:space-y-2"
-                          >
-                            <PlatformDiagram />
-                          </motion.div>
+                          <div className="space-y-1 sm:space-y-2">
+                            {/* Desktop: Animated transition */}
+                            <motion.div
+                              className="hidden lg:block"
+                              initial={{ opacity: 1, scale: 1, y: 0 }}
+                              animate={{
+                                opacity: currentPanel === 0 ? 1 : 0,
+                                scale: currentPanel === 0 ? 1 : 0.7,
+                                y: currentPanel === 0 ? 0 : -100
+                              }}
+                              transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+                            >
+                              <PlatformDiagram />
+                            </motion.div>
+                            {/* Mobile: No animation */}
+                            <div className="lg:hidden">
+                              <PlatformDiagram />
+                            </div>
+                          </div>
                         )}
 
                         {section.id === "exchange" && (

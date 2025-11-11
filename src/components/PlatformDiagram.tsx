@@ -26,7 +26,7 @@ export const PlatformDiagram = ({ className }: IPlatformDiagramProps) => {
         {/* Three Pillars */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 md:gap-4 lg:gap-6 w-full">
           {/* Pillar 1: WindShift Exchange */}
-          <div className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-elegant p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 lg:space-y-4 border sm:border-2 md:border-4 border-secondary min-h-[140px] sm:min-h-[180px] md:min-h-[224px] lg:min-h-[256px] flex flex-col items-center justify-center">
+          <div className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-elegant p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 lg:space-y-4 border sm:border-2 md:border-4 border-secondary min-h-[100px] sm:min-h-[140px] md:min-h-[180px] lg:min-h-[224px] flex flex-col items-center justify-center">
             <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
               <ShoppingCart className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-8 lg:h-8 text-white" />
             </div>
@@ -35,7 +35,7 @@ export const PlatformDiagram = ({ className }: IPlatformDiagramProps) => {
           </div>
 
           {/* Pillar 2: WindShift Workspace */}
-          <div className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-elegant p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 lg:space-y-4 border sm:border-2 md:border-4 border-secondary min-h-[140px] sm:min-h-[180px] md:min-h-[224px] lg:min-h-[256px] flex flex-col items-center justify-center">
+          <div className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-elegant p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 lg:space-y-4 border sm:border-2 md:border-4 border-secondary min-h-[100px] sm:min-h-[140px] md:min-h-[180px] lg:min-h-[224px] flex flex-col items-center justify-center">
             <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
               <Users className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-8 lg:h-8 text-white" />
             </div>
@@ -44,7 +44,7 @@ export const PlatformDiagram = ({ className }: IPlatformDiagramProps) => {
           </div>
 
           {/* Pillar 3: Project Knowledge Base */}
-          <div className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-elegant p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 lg:space-y-4 border sm:border-2 md:border-4 border-secondary min-h-[140px] sm:min-h-[180px] md:min-h-[224px] lg:min-h-[256px] flex flex-col items-center justify-center">
+          <div className="bg-white rounded-lg sm:rounded-xl md:rounded-2xl shadow-elegant p-2 sm:p-3 md:p-4 lg:p-6 space-y-1 sm:space-y-1.5 md:space-y-2 lg:space-y-4 border sm:border-2 md:border-4 border-secondary min-h-[100px] sm:min-h-[140px] md:min-h-[180px] lg:min-h-[224px] flex flex-col items-center justify-center">
             <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center flex-shrink-0">
               <Database className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 lg:w-8 lg:h-8 text-white" />
             </div>
