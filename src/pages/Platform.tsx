@@ -21,6 +21,7 @@ import solutionBackground from "@/assets/solution-background.png";
 import heroSailBackground from "@/assets/hero-sail-background.png";
 import { ParticleSystem } from "@/components/ParticleSystem";
 import { useGSAPHorizontalScroll } from "@/hooks/useGSAPHorizontalScroll";
+import { motion, AnimatePresence } from "framer-motion";
 
 const platformSections = [
   {
@@ -186,27 +187,54 @@ export default function Platform() {
             style={{ backgroundImage: `url(${solutionBackground})` }}
           />
 
-          {/* Gradient and blur overlays for edges - creates blurred effect on adjacent content */}
-          <div
-            className="absolute left-0 top-0 bottom-0 w-24 sm:w-36 md:w-48 z-10 pointer-events-none"
-            style={{
-              background: 'linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,255,255,0.7), transparent)',
-              backdropFilter: 'blur(4px)',
-              WebkitBackdropFilter: 'blur(4px)'
-            }}
-          />
-          <div
-            className="absolute right-0 top-0 bottom-0 w-24 sm:w-36 md:w-48 z-10 pointer-events-none"
-            style={{
-              background: 'linear-gradient(to left, rgba(255,255,255,0.95), rgba(255,255,255,0.7), transparent)',
-              backdropFilter: 'blur(4px)',
-              WebkitBackdropFilter: 'blur(4px)'
-            }}
-          />
+          {/* Fixed Layer Diagram at Top - Only sticky on desktop (lg and up) */}
+          <AnimatePresence>
+            {currentPanel > 0 && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: -30 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: -30 }}
+                transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+                className="relative lg:sticky lg:top-[60px] z-20 bg-white py-4 md:py-2 border-b border-gray-200 shadow-sm overflow-visible"
+              >
+                <div className="container mx-auto px-6">
+                  <div className="flex justify-center py-2">
+                    <LayerDiagram
+                      highlightedLayer={
+                        platformSections[currentPanel]?.id === "command-center" ? "command-center" :
+                        platformSections[currentPanel]?.id === "exchange" ? "exchange" :
+                        platformSections[currentPanel]?.id.startsWith("workspace") ? "workspace" :
+                        platformSections[currentPanel]?.id === "knowledge-base" ? "knowledge-base" :
+                        platformSections[currentPanel]?.id === "document-intelligence" ? "document-intelligence" :
+                        "command-center"
+                      }
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
 
           <div className="relative z-10 min-h-screen overflow-hidden">
+            {/* Gradient and blur overlays for edges - only on desktop (lg+) */}
+            <div
+              className="hidden lg:block absolute left-0 top-0 bottom-0 w-24 sm:w-36 md:w-48 z-10 pointer-events-none"
+              style={{
+                background: 'linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,255,255,0.7), transparent)',
+                backdropFilter: 'blur(4px)',
+                WebkitBackdropFilter: 'blur(4px)'
+              }}
+            />
+            <div
+              className="hidden lg:block absolute right-0 top-0 bottom-0 w-24 sm:w-36 md:w-48 z-10 pointer-events-none"
+              style={{
+                background: 'linear-gradient(to left, rgba(255,255,255,0.95), rgba(255,255,255,0.7), transparent)',
+                backdropFilter: 'blur(4px)',
+                WebkitBackdropFilter: 'blur(4px)'
+              }}
+            />
             <div
               ref={sectionsRef}
               className="flex min-h-screen cursor-grab active:cursor-grabbing select-none"
@@ -221,27 +249,11 @@ export default function Platform() {
                   return (
                     <div
                       key={section.id}
-                      className="flex-shrink-0 w-[85vw] sm:w-[80vw] md:w-[75vw] h-screen px-3 sm:px-6 md:px-12 py-8 sm:py-12 md:py-16 flex items-center"
+                      className="flex-shrink-0 w-[85vw] sm:w-[80vw] md:w-[75vw] h-screen px-3 sm:px-6 md:px-12 pt-8 lg:pt-16 xl:pt-20 pb-2 flex items-start"
                     >
                       <div className="max-w-6xl w-full mx-auto flex flex-col">
-                        {/* Layer Diagram - Top Center (skip for architecture section) */}
-                        {section.id !== "architecture" && (
-                          <div className="flex justify-center mb-4 sm:mb-6 md:mb-8">
-                            <LayerDiagram
-                              highlightedLayer={
-                                section.id === "command-center" ? "command-center" :
-                                section.id === "exchange" ? "exchange" :
-                                section.id.startsWith("workspace") ? "workspace" :
-                                section.id === "knowledge-base" ? "knowledge-base" :
-                                section.id === "document-intelligence" ? "document-intelligence" :
-                                "command-center"
-                              }
-                            />
-                          </div>
-                        )}
-
                         {/* Section Header */}
-                        <div className="flex flex-col items-center justify-center mb-3 sm:mb-4">
+                        <div className="flex flex-col items-center justify-center mb-2 sm:mb-4">
                           <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mb-2 sm:mb-3">
                             <SectionIcon className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 text-primary" />
                           </div>
@@ -259,9 +271,18 @@ export default function Platform() {
 
                         {/* Section Content */}
                         {section.id === "architecture" && (
-                          <div className="space-y-1 sm:space-y-2">
+                          <motion.div
+                            initial={{ opacity: 1, scale: 1 }}
+                            animate={{
+                              opacity: currentPanel === 0 ? 1 : 0.2,
+                              scale: currentPanel === 0 ? 1 : 0.92,
+                              y: currentPanel === 0 ? 0 : 30
+                            }}
+                            transition={{ duration: 0.8, ease: [0.4, 0, 0.2, 1] }}
+                            className="space-y-1 sm:space-y-2"
+                          >
                             <PlatformDiagram />
-                          </div>
+                          </motion.div>
                         )}
 
                         {section.id === "exchange" && (
