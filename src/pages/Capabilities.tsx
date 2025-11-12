@@ -537,7 +537,7 @@ export default function Capabilities() {
                 return (
                   <div
                     key={group.groupTitle}
-                    className="flex-shrink-0 w-[70vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] h-auto min-h-[85vh] md:min-h-screen px-3 sm:px-6 md:px-12 py-20 sm:py-6 lg:pt-8 xl:pt-12 lg:pb-2 flex items-start justify-center"
+                    className="flex-shrink-0 w-[70vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] h-auto min-h-[85vh] md:min-h-screen px-3 sm:px-6 md:px-12 py-20 sm:py-6 lg:pt-4 xl:pt-12 lg:pb-2 flex items-start justify-center"
                   >
                       <div className="max-w-6xl w-full mx-auto flex flex-col">
                         {/* Group Header */}
@@ -545,9 +545,9 @@ export default function Capabilities() {
                           <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mb-1.5 sm:mb-2">
                             <GroupIcon className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-primary" />
                           </div>
-                          <h2 className="text-base sm:text-xl md:text-2xl text-primary font-heading text-center leading-tight">
+                          <h2 className="text-base sm:text-xl md:text-2xl text-primary text-center leading-tight">
                             {group.groupTitle.split('\n').map((line, idx) => (
-                              <div key={idx}>
+                              <div key={idx} className={idx === 0 ? 'font-heading' : 'text-sm sm:text-base md:text-lg font-normal text-muted-foreground'}>
                                 {line}
                               </div>
                             ))}
@@ -597,27 +597,25 @@ export default function Capabilities() {
                           })}
                         </div>
 
-                        {/* Page Indicator */}
-                        <div className="flex items-center justify-center gap-1.5 sm:gap-2 mt-2 sm:mt-3">
-                          {[{ final: true }, ...capabilityGroups].map((_, idx) => (
-                            <div
-                              key={idx}
-                              className={`h-1 sm:h-1.5 rounded-full transition-all ${
-                                idx === groupIndex + 1
-                                  ? "w-4 sm:w-6 bg-primary"
-                                  : "w-1 sm:w-1.5 bg-primary/30"
-                              }`}
-                            />
-                          ))}
-                        </div>
-
-                        {/* Scroll Hint */}
-                        {groupIndex === 0 && (
-                          <div className="text-center mt-1.5 sm:mt-2 text-muted-foreground text-[10px] sm:text-xs animate-pulse">
-                            <span className="hidden sm:inline">Scroll horizontally →</span>
-                            <span className="sm:hidden">Swipe horizontally →</span>
+                        {/* Page Indicator and Scroll Hint - moved to bottom */}
+                        <div className="mt-auto pt-4 sm:pt-6">
+                          <div className="text-center mb-2 text-muted-foreground text-xs sm:text-sm">
+                            <span className="hidden sm:inline">← Scroll to explore →</span>
+                            <span className="sm:hidden">← Swipe to explore →</span>
                           </div>
-                        )}
+                          <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+                            {[{ final: true }, ...capabilityGroups].map((_, idx) => (
+                              <div
+                                key={idx}
+                                className={`h-1 sm:h-1.5 rounded-full transition-all ${
+                                  idx === groupIndex + 1
+                                    ? "w-4 sm:w-6 bg-primary"
+                                    : "w-1 sm:w-1.5 bg-primary/30"
+                                }`}
+                              />
+                            ))}
+                          </div>
+                        </div>
                       </div>
                     </div>
                   );
