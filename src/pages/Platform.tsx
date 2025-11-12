@@ -218,9 +218,9 @@ export default function Platform() {
           <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
 
           <div className="relative z-10 min-h-screen overflow-hidden">
-            {/* Gradient and blur overlays for edges - only on desktop (lg+) */}
+            {/* Gradient and blur overlays for edges - now visible on all screen sizes */}
             <div
-              className="hidden lg:block absolute left-0 top-0 bottom-0 w-64 sm:w-80 md:w-96 lg:w-[32rem] xl:w-[40rem] z-10 pointer-events-none"
+              className="absolute left-0 top-0 bottom-0 w-32 sm:w-48 md:w-64 lg:w-80 xl:w-[32rem] z-10 pointer-events-none"
               style={{
                 background: 'linear-gradient(to right, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 90%, rgba(255,255,255,0) 100%)',
                 backdropFilter: 'blur(12px) saturate(180%)',
@@ -230,7 +230,7 @@ export default function Platform() {
               }}
             />
             <div
-              className="hidden lg:block absolute right-0 top-0 bottom-0 w-64 sm:w-80 md:w-96 lg:w-[32rem] xl:w-[40rem] z-10 pointer-events-none"
+              className="absolute right-0 top-0 bottom-0 w-32 sm:w-48 md:w-64 lg:w-80 xl:w-[32rem] z-10 pointer-events-none"
               style={{
                 background: 'linear-gradient(to left, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 90%, rgba(255,255,255,0) 100%)',
                 backdropFilter: 'blur(12px) saturate(180%)',
