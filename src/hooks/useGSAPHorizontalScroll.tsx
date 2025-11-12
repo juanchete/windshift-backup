@@ -33,9 +33,9 @@ export const useGSAPHorizontalScroll = ({
       const isTablet = viewportWidth >= 768 && viewportWidth < 1024;
 
       // Calcular la distancia de scroll basada en el ancho total y número de secciones
-      const calculatedDistance = scrollAmount * (isMobile ? 2.5 : isTablet ? 1.8 : 1.5);
-      const responsiveScrollDistance = Math.max(calculatedDistance, isMobile ? 3000 : isTablet ? 3500 : scrollDistance);
-      const responsiveScrub = isMobile ? 1.5 : scrub;
+      const calculatedDistance = scrollAmount * (isMobile ? 1.5 : isTablet ? 1.8 : 1.5);
+      const responsiveScrollDistance = Math.max(calculatedDistance, isMobile ? 2000 : isTablet ? 3500 : scrollDistance);
+      const responsiveScrub = isMobile ? 1.8 : scrub;
 
       gsap.to(sectionsRef.current, {
         x: -scrollAmount,

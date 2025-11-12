@@ -196,8 +196,8 @@ const capabilityGroups = [
       {
         icon: Search,
         title: "Agentic Deep Research",
-        description: "Professional-grade research customized for aerospace diligence",
-        badge: "✓ Available Now - Aerospace",
+        description: "Professional-grade research for aerospace diligence",
+        badge: "✓ Available Now",
         badgeVariant: "available" as const,
       },
       {
@@ -438,35 +438,34 @@ export default function Capabilities() {
       <Navigation />
       <main className="overflow-x-hidden">
         {/* Hero Section */}
-        {/* Hero Section */}
-        <section className="relative min-h-[50vh] flex items-center bg-primary overflow-hidden">
+        <section className="relative flex items-center bg-primary overflow-hidden">
           <ParticleSystem count={40} />
           <div
             className="absolute inset-0 bg-cover bg-center opacity-50"
             style={{ backgroundImage: `url(${heroSailBackground})` }}
           />
 
-          <div className="container mx-auto px-6 py-24 relative z-10">
-            <div className="text-center max-w-4xl mx-auto space-y-6">
-              <h1 className="text-4xl md:text-6xl text-primary-foreground font-heading">
+          <div className="container mx-auto px-6 py-8 md:py-12 relative z-10">
+            <div className="text-center max-w-4xl mx-auto space-y-3 sm:space-y-4">
+              <h1 className="text-3xl md:text-5xl text-primary-foreground font-heading">
                 What You Get
               </h1>
-              <p className="text-xl text-primary-foreground/80 max-w-2xl mx-auto">
+              <p className="text-base sm:text-lg md:text-xl text-primary-foreground/80 max-w-2xl mx-auto">
                 The complete platform for human-AI hybrid intelligence in diligence workflows
               </p>
 
               {/* Collaboration Callout */}
-              <div className="pt-8 max-w-3xl mx-auto">
-                <Card className="p-4 sm:p-6 md:p-8 bg-white/95 backdrop-blur-md border-white shadow-xl">
-                  <div className="flex flex-col items-center text-center gap-3 sm:gap-4 md:gap-5">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-secondary/10 flex items-center justify-center">
-                      <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-secondary" />
+              <div className="pt-4 max-w-3xl mx-auto">
+                <Card className="p-3 sm:p-4 md:p-5 bg-white/95 backdrop-blur-md border-white shadow-xl">
+                  <div className="flex flex-col items-center text-center gap-2 sm:gap-3">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-secondary/10 flex items-center justify-center">
+                      <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-secondary" />
                     </div>
-                    <div className="space-y-2 sm:space-y-3">
-                      <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-heading text-primary leading-tight">
+                    <div className="space-y-1.5 sm:space-y-2">
+                      <h3 className="text-base sm:text-lg md:text-xl font-heading text-primary leading-tight">
                         Collaboration is visible
                       </h3>
-                      <p className="text-muted-foreground text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+                      <p className="text-muted-foreground text-xs sm:text-sm md:text-base leading-snug max-w-2xl mx-auto">
                         Human reviewers and agents leave a trail. Every approval, every edit, every decision is recorded.
                         Approved outputs automatically land in your Project Knowledge Base, creating institutional memory
                         that compounds over time.
@@ -482,15 +481,15 @@ export default function Capabilities() {
         {/* Capabilities Section with Fixed Diagram */}
         <section
           ref={containerRef}
-          className="relative min-h-screen bg-white overflow-hidden"
+          className="relative bg-white overflow-hidden"
         >
           <div
             className="absolute inset-0 bg-cover bg-center opacity-30"
             style={{ backgroundImage: `url(${whatYouGetBackground})` }}
           />
 
-          {/* Fixed Layer Diagram at Top - Only sticky on desktop (lg and up) */}
-          <div className="relative lg:sticky lg:top-[104px] z-20 bg-white py-6 md:py-8 border-b border-gray-200 shadow-sm">
+          {/* Layer Diagram at Top - Hidden on mobile, shows once on desktop (not sticky) */}
+          <div className="hidden lg:block relative z-20 bg-white py-2 md:py-3 border-b border-gray-200 shadow-sm">
             <div className="container mx-auto px-6">
               <div className="flex justify-center transition-all duration-300">
                 <LayerDiagram highlightedLayer={capabilityGroups[Math.max(0, currentPanel - 1)]?.layerId || "command-center"} />
@@ -502,22 +501,22 @@ export default function Capabilities() {
           <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
 
           {/* Scrolling Content Section */}
-          <div className="relative z-10 min-h-screen overflow-hidden bg-white">
+          <div className="relative z-10 overflow-hidden bg-white">
             {/* Gradient and blur overlays for edges - only on desktop (lg+) */}
             <div
-              className="hidden lg:block absolute left-0 top-0 bottom-0 w-24 sm:w-36 md:w-48 z-10 pointer-events-none"
+              className="hidden lg:block absolute left-0 top-0 bottom-0 w-32 sm:w-48 md:w-64 lg:w-80 z-10 pointer-events-none"
               style={{
-                background: 'linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,255,255,0.7), transparent)',
-                backdropFilter: 'blur(4px)',
-                WebkitBackdropFilter: 'blur(4px)'
+                background: 'linear-gradient(to right, rgba(255,255,255,0.98), rgba(255,255,255,0.85), rgba(255,255,255,0.6), transparent)',
+                backdropFilter: 'blur(8px)',
+                WebkitBackdropFilter: 'blur(8px)'
               }}
             />
             <div
-              className="hidden lg:block absolute right-0 top-0 bottom-0 w-24 sm:w-36 md:w-48 z-10 pointer-events-none"
+              className="hidden lg:block absolute right-0 top-0 bottom-0 w-32 sm:w-48 md:w-64 lg:w-80 z-10 pointer-events-none"
               style={{
-                background: 'linear-gradient(to left, rgba(255,255,255,0.95), rgba(255,255,255,0.7), transparent)',
-                backdropFilter: 'blur(4px)',
-                WebkitBackdropFilter: 'blur(4px)'
+                background: 'linear-gradient(to left, rgba(255,255,255,0.98), rgba(255,255,255,0.85), rgba(255,255,255,0.6), transparent)',
+                backdropFilter: 'blur(8px)',
+                WebkitBackdropFilter: 'blur(8px)'
               }}
             />
 
@@ -534,15 +533,15 @@ export default function Capabilities() {
                 return (
                   <div
                     key={group.groupTitle}
-                    className="flex-shrink-0 w-[85vw] sm:w-[80vw] md:w-[75vw] h-screen px-3 sm:px-6 md:px-12 pt-8 lg:pt-32 xl:pt-40 pb-2 flex items-start"
+                    className="flex-shrink-0 w-[70vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] h-auto min-h-[85vh] md:min-h-screen px-3 sm:px-6 md:px-12 py-20 sm:py-6 lg:pt-8 xl:pt-12 lg:pb-2 flex items-start justify-center"
                   >
                       <div className="max-w-6xl w-full mx-auto flex flex-col">
                         {/* Group Header */}
-                        <div className="flex flex-col items-center justify-center mb-2 sm:mb-4">
-                          <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mb-2 sm:mb-3">
-                            <GroupIcon className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 text-primary" />
+                        <div className="flex flex-col items-center justify-center mb-2 sm:mb-3">
+                          <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mb-1.5 sm:mb-2">
+                            <GroupIcon className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-primary" />
                           </div>
-                          <h2 className="text-base sm:text-xl md:text-2xl lg:text-3xl text-primary font-heading text-center leading-tight">
+                          <h2 className="text-base sm:text-xl md:text-2xl text-primary font-heading text-center leading-tight">
                             {group.groupTitle.split('\n').map((line, idx) => (
                               <div key={idx}>
                                 {line}
@@ -552,7 +551,7 @@ export default function Capabilities() {
                         </div>
 
                         {/* Capabilities Grid - Paired Layout */}
-                        <div className={`grid gap-1.5 sm:gap-2 ${
+                        <div className={`grid gap-2 sm:gap-3 md:gap-4 ${
                           group.capabilities.length <= 2 ? 'grid-cols-1 md:grid-cols-2 max-w-4xl mx-auto' :
                           group.capabilities.length <= 4 ? 'grid-cols-2 max-w-4xl mx-auto' :
                           group.capabilities.length <= 6 ? 'grid-cols-2 md:grid-cols-3 max-w-5xl mx-auto' :
@@ -562,21 +561,23 @@ export default function Capabilities() {
                             const Icon = capability.icon;
                             return (
                               <div key={capability.title}>
-                                <Card className="h-full p-1.5 sm:p-2 space-y-0.5 sm:space-y-1 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
-                                  <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-md bg-secondary/10 flex items-center justify-center">
-                                    <Icon className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-secondary" />
+                                <Card className="h-full p-2.5 sm:p-3 space-y-1.5 shadow-elegant hover:shadow-hover transition-smooth hover:-translate-y-1">
+                                  {/* Icon and Title in same row */}
+                                  <div className="flex items-center gap-2">
+                                    <div className="w-7 h-7 sm:w-9 sm:h-9 md:w-10 md:h-10 rounded-md bg-secondary/10 flex items-center justify-center flex-shrink-0">
+                                      <Icon className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 md:w-5 md:h-5 text-secondary" />
+                                    </div>
+                                    <h3 className="text-xs sm:text-sm md:text-base font-heading text-primary leading-tight">
+                                      {capability.title}
+                                    </h3>
                                   </div>
 
-                                  <h3 className="text-[10px] sm:text-xs md:text-sm font-heading text-primary leading-tight">
-                                    {capability.title}
-                                  </h3>
-
-                                  <p className="text-muted-foreground text-[9px] sm:text-[10px] leading-tight">
+                                  <p className="text-muted-foreground text-xs sm:text-sm leading-snug">
                                     {capability.description}
                                   </p>
 
                                   <Badge
-                                    className={`w-fit text-[8px] sm:text-[9px] px-1 py-0 ${
+                                    className={`w-fit text-[10px] sm:text-xs px-2 py-0.5 ${
                                       capability.badgeVariant === "available"
                                         ? "bg-gradient-to-r from-primary to-secondary text-white"
                                         : capability.badgeVariant === "preview"

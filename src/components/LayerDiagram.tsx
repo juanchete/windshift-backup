@@ -12,7 +12,7 @@ export const LayerDiagram = ({ highlightedLayer }: ILayerDiagramProps) => {
   const isDocumentIntelligence = highlightedLayer === "document-intelligence";
 
   return (
-    <div className="flex flex-col gap-1 w-full max-w-lg mx-auto">
+    <div className="flex flex-col gap-1 w-full max-w-lg mx-auto pt-16">
       {/* Top Layer - Command Center */}
       <div
         className={`
@@ -28,11 +28,6 @@ export const LayerDiagram = ({ highlightedLayer }: ILayerDiagramProps) => {
             Project Command Center
           </span>
         </div>
-      </div>
-
-      {/* Arrow Down */}
-      <div className="flex justify-center my-1">
-        <ArrowDown className="w-3 h-3 text-gray-400" />
       </div>
 
       {/* Middle Layer - Three Boxes with Workspace Larger */}
@@ -90,11 +85,6 @@ export const LayerDiagram = ({ highlightedLayer }: ILayerDiagramProps) => {
             </span>
           </div>
         </div>
-      </div>
-
-      {/* Arrow Down */}
-      <div className="flex justify-center my-1">
-        <ArrowDown className="w-3 h-3 text-gray-400" />
       </div>
 
       {/* Bottom Layer - Document Intelligence */}
