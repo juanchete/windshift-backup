@@ -220,19 +220,23 @@ export default function Platform() {
           <div className="relative z-10 min-h-screen overflow-hidden">
             {/* Gradient and blur overlays for edges - only on desktop (lg+) */}
             <div
-              className="hidden lg:block absolute left-0 top-0 bottom-0 w-24 sm:w-36 md:w-48 z-10 pointer-events-none"
+              className="hidden lg:block absolute left-0 top-0 bottom-0 w-64 sm:w-80 md:w-96 lg:w-[32rem] xl:w-[40rem] z-10 pointer-events-none"
               style={{
-                background: 'linear-gradient(to right, rgba(255,255,255,0.95), rgba(255,255,255,0.7), transparent)',
-                backdropFilter: 'blur(4px)',
-                WebkitBackdropFilter: 'blur(4px)'
+                background: 'linear-gradient(to right, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 90%, rgba(255,255,255,0) 100%)',
+                backdropFilter: 'blur(12px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(12px) saturate(180%)',
+                maskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 100%)'
               }}
             />
             <div
-              className="hidden lg:block absolute right-0 top-0 bottom-0 w-24 sm:w-36 md:w-48 z-10 pointer-events-none"
+              className="hidden lg:block absolute right-0 top-0 bottom-0 w-64 sm:w-80 md:w-96 lg:w-[32rem] xl:w-[40rem] z-10 pointer-events-none"
               style={{
-                background: 'linear-gradient(to left, rgba(255,255,255,0.95), rgba(255,255,255,0.7), transparent)',
-                backdropFilter: 'blur(4px)',
-                WebkitBackdropFilter: 'blur(4px)'
+                background: 'linear-gradient(to left, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 90%, rgba(255,255,255,0) 100%)',
+                backdropFilter: 'blur(12px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(12px) saturate(180%)',
+                maskImage: 'linear-gradient(to left, black 0%, black 20%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to left, black 0%, black 20%, transparent 100%)'
               }}
             />
             <div
@@ -249,7 +253,7 @@ export default function Platform() {
                   return (
                     <div
                       key={section.id}
-                      className={`flex-shrink-0 w-[85vw] sm:w-[80vw] md:w-[75vw] h-screen px-3 sm:px-6 md:px-12 flex items-start ${
+                      className={`flex-shrink-0 w-[70vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] h-screen px-3 sm:px-6 md:px-12 flex items-start ${
                         section.id === 'architecture' ? 'py-8 lg:pt-16 xl:pt-20 lg:pb-2' : 'pt-24 sm:pt-32 pb-8 lg:pt-16 xl:pt-20 lg:pb-2'
                       }`}
                     >

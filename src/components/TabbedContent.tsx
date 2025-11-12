@@ -109,7 +109,7 @@ export const TabbedContent = () => {
         {/* Container with sections */}
         <div
           ref={containerRef}
-          className="flex gap-6 sm:gap-8 md:gap-12 pl-[10vw] cursor-grab active:cursor-grabbing select-none"
+          className="flex gap-12 sm:gap-16 md:gap-20 lg:gap-24 xl:gap-32 pl-[10vw] cursor-grab active:cursor-grabbing select-none"
           onMouseDown={handleMouseDown}
         >
 

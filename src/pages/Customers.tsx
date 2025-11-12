@@ -107,12 +107,45 @@ export default function Customers() {
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionsRef = useRef<HTMLDivElement>(null);
   const [currentPanel, setCurrentPanel] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollStart, setScrollStart] = useState(0);
 
   const totalPanels = customerSegments.length + 1;
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (!containerRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX);
+    setScrollStart(window.scrollY);
+  };
+
+  const handleMouseMove = useCallback((e: MouseEvent) => {
+    if (!isDragging || !containerRef.current) return;
+    e.preventDefault();
+    const x = e.pageX;
+    const walk = (startX - x) * 2; // Multiply for faster scrolling
+    window.scrollTo({ top: scrollStart + walk, behavior: "auto" });
+  }, [isDragging, startX, scrollStart]);
+
+  const handleMouseUp = useCallback(() => {
+    setIsDragging(false);
+  }, []);
+
+  useEffect(() => {
+    if (isDragging) {
+      document.addEventListener("mousemove", handleMouseMove);
+      document.addEventListener("mouseup", handleMouseUp);
+      return () => {
+        document.removeEventListener("mousemove", handleMouseMove);
+        document.removeEventListener("mouseup", handleMouseUp);
+      };
+    }
+  }, [isDragging, handleMouseMove, handleMouseUp]);
 
   const handleProgressUpdate = useCallback((progress: number) => {
     const newPanel = Math.round(progress * (totalPanels - 1));
@@ -185,6 +218,12 @@ export default function Customers() {
                   <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30 text-sm md:text-base px-4 py-2">
                     Advisors & Consultants
                   </Badge>
+                  <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30 text-sm md:text-base px-4 py-2">
+                    Private Investors
+                  </Badge>
+                  <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30 text-sm md:text-base px-4 py-2">
+                    Institutional Investors
+                  </Badge>
                 </div>
               </div>
             </div>
@@ -201,14 +240,43 @@ export default function Customers() {
           <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
 
           <div className="relative z-10 min-h-screen overflow-hidden">
-            <div ref={sectionsRef} className="flex min-h-screen">
+            {/* Gradient and blur overlays for edges - only on desktop (lg+) */}
+            <div
+              className="hidden lg:block absolute left-0 top-0 bottom-0 w-64 sm:w-80 md:w-96 lg:w-[32rem] xl:w-[40rem] z-10 pointer-events-none"
+              style={{
+                background: 'linear-gradient(to right, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 90%, rgba(255,255,255,0) 100%)',
+                backdropFilter: 'blur(12px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(12px) saturate(180%)',
+                maskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 100%)'
+              }}
+            />
+            <div
+              className="hidden lg:block absolute right-0 top-0 bottom-0 w-64 sm:w-80 md:w-96 lg:w-[32rem] xl:w-[40rem] z-10 pointer-events-none"
+              style={{
+                background: 'linear-gradient(to left, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 90%, rgba(255,255,255,0) 100%)',
+                backdropFilter: 'blur(12px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(12px) saturate(180%)',
+                maskImage: 'linear-gradient(to left, black 0%, black 20%, transparent 100%)',
+                WebkitMaskImage: 'linear-gradient(to left, black 0%, black 20%, transparent 100%)'
+              }}
+            />
+
+            <div
+              ref={sectionsRef}
+              className="flex min-h-screen cursor-grab active:cursor-grabbing select-none"
+              onMouseDown={handleMouseDown}
+            >
+                {/* Starting spacer panel */}
+                <div className="flex-shrink-0 w-[10vw] sm:w-[15vw] md:w-[20vw] h-screen" />
+
                 {customerSegments.map((segment, segmentIndex) => {
                   const Icon = segment.icon;
 
                   return (
                     <div
                       key={segment.title}
-                      className="flex-shrink-0 w-screen h-screen px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-12 flex items-center"
+                      className="flex-shrink-0 w-[70vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] h-auto min-h-[85vh] md:min-h-screen px-3 sm:px-6 md:px-12 py-20 sm:py-6 lg:py-12 flex items-center"
                     >
                       <div className="max-w-5xl w-full mx-auto flex flex-col">
                         {/* Segment Header */}
@@ -305,7 +373,7 @@ export default function Customers() {
                 })}
 
                 {/* Final CTA Panel */}
-                <div className="flex-shrink-0 w-screen h-screen px-3 sm:px-6 md:px-12 py-3 sm:py-6 md:py-12 flex items-center">
+                <div className="flex-shrink-0 w-[70vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] h-auto min-h-[85vh] md:min-h-screen px-3 sm:px-6 md:px-12 py-20 sm:py-6 lg:py-12 flex items-center">
                   <div className="max-w-3xl w-full mx-auto flex flex-col">
                     <Card className="p-4 sm:p-6 md:p-8 lg:p-10 xl:p-12 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20 shadow-elegant">
                       <div className="flex flex-col items-center text-center gap-3 sm:gap-4 md:gap-6">
@@ -353,6 +421,9 @@ export default function Customers() {
                     </div>
                   </div>
                 </div>
+
+                {/* Ending spacer panel */}
+                <div className="flex-shrink-0 w-[10vw] sm:w-[15vw] md:w-[20vw] h-screen" />
             </div>
           </div>
         </section>
