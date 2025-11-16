@@ -504,7 +504,7 @@ export default function Capabilities() {
           <div className="relative z-10 overflow-hidden bg-white">
             {/* Gradient and blur overlays for edges - now visible on all screen sizes */}
             <div
-              className="absolute left-0 top-0 bottom-0 w-32 sm:w-48 md:w-64 lg:w-80 xl:w-[32rem] z-10 pointer-events-none"
+              className="absolute left-0 top-0 bottom-0 w-[10vw] sm:w-48 md:w-64 lg:w-80 xl:w-[32rem] z-10 pointer-events-none"
               style={{
                 background: 'linear-gradient(to right, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 90%, rgba(255,255,255,0) 100%)',
                 backdropFilter: 'blur(12px) saturate(180%)',
@@ -514,7 +514,7 @@ export default function Capabilities() {
               }}
             />
             <div
-              className="absolute right-0 top-0 bottom-0 w-32 sm:w-48 md:w-64 lg:w-80 xl:w-[32rem] z-10 pointer-events-none"
+              className="absolute right-0 top-0 bottom-0 w-[20vw] sm:w-48 md:w-64 lg:w-80 xl:w-[32rem] z-10 pointer-events-none"
               style={{
                 background: 'linear-gradient(to left, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 90%, rgba(255,255,255,0) 100%)',
                 backdropFilter: 'blur(12px) saturate(180%)',
@@ -526,7 +526,7 @@ export default function Capabilities() {
 
             <div
               ref={sectionsRef}
-              className="flex cursor-grab active:cursor-grabbing select-none"
+              className="flex gap-16 sm:gap-24 md:gap-24 lg:gap-32 cursor-grab active:cursor-grabbing select-none"
               onMouseDown={handleMouseDown}
             >
               {/* Starting spacer panel */}
