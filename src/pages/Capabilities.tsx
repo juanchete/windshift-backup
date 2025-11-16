@@ -445,7 +445,7 @@ export default function Capabilities() {
             style={{ backgroundImage: `url(${heroSailBackground})` }}
           />
 
-          <div className="container mx-auto px-6 py-8 md:py-12 relative z-10">
+          <div className="container mx-auto px-6 py-4 md:py-6 relative z-10">
             <div className="text-center max-w-4xl mx-auto space-y-3 sm:space-y-4">
               <h1 className="text-3xl md:text-5xl text-primary-foreground font-heading">
                 What You Get
@@ -489,7 +489,7 @@ export default function Capabilities() {
           />
 
           {/* Layer Diagram at Top - Hidden on mobile, shows once on desktop (not sticky) */}
-          <div className="hidden lg:block relative z-20 bg-white py-2 md:py-3 border-b border-gray-200 shadow-sm">
+          <div className="hidden lg:block relative z-20 bg-white py-4 border-b border-gray-200 shadow-sm">
             <div className="container mx-auto px-6">
               <div className="flex justify-center transition-all duration-300">
                 <LayerDiagram highlightedLayer={capabilityGroups[Math.max(0, currentPanel - 1)]?.layerId || "command-center"} />
@@ -526,18 +526,18 @@ export default function Capabilities() {
 
             <div
               ref={sectionsRef}
-              className="flex min-h-screen cursor-grab active:cursor-grabbing select-none"
+              className="flex cursor-grab active:cursor-grabbing select-none"
               onMouseDown={handleMouseDown}
             >
               {/* Starting spacer panel */}
-              <div className="flex-shrink-0 w-[10vw] sm:w-[15vw] md:w-[20vw] h-screen" />
+              <div className="flex-shrink-0 w-[10vw] sm:w-[15vw] md:w-[20vw]" />
 
               {capabilityGroups.map((group, groupIndex) => {
                 const GroupIcon = group.groupIcon;
                 return (
                   <div
                     key={group.groupTitle}
-                    className="flex-shrink-0 w-[70vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] h-auto min-h-[85vh] md:min-h-screen px-3 sm:px-6 md:px-12 py-20 sm:py-6 lg:pt-4 xl:pt-12 lg:pb-2 flex items-start justify-center"
+                    className="flex-shrink-0 w-[70vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] h-auto px-3 sm:px-6 md:px-12 py-8 sm:py-6 lg:py-0 flex items-center justify-center"
                   >
                       <div className="max-w-6xl w-full mx-auto flex flex-col">
                         {/* Group Header */}
@@ -622,7 +622,7 @@ export default function Capabilities() {
                 })}
 
               {/* Ending spacer panel */}
-              <div className="flex-shrink-0 w-[10vw] sm:w-[15vw] md:w-[20vw] h-screen" />
+              <div className="flex-shrink-0 w-[10vw] sm:w-[15vw] md:w-[20vw]" />
             </div>
           </div>
         </section>
