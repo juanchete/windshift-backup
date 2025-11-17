@@ -316,7 +316,7 @@ export default function Platform() {
                     >
                       <div className="max-w-6xl w-full mx-auto flex flex-col">
                         {/* Section Header */}
-                        <div className="flex flex-col items-center justify-center mb-2 sm:mb-4">
+                        <div className="flex flex-col items-center justify-center mb-2 sm:mb-4 pt-4">
                           <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mb-2 sm:mb-3">
                             <SectionIcon className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 text-primary" />
                           </div>
