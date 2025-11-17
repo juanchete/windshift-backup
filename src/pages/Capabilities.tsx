@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback, useEffect } from "react";
+import { useRef, useState, useCallback, useEffect, useLayoutEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
@@ -364,8 +364,16 @@ export default function Capabilities() {
   const totalPanels = capabilityGroups.length + 1;
 
   // Scroll to top when component mounts or route changes
-  useEffect(() => {
+  // Using useLayoutEffect to run before paint and before GSAP initializes
+  useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+    // Also scroll after a brief delay to ensure GSAP has initialized
+    const timeoutId = setTimeout(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }, 100);
+
+    return () => clearTimeout(timeoutId);
   }, [location.pathname]);
 
   const handleMouseDown = (e: React.MouseEvent) => {

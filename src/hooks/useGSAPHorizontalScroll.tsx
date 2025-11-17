@@ -24,6 +24,9 @@ export const useGSAPHorizontalScroll = ({
   useEffect(() => {
     if (!containerRef.current || !sectionsRef.current) return;
 
+    // Ensure we start at top before GSAP initializes
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
     const ctx = gsap.context(() => {
       const totalWidth = sectionsRef.current!.scrollWidth;
       const viewportWidth = window.innerWidth;
@@ -54,6 +57,12 @@ export const useGSAPHorizontalScroll = ({
           onUpdate: (self) => {
             if (onUpdate) {
               onUpdate(self.progress);
+            }
+          },
+          // Ensure scroll starts at top after initialization
+          onRefresh: () => {
+            if (window.scrollY > 0 && window.scrollY < 100) {
+              window.scrollTo({ top: 0, left: 0, behavior: "instant" });
             }
           }
         }
