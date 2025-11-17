@@ -403,16 +403,38 @@ export default function Capabilities() {
     setIsDragging(false);
   }, []);
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (!containerRef.current) return;
+    setIsDragging(true);
+    setStartX(e.touches[0].pageX);
+    setScrollStart(window.scrollY);
+  };
+
+  const handleTouchMove = useCallback((e: TouchEvent) => {
+    if (!isDragging || !containerRef.current) return;
+    const x = e.touches[0].pageX;
+    const walk = (startX - x) * 2; // Multiply for faster scrolling
+    window.scrollTo({ top: scrollStart + walk, behavior: "auto" });
+  }, [isDragging, startX, scrollStart]);
+
+  const handleTouchEnd = useCallback(() => {
+    setIsDragging(false);
+  }, []);
+
   useEffect(() => {
     if (isDragging) {
       document.addEventListener("mousemove", handleMouseMove);
       document.addEventListener("mouseup", handleMouseUp);
+      document.addEventListener("touchmove", handleTouchMove);
+      document.addEventListener("touchend", handleTouchEnd);
       return () => {
         document.removeEventListener("mousemove", handleMouseMove);
         document.removeEventListener("mouseup", handleMouseUp);
+        document.removeEventListener("touchmove", handleTouchMove);
+        document.removeEventListener("touchend", handleTouchEnd);
       };
     }
-  }, [isDragging, handleMouseMove, handleMouseUp]);
+  }, [isDragging, handleMouseMove, handleMouseUp, handleTouchMove, handleTouchEnd]);
 
   const handleProgressUpdate = useCallback((progress: number) => {
     const newPanel = Math.round(progress * (totalPanels - 1));
@@ -511,19 +533,28 @@ export default function Capabilities() {
           )}
 
           {/* Layer Diagram at Top - Hidden on mobile, shows once on desktop (not sticky) */}
-          <div className="hidden lg:block relative z-20 bg-white py-4 border-b border-gray-200 shadow-sm">
+          <div className="hidden lg:block relative z-20 bg-white py-4">
             <div className="container mx-auto px-6">
               <div className="flex justify-center transition-all duration-300">
                 <LayerDiagram highlightedLayer={capabilityGroups[Math.max(0, currentPanel - 1)]?.layerId || "command-center"} />
               </div>
             </div>
+            {/* Blurred gradient separator */}
+            <div
+              className="absolute bottom-0 left-0 right-0 h-12 pointer-events-none"
+              style={{
+                background: 'linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(229,231,235,0.4) 40%, rgba(229,231,235,0.6) 60%, rgba(255,255,255,0) 100%)',
+                filter: 'blur(4px)',
+                WebkitFilter: 'blur(4px)'
+              }}
+            />
           </div>
 
 
           <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
 
           {/* Scrolling Content Section */}
-          <div className="relative z-10 overflow-hidden bg-white">
+          <div className="relative z-10 overflow-hidden bg-white pt-6 md:pt-0">
             {/* Gradient overlays - simplified on mobile for performance */}
             <div
               className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 md:w-48 lg:w-64 xl:w-80 z-10 pointer-events-none"
@@ -556,12 +587,13 @@ export default function Capabilities() {
               ref={sectionsRef}
               className="flex gap-16 sm:gap-20 md:gap-24 lg:gap-32 cursor-grab active:cursor-grabbing select-none"
               style={{
-                touchAction: 'pan-y',
+                touchAction: 'none',
                 willChange: 'transform',
                 transform: 'translateZ(0)',
                 backfaceVisibility: 'hidden'
               }}
               onMouseDown={handleMouseDown}
+              onTouchStart={handleTouchStart}
             >
               {/* Starting spacer panel */}
               <div className="flex-shrink-0 w-[10vw] sm:w-[15vw] md:w-[20vw]" />

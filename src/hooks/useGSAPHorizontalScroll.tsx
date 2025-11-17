@@ -11,6 +11,7 @@ interface IUseGSAPHorizontalScrollOptions {
   scrollDistance?: number;
   scrub?: number | boolean;
   onUpdate?: (progress: number) => void;
+  enabled?: boolean;
 }
 
 export const useGSAPHorizontalScroll = ({
@@ -19,10 +20,11 @@ export const useGSAPHorizontalScroll = ({
   sectionCount,
   scrollDistance = 3000,
   scrub = 1,
-  onUpdate
+  onUpdate,
+  enabled = true
 }: IUseGSAPHorizontalScrollOptions) => {
   useEffect(() => {
-    if (!containerRef.current || !sectionsRef.current) return;
+    if (!enabled || !containerRef.current || !sectionsRef.current) return;
 
     // Ensure we start at top before GSAP initializes
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
