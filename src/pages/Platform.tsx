@@ -244,7 +244,7 @@ export default function Platform() {
             />
             <div
               ref={sectionsRef}
-              className="flex gap-8 sm:gap-12 md:gap-16 lg:gap-24 min-h-screen cursor-grab active:cursor-grabbing select-none"
+              className="flex gap-16 sm:gap-20 md:gap-24 lg:gap-32 min-h-screen cursor-grab active:cursor-grabbing select-none"
               onMouseDown={handleMouseDown}
             >
               {/* Starting spacer panel */}
