@@ -1,4 +1,5 @@
 import { useRef, useState, useCallback, useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Footer } from "@/components/Footer";
 import { Card } from "@/components/ui/card";
@@ -75,6 +76,7 @@ const platformSections = [
 ];
 
 export default function Platform() {
+  const location = useLocation();
   const containerRef = useRef<HTMLDivElement>(null);
   const sectionsRef = useRef<HTMLDivElement>(null);
   const [currentPanel, setCurrentPanel] = useState(0);
@@ -84,9 +86,10 @@ export default function Platform() {
 
   const totalPanels = platformSections.length;
 
+  // Scroll to top when component mounts or route changes
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "instant" });
-  }, []);
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location.pathname]);
 
   const handleMouseDown = (e: React.MouseEvent) => {
     if (!containerRef.current) return;
@@ -218,30 +221,30 @@ export default function Platform() {
           <ScrollArrows currentIndex={currentPanel} totalCount={totalPanels} variant="light" onNavigate={handleNavigate} />
 
           <div className="relative z-10 min-h-screen overflow-hidden">
-            {/* Gradient and blur overlays for edges - now visible on all screen sizes */}
+            {/* Gradient and blur overlays for edges - reduced width and blur on mobile */}
             <div
-              className="absolute left-0 top-0 bottom-0 w-32 sm:w-48 md:w-64 lg:w-80 xl:w-[32rem] z-10 pointer-events-none"
+              className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 md:w-48 lg:w-64 xl:w-80 z-10 pointer-events-none"
               style={{
                 background: 'linear-gradient(to right, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 90%, rgba(255,255,255,0) 100%)',
-                backdropFilter: 'blur(12px) saturate(180%)',
-                WebkitBackdropFilter: 'blur(12px) saturate(180%)',
+                backdropFilter: 'blur(6px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(6px) saturate(180%)',
                 maskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 100%)',
                 WebkitMaskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 100%)'
               }}
             />
             <div
-              className="absolute right-0 top-0 bottom-0 w-32 sm:w-48 md:w-64 lg:w-80 xl:w-[32rem] z-10 pointer-events-none"
+              className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 md:w-48 lg:w-64 xl:w-80 z-10 pointer-events-none"
               style={{
                 background: 'linear-gradient(to left, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 90%, rgba(255,255,255,0) 100%)',
-                backdropFilter: 'blur(12px) saturate(180%)',
-                WebkitBackdropFilter: 'blur(12px) saturate(180%)',
+                backdropFilter: 'blur(6px) saturate(180%)',
+                WebkitBackdropFilter: 'blur(6px) saturate(180%)',
                 maskImage: 'linear-gradient(to left, black 0%, black 20%, transparent 100%)',
                 WebkitMaskImage: 'linear-gradient(to left, black 0%, black 20%, transparent 100%)'
               }}
             />
             <div
               ref={sectionsRef}
-              className="flex min-h-screen cursor-grab active:cursor-grabbing select-none"
+              className="flex gap-8 sm:gap-12 md:gap-16 lg:gap-24 min-h-screen cursor-grab active:cursor-grabbing select-none"
               onMouseDown={handleMouseDown}
             >
               {/* Starting spacer panel */}
@@ -253,9 +256,7 @@ export default function Platform() {
                   return (
                     <div
                       key={section.id}
-                      className={`flex-shrink-0 w-[70vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] h-screen px-3 sm:px-6 md:px-12 flex items-start ${
-                        section.id === 'architecture' ? 'py-8 lg:pt-16 xl:pt-20 lg:pb-2' : 'pt-24 sm:pt-32 pb-8 lg:pt-16 xl:pt-20 lg:pb-2'
-                      }`}
+                      className="flex-shrink-0 w-[70vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] min-h-screen px-3 sm:px-6 md:px-12 pt-16 sm:pt-20 md:pt-24 pb-8 sm:pb-12 flex items-start"
                     >
                       <div className="max-w-6xl w-full mx-auto flex flex-col">
                         {/* Section Header */}
