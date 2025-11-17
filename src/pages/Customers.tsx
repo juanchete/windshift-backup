@@ -155,16 +155,38 @@ export default function Customers() {
     setIsDragging(false);
   }, []);
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    if (!containerRef.current) return;
+    setIsDragging(true);
+    setStartX(e.touches[0].pageX);
+    setScrollStart(window.scrollY);
+  };
+
+  const handleTouchMove = useCallback((e: TouchEvent) => {
+    if (!isDragging || !containerRef.current) return;
+    const x = e.touches[0].pageX;
+    const walk = (startX - x) * 2; // Multiply for faster scrolling
+    window.scrollTo({ top: scrollStart + walk, behavior: "auto" });
+  }, [isDragging, startX, scrollStart]);
+
+  const handleTouchEnd = useCallback(() => {
+    setIsDragging(false);
+  }, []);
+
   useEffect(() => {
     if (isDragging) {
       document.addEventListener("mousemove", handleMouseMove);
       document.addEventListener("mouseup", handleMouseUp);
+      document.addEventListener("touchmove", handleTouchMove);
+      document.addEventListener("touchend", handleTouchEnd);
       return () => {
         document.removeEventListener("mousemove", handleMouseMove);
         document.removeEventListener("mouseup", handleMouseUp);
+        document.removeEventListener("touchmove", handleTouchMove);
+        document.removeEventListener("touchend", handleTouchEnd);
       };
     }
-  }, [isDragging, handleMouseMove, handleMouseUp]);
+  }, [isDragging, handleMouseMove, handleMouseUp, handleTouchMove, handleTouchEnd]);
 
   const handleProgressUpdate = useCallback((progress: number) => {
     const newPanel = Math.round(progress * (totalPanels - 1));
@@ -294,12 +316,13 @@ export default function Customers() {
               ref={sectionsRef}
               className="flex gap-16 sm:gap-20 md:gap-24 lg:gap-32 min-h-screen cursor-grab active:cursor-grabbing select-none"
               style={{
-                touchAction: 'pan-y',
+                touchAction: 'none',
                 willChange: 'transform',
                 transform: 'translateZ(0)',
                 backfaceVisibility: 'hidden'
               }}
               onMouseDown={handleMouseDown}
+              onTouchStart={handleTouchStart}
             >
                 {/* Starting spacer panel */}
                 <div className="flex-shrink-0 w-[10vw] sm:w-[15vw] md:w-[20vw] h-screen" />
