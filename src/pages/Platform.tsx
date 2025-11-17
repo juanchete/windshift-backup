@@ -245,6 +245,7 @@ export default function Platform() {
             <div
               ref={sectionsRef}
               className="flex gap-16 sm:gap-20 md:gap-24 lg:gap-32 min-h-screen cursor-grab active:cursor-grabbing select-none"
+              style={{ touchAction: 'pan-y', willChange: 'transform' }}
               onMouseDown={handleMouseDown}
             >
               {/* Starting spacer panel */}
