@@ -1,73 +1,114 @@
-# Welcome to your Lovable project
+# WindShift
 
-## Project info
+Full-scope diligence platform for decisive teams. From intake to IC — one workspace for sourcing, analysis, and board-ready outputs.
 
-**URL**: https://lovable.dev/projects/e6c62a92-d7be-4021-ade5-cd8209f4cebd
+## Features
 
-## How can I edit this code?
+- **Investment-grade document intelligence**: Analyze and extract insights from complex documents
+- **Competitive analysis**: Track and evaluate competitors systematically
+- **Expert networks**: Connect with domain experts for due diligence
+- **Board-ready outputs**: Generate professional reports and presentations
 
-There are several ways of editing your application.
+## Tech Stack
 
-**Use Lovable**
+- **Build Tool**: Vite with React SWC plugin for fast refresh
+- **Framework**: React 18 with TypeScript
+- **Routing**: React Router v6 (client-side routing)
+- **UI Library**: shadcn/ui (Radix UI primitives + Tailwind CSS)
+- **Styling**: Tailwind CSS with custom animations and design tokens
+- **Forms**: React Hook Form with Zod validation
+- **State Management**: TanStack Query for server state
+- **Animations**: Framer Motion
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/e6c62a92-d7be-4021-ade5-cd8209f4cebd) and start prompting.
+## Getting Started
 
-Changes made via Lovable will be committed automatically to this repo.
+### Prerequisites
 
-**Use your preferred IDE**
+- Node.js (recommended installation via [nvm](https://github.com/nvm-sh/nvm))
+- npm or bun package manager
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Installation
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+```bash
+# Clone the repository
+git clone <repository-url>
 
-Follow these steps:
+# Navigate to the project directory
+cd windshift-sail-flow
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Install dependencies
+npm install
+# or
+bun install
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start development server (runs on port 8080)
 npm run dev
+# or
+bun dev
 ```
 
-**Edit a file directly in GitHub**
+## Development Commands
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+# Start development server (runs on port 8080)
+npm run dev
 
-**Use GitHub Codespaces**
+# Build for production
+npm run build
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+# Build for development mode (includes dev tooling)
+npm run build:dev
 
-## What technologies are used for this project?
+# Preview production build
+npm preview
 
-This project is built with:
+# Run linter
+npm run lint
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+# Take screenshots (for testing/documentation)
+npm run screenshots
+```
 
-## How can I deploy this project?
+## Project Structure
 
-Simply open [Lovable](https://lovable.dev/projects/e6c62a92-d7be-4021-ade5-cd8209f4cebd) and click on Share -> Publish.
+```
+src/
+├── components/          # Feature components
+│   ├── ui/             # shadcn/ui components
+│   ├── Hero.tsx        # Landing page sections
+│   ├── Navigation.tsx
+│   ├── Problem.tsx
+│   ├── Solution.tsx
+│   └── ...
+├── pages/              # Route components
+│   ├── Index.tsx       # Landing page
+│   └── NotFound.tsx    # 404 page
+├── hooks/              # Custom React hooks
+├── lib/                # Utilities
+├── assets/             # Static assets
+├── App.tsx             # Root component
+└── main.tsx            # Entry point
+```
 
-## Can I connect a custom domain to my Lovable project?
+## Adding Components
 
-Yes, you can!
+This project uses shadcn/ui for UI components. To add new components:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```bash
+npx shadcn@latest add [component-name]
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## TypeScript Configuration
+
+The project has relaxed TypeScript rules for rapid development. To enable stricter type checking, update the `tsconfig.json` compiler options.
+
+## Contributing
+
+1. Create a feature branch
+2. Make your changes
+3. Run linting and tests
+4. Submit a pull request
+
+## License
+
+[Add your license information here]

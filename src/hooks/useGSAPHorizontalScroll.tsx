@@ -40,7 +40,8 @@ export const useGSAPHorizontalScroll = ({
       const calculatedDistance = scrollAmount * (isMobile ? 1.2 : isTablet ? 1.5 : 1.5);
       const responsiveScrollDistance = Math.max(calculatedDistance, isMobile ? 1500 : isTablet ? 3000 : scrollDistance);
       // Increased scrub for much smoother mobile scrolling (higher = smoother/slower)
-      const responsiveScrub = isMobile ? 3 : isTablet ? 2 : scrub;
+      // Mobile: 5 for buttery smooth scroll, Tablet: 3, Desktop: default
+      const responsiveScrub = isMobile ? 5 : isTablet ? 3 : scrub;
 
       gsap.to(sectionsRef.current, {
         x: -scrollAmount,

@@ -360,8 +360,16 @@ export default function Capabilities() {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollStart, setScrollStart] = useState(0);
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 768);
 
   const totalPanels = capabilityGroups.length + 1;
+
+  // Detect mobile viewport
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   // Scroll to top when component mounts or route changes
   // Using useLayoutEffect to run before paint and before GSAP initializes
@@ -450,7 +458,7 @@ export default function Capabilities() {
       <main className="overflow-x-hidden">
         {/* Hero Section */}
         <section className="relative flex items-center bg-primary overflow-hidden">
-          <ParticleSystem count={40} />
+          <ParticleSystem count={isMobile ? 15 : 40} />
           <div
             className="absolute inset-0 bg-cover bg-center opacity-50"
             style={{ backgroundImage: `url(${heroSailBackground})` }}
@@ -494,10 +502,13 @@ export default function Capabilities() {
           ref={containerRef}
           className="relative bg-white overflow-hidden"
         >
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-30"
-            style={{ backgroundImage: `url(${whatYouGetBackground})` }}
-          />
+          {/* Background image - only load on desktop for performance */}
+          {!isMobile && (
+            <div
+              className="absolute inset-0 bg-cover bg-center opacity-30"
+              style={{ backgroundImage: `url(${whatYouGetBackground})` }}
+            />
+          )}
 
           {/* Layer Diagram at Top - Hidden on mobile, shows once on desktop (not sticky) */}
           <div className="hidden lg:block relative z-20 bg-white py-4 border-b border-gray-200 shadow-sm">
@@ -513,32 +524,43 @@ export default function Capabilities() {
 
           {/* Scrolling Content Section */}
           <div className="relative z-10 overflow-hidden bg-white">
-            {/* Gradient and blur overlays for edges - reduced width, blur, and made symmetric */}
+            {/* Gradient overlays - simplified on mobile for performance */}
             <div
               className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 md:w-48 lg:w-64 xl:w-80 z-10 pointer-events-none"
               style={{
-                background: 'linear-gradient(to right, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 90%, rgba(255,255,255,0) 100%)',
+                background: 'linear-gradient(to right, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%)',
+              }}
+            />
+            <div
+              className="absolute left-0 top-0 bottom-0 w-12 sm:w-32 md:w-48 lg:w-64 xl:w-80 z-10 pointer-events-none hidden md:block"
+              style={{
                 backdropFilter: 'blur(6px) saturate(180%)',
                 WebkitBackdropFilter: 'blur(6px) saturate(180%)',
-                maskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 100%)',
-                WebkitMaskImage: 'linear-gradient(to right, black 0%, black 20%, transparent 100%)'
               }}
             />
             <div
               className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 md:w-48 lg:w-64 xl:w-80 z-10 pointer-events-none"
               style={{
-                background: 'linear-gradient(to left, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.85) 15%, rgba(255,255,255,0.7) 30%, rgba(255,255,255,0.5) 45%, rgba(255,255,255,0.3) 60%, rgba(255,255,255,0.15) 75%, rgba(255,255,255,0.05) 90%, rgba(255,255,255,0) 100%)',
+                background: 'linear-gradient(to left, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 100%)',
+              }}
+            />
+            <div
+              className="absolute right-0 top-0 bottom-0 w-12 sm:w-32 md:w-48 lg:w-64 xl:w-80 z-10 pointer-events-none hidden md:block"
+              style={{
                 backdropFilter: 'blur(6px) saturate(180%)',
                 WebkitBackdropFilter: 'blur(6px) saturate(180%)',
-                maskImage: 'linear-gradient(to left, black 0%, black 20%, transparent 100%)',
-                WebkitMaskImage: 'linear-gradient(to left, black 0%, black 20%, transparent 100%)'
               }}
             />
 
             <div
               ref={sectionsRef}
               className="flex gap-16 sm:gap-20 md:gap-24 lg:gap-32 cursor-grab active:cursor-grabbing select-none"
-              style={{ touchAction: 'pan-y', willChange: 'transform' }}
+              style={{
+                touchAction: 'pan-y',
+                willChange: 'transform',
+                transform: 'translateZ(0)',
+                backfaceVisibility: 'hidden'
+              }}
               onMouseDown={handleMouseDown}
             >
               {/* Starting spacer panel */}

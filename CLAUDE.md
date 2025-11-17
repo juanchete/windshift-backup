@@ -112,14 +112,6 @@ When adding stricter type checking, update `tsconfig.json` compiler options.
 Vite dev server is configured to:
 - Listen on all interfaces (`host: "::"`)
 - Run on port 8080
-- Use `lovable-tagger` plugin in development mode for component tracking
-
-### Lovable Integration
-
-This project was created with Lovable (https://lovable.dev). Changes can be made via:
-1. Lovable web interface (auto-commits to repo)
-2. Local development (push changes to sync with Lovable)
-3. GitHub Codespaces or direct GitHub editing
 
 ## Important Notes
 
