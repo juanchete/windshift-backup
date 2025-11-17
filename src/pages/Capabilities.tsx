@@ -413,7 +413,7 @@ export default function Capabilities() {
   const handleTouchMove = useCallback((e: TouchEvent) => {
     if (!isDragging || !containerRef.current) return;
     const x = e.touches[0].pageX;
-    const walk = (startX - x) * 2; // Multiply for faster scrolling
+    const walk = (startX - x) * 4; // Multiply for faster scrolling
     window.scrollTo({ top: scrollStart + walk, behavior: "auto" });
   }, [isDragging, startX, scrollStart]);
 
