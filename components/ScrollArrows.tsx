@@ -1,5 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
 interface IScrollArrowsProps {
   currentIndex: number;
@@ -9,9 +10,18 @@ interface IScrollArrowsProps {
 }
 
 export const ScrollArrows = ({ currentIndex, totalCount, variant = "light", onNavigate }: IScrollArrowsProps) => {
+  const [isMounted, setIsMounted] = useState(false);
   const isLight = variant === "light";
   const arrowClass = isLight ? "text-primary" : "text-white";
   const bgClass = isLight ? "bg-white" : "bg-white/10 backdrop-blur-sm";
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <>

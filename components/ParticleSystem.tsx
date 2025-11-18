@@ -19,9 +19,15 @@ interface ParticleSystemProps {
 export const ParticleSystem = ({ count = 30, className = "" }: ParticleSystemProps) => {
   const [particles, setParticles] = useState<Particle[]>([]);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isMounted, setIsMounted] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isMounted) return;
     const newParticles = Array.from({ length: count }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
@@ -44,7 +50,7 @@ export const ParticleSystem = ({ count = 30, className = "" }: ParticleSystemPro
     }, 50);
 
     return () => clearInterval(interval);
-  }, [count]);
+  }, [count, isMounted]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (containerRef.current) {

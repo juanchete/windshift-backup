@@ -19,8 +19,6 @@ import {
   Shield,
   Database,
 } from "lucide-react";
-import problemBackground from "/assets/problem-background.png";
-import heroSailBackground from "/assets/hero-sail-background.png";
 import { ParticleSystem } from "@/components/ParticleSystem";
 import { Button } from "@/components/ui/button";
 import { useGSAPHorizontalScroll } from "@/hooks/useGSAPHorizontalScroll";
@@ -335,15 +333,15 @@ export default function Customers() {
                   return (
                     <div
                       key={segment.title}
-                      className="flex-shrink-0 w-[70vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] min-h-screen px-3 sm:px-6 md:px-12 pt-16 sm:pt-20 md:pt-24 pb-8 sm:pb-12 flex items-start"
+                      className="flex-shrink-0 w-[90vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] min-h-fit sm:min-h-screen px-5 sm:px-6 md:px-12 pt-16 sm:pt-20 md:pt-24 pb-16 sm:pb-12 flex items-start"
                     >
                       <div className="max-w-5xl w-full mx-auto flex flex-col">
                         {/* Segment Header */}
-                        <div className="flex items-center justify-center gap-2 sm:gap-3 md:gap-4 mb-2 sm:mb-4 md:mb-6">
-                          <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
-                            <Icon className="w-5 h-5 sm:w-6 sm:h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 text-primary" />
+                        <div className="flex items-center justify-center gap-4 sm:gap-3 md:gap-4 mb-4 sm:mb-4 md:mb-6 pt-5">
+                          <div className="w-16 h-16 sm:w-12 sm:h-12 md:w-16 md:h-16 lg:w-20 lg:h-20 rounded-lg sm:rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+                            <Icon className="w-8 h-8 sm:w-6 sm:h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 text-primary" />
                           </div>
-                          <h2 className="text-sm sm:text-lg md:text-2xl lg:text-4xl xl:text-5xl text-primary font-heading text-center leading-tight max-w-3xl">
+                          <h2 className="text-xl sm:text-lg md:text-2xl lg:text-4xl xl:text-5xl text-primary font-heading text-center leading-tight max-w-3xl">
                             {segment.title.split('\n').map((line, idx) => (
                               <div key={idx} className={idx > 0 ? 'whitespace-nowrap' : ''}>
                                 {line}
@@ -352,25 +350,25 @@ export default function Customers() {
                           </h2>
                         </div>
 
-                        <p className="text-xs sm:text-sm md:text-base lg:text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-2 sm:mb-4 md:mb-6 leading-tight">
+                        <p className="text-lg sm:text-sm md:text-base lg:text-lg text-muted-foreground text-center max-w-2xl mx-auto mb-4 sm:mb-4 md:mb-6 leading-tight">
                           {segment.description}
                         </p>
 
                         {/* Content Card */}
-                        <Card className="p-3 sm:p-4 md:p-6 lg:p-8 space-y-3 sm:space-y-4 md:space-y-6 shadow-elegant hover:shadow-hover transition-smooth">
+                        <Card className="p-7 sm:p-4 md:p-6 lg:p-8 space-y-5 sm:space-y-4 md:space-y-6 shadow-elegant hover:shadow-hover transition-smooth">
                           {/* Benefits */}
-                          <div className="space-y-2 sm:space-y-3 md:space-y-4">
-                            <h3 className="text-sm sm:text-base md:text-lg lg:text-xl font-heading text-primary">
+                          <div className="space-y-4 sm:space-y-3 md:space-y-4">
+                            <h3 className="text-xl sm:text-base md:text-lg lg:text-xl font-heading text-primary">
                               Key Benefits
                             </h3>
-                            <div className="space-y-1.5 sm:space-y-2 md:space-y-3">
+                            <div className="space-y-3 sm:space-y-2 md:space-y-3">
                               {segment.benefits.map((benefit, idx) => (
                                 <div
                                   key={idx}
-                                  className="flex gap-2 sm:gap-2.5 md:gap-3"
+                                  className="flex gap-3 sm:gap-2.5 md:gap-3"
                                 >
-                                  <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-secondary flex-shrink-0 mt-0.5" />
-                                  <span className="text-[11px] sm:text-xs md:text-sm lg:text-base text-muted-foreground leading-tight">
+                                  <CheckCircle2 className="w-5 h-5 sm:w-4 sm:h-4 md:w-5 md:h-5 text-secondary flex-shrink-0 mt-0.5" />
+                                  <span className="text-base sm:text-xs md:text-sm lg:text-base text-muted-foreground leading-tight">
                                     {benefit}
                                   </span>
                                 </div>
@@ -379,8 +377,8 @@ export default function Customers() {
                           </div>
 
                           {/* Capabilities Matrix */}
-                          <div className="pt-3 sm:pt-4 md:pt-6 border-t border-border">
-                            <p className="text-[10px] sm:text-xs md:text-sm text-muted-foreground mb-2 sm:mb-3 md:mb-4 font-medium">
+                          <div className="pt-5 sm:pt-4 md:pt-6 border-t border-border">
+                            <p className="text-base sm:text-xs md:text-sm text-muted-foreground mb-4 sm:mb-3 md:mb-4 font-medium">
                               KEY CAPABILITIES
                             </p>
                             <div className="flex flex-wrap gap-1.5 sm:gap-2 md:gap-3">
@@ -432,18 +430,18 @@ export default function Customers() {
                 })}
 
                 {/* Final CTA Panel */}
-                <div className="flex-shrink-0 w-[70vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] min-h-screen px-3 sm:px-6 md:px-12 pt-16 sm:pt-20 md:pt-24 pb-8 sm:pb-12 flex items-start">
+                <div className="flex-shrink-0 w-[90vw] sm:w-[65vw] md:w-[60vw] lg:w-[55vw] min-h-fit sm:min-h-screen px-5 sm:px-6 md:px-12 pt-16 sm:pt-20 md:pt-24 pb-16 sm:pb-12 flex items-start mt-8">
                   <div className="max-w-3xl w-full mx-auto flex flex-col">
-                    <Card className="p-4 sm:p-6 md:p-8 lg:p-10 xl:p-12 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20 shadow-elegant">
-                      <div className="flex flex-col items-center text-center gap-3 sm:gap-4 md:gap-6">
-                        <div className="w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full bg-secondary/10 flex items-center justify-center">
-                          <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-8 lg:h-8 text-secondary" />
+                    <Card className="p-8 sm:p-6 md:p-8 lg:p-10 xl:p-12 bg-gradient-to-br from-primary/5 to-secondary/5 border-secondary/20 shadow-elegant">
+                      <div className="flex flex-col items-center text-center gap-5 sm:gap-4 md:gap-6">
+                        <div className="w-16 h-16 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16 rounded-full bg-secondary/10 flex items-center justify-center">
+                          <CheckCircle2 className="w-8 h-8 sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-8 lg:h-8 text-secondary" />
                         </div>
-                        <div className="space-y-2 sm:space-y-3 md:space-y-4">
-                          <h3 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-heading text-primary leading-tight">
+                        <div className="space-y-4 sm:space-y-3 md:space-y-4">
+                          <h3 className="text-2xl sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-heading text-primary leading-tight">
                             Ready to see WindShift in action?
                           </h3>
-                          <p className="text-xs sm:text-sm md:text-base lg:text-lg text-muted-foreground leading-tight sm:leading-snug md:leading-relaxed">
+                          <p className="text-lg sm:text-sm md:text-base lg:text-lg text-muted-foreground leading-tight sm:leading-snug md:leading-relaxed">
                             Request a demo tailored to your workflow, or start exploring the platform today
                           </p>
                         </div>
